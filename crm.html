@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#161310">
-  <title>New leads · Leads · Golden Landscaping</title>
+  <title>New Leads · Leads · Golden Landscaping</title>
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,7 +168,7 @@
     <div class="top-right"><p id="status" class="meta"></p><span class="sample" title="Every name, number and address here is made up">Sample data</span></div>
   </header>
   <nav id="nav" aria-label="Screens">
-    <a href="#/" data-screen="">New leads</a>
+    <a href="#/" data-screen="">New Leads</a>
     <a href="#/board" data-screen="board">Board</a>
     <a href="#/leads" data-screen="leads">Leads</a>
   </nav>
@@ -254,6 +254,7 @@
     var cls = l.status === 'new' ? ' hot' : l.status === 'lost' ? ' warn' : '';
     return '<span class="tag' + cls + '">' + esc(stage(l).label) + '</span>';
   }
+  function tc(s) { return s.replace(/(^|\s)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
   function svcShort(s) { return { 'Patio or walkway': 'Patio', 'Power washing or gutters': 'Washing, gutters' }[s] || s; }
   function source(l) { return l.manual ? 'Called in' : l.web ? (l.form + ', from your site') : 'Estimate request'; }
 
@@ -274,10 +275,10 @@
     var today = fresh.filter(function (l) { return NOW - l.at < DAY; });
     var earlier = fresh.filter(function (l) { return NOW - l.at >= DAY; });
     var list = function (items) { return '<ul class="cards">' + items.map(newCard).join('') + '</ul>'; };
-    view.innerHTML = '<h1 class="day">New leads</h1>'
+    view.innerHTML = '<h1 class="day">New Leads</h1>'
       + '<p class="meta">' + date(NOW) + ' · ' + (fresh.length ? fresh.length + (fresh.length === 1 ? ' lead' : ' leads') + ' waiting to hear back' : 'all caught up') + '</p>'
       + (fresh.length
-        ? (today.length ? '<h2>Came in today (' + today.length + ')</h2>' + list(today) : '')
+        ? (today.length ? '<h2>Came In Today (' + today.length + ')</h2>' + list(today) : '')
           + (earlier.length ? '<h2>Earlier (' + earlier.length + ')</h2>' + list(earlier) : '')
         : '<p class="empty">No new leads right now. New estimate requests from your website show up here.</p>');
     status.textContent = fresh.length + ' new';
@@ -307,7 +308,7 @@
       }).join('') + '</div>'
       + '<div class="board">' + STAGES.map(function (s) {
         var items = list.filter(function (l) { return l.status === s.key; }).sort(function (a, b) { return b.at - a.at; });
-        return '<section class="column' + (F.col === s.key ? ' chosen' : '') + '" aria-label="' + s.label + '" style="border:0;padding:0"><h2>' + s.label + ' (' + items.length + ')</h2>'
+        return '<section class="column' + (F.col === s.key ? ' chosen' : '') + '" aria-label="' + s.label + '" style="border:0;padding:0"><h2>' + tc(s.label) + ' (' + items.length + ')</h2>'
           + '<ul class="cards">' + (items.length ? items.map(function (l) {
             return '<li class="card"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a><p class="sub">' + esc(town(l)) + '</p>'
               + '<div class="tags"><span class="tag">' + esc(svcShort(l.service)) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + (l.manual ? '<span class="tag">Called in</span>' : '') + (l.web ? '<span class="tag hot">Your site</span>' : '') + '</div>'
@@ -362,7 +363,7 @@
       + '<div class="tags">' + stageTag(l) + '<span class="tag">' + esc(l.service) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + '</div>'
       + '<div class="actions">' + (l.phone ? '<a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call ' + esc(l.phone) + '</a><a class="btn" href="sms:' + tel(l) + '" data-sample>Text</a>' : '') + '</div>'
       + '<div class="lead-cols"><div>'
-      + (l.message ? '<section><h2>What they asked for</h2><p class="quote" style="font-size:18px;color:var(--paper)">' + esc(l.message) + '</p></section>' : '')
+      + (l.message ? '<section><h2>What They Asked For</h2><p class="quote" style="font-size:18px;color:var(--paper)">' + esc(l.message) + '</p></section>' : '')
       + '<section><h2>History</h2><ul class="history">' + hist + '</ul></section>'
       + '<section><h2>Notes</h2><div>' + (l.notes.length ? l.notes.map(function (n) { return '<p style="margin-bottom:10px">' + esc(n.body) + ' <span class="meta">' + since(n.at) + '</span></p>'; }).join('') : '<p class="meta">No notes yet.</p>') + '</div>'
       + '<div class="stack"><textarea id="note" placeholder="Gate code, dog in the yard, wants stone to match the house…" aria-label="Add a note"></textarea><button type="button" data-note="' + l.id + '">Save note</button></div></section>'
@@ -380,8 +381,8 @@
   }
 
   // ---------- Router ----------
-  var SCREENS = { '': 'New leads', board: 'Board', leads: 'Leads' };
-  var BACK = '#/', BACK_LABEL = 'New leads', current = null;
+  var SCREENS = { '': 'New Leads', board: 'Board', leads: 'Leads' };
+  var BACK = '#/', BACK_LABEL = 'New Leads', current = null;
   function parse() {
     var p = location.hash.replace(/^#\/?/, '').split('/');
     if (p[0] === 'lead' && /^\d+$/.test(p[1] || '')) return { screen: 'lead', id: +p[1] };
