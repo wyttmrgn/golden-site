@@ -1,0 +1,9 @@
+.git
+.gitignore
+.nojekyll
+.assetsignore
+.wrangler
+wrangler.jsonc
+assets/video/hero-720.mp4
+desktop.ini
+Thumbs.db
