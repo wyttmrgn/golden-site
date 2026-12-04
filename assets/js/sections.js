@@ -58,6 +58,16 @@
     }));
   }
 
+  // ---------- About: Jeff's intro video plays only when asked ----------
+  const intro = document.getElementById('intro-video');
+  const introBtn = document.querySelector('.intro-play');
+  if (intro && introBtn) introBtn.addEventListener('click', () => {
+    introBtn.hidden = true;
+    intro.controls = true;
+    intro.play().catch(() => {});
+    intro.focus({ preventScroll: true });
+  });
+
   // ---------- Reviews: six show (three on phones); the button opens the rest ----------
   const more = document.getElementById('reviews-more');
   if (more) more.addEventListener('click', () => {
