@@ -1,0 +1,9 @@
+# Unused larger hero video (phones use hero-mobile.mp4, desktop uses hero-1080.mp4)
+assets/video/hero-720.mp4
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log

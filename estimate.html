@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get an estimate | Golden Landscaping, King George and Fredericksburg, VA</title>
+<meta name="description" content="Tell Golden Landscaping about your patio, retaining wall, drainage, fence, lighting or sod project and Jeff will call you back. King George and Fredericksburg, VA.">
+<meta name="theme-color" content="#161310">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close swap-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Golden Landscaping home">
+      <img src="assets/img/logo-mark.png" alt="" width="228" height="140">
+      <span class="brand-name">Golden Landscaping</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#work">Our work</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#before-after">Before and after</a>
+      <a href="estimate.html" aria-current="page">Get an estimate</a>
+    </nav>
+    <a class="header-phone" href="tel:+15715919283">(571) 591-9283</a>
+    <a class="btn btn-ghost header-cta" href="index.html#consult">Book a consultation</a>
+    <a class="icon-btn is-gold" href="tel:+15715919283" aria-label="Call Golden Landscaping">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
+    </a>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" inert>
+    <a href="index.html#work">Our work</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#before-after">Before and after</a>
+    <a href="estimate.html" aria-current="page">Get an estimate</a>
+    <a class="btn btn-gold" href="index.html#consult">Book a consultation</a>
+  </nav>
+</header>
+
+<main id="main" class="tool-page">
+  <div class="wrap tool-layout">
+
+    <section class="est-main" aria-label="Estimate request">
+      <span class="step-label" id="step-label">Step 1 of 3: your project</span>
+
+      <!-- Step 1 -->
+      <div data-step="1" style="display: flex; flex-direction: column; gap: 28px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <h1 class="h2">What would you like done?</h1>
+          <p class="muted" style="margin: 0;">Pick everything you're considering. It takes about two minutes.</p>
+        </div>
+        <div class="est-options" id="types"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div data-step="2" hidden style="display: flex; flex-direction: column; gap: 28px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <h1 class="h2">Roughly how big, and how soon?</h1>
+          <p class="muted" style="margin: 0;">A rough guess is fine, and you can skip the sizes if you are not sure.</p>
+        </div>
+        <div id="sizes" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        <label class="unsure" id="unsure-row"><input type="checkbox" id="unsure">I'm not sure of the sizes yet</label>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <h2 class="panel-title">When would you like it done?</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;" role="group" aria-label="Timeline" id="timelines">
+            <button class="pill" type="button" aria-pressed="false">As soon as possible</button>
+            <button class="pill" type="button" aria-pressed="true">In 1–3 months</button>
+            <button class="pill" type="button" aria-pressed="false">In 3–6 months</button>
+            <button class="pill" type="button" aria-pressed="false">Just planning</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <form data-step="3" hidden id="contact" style="display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <h1 class="h2">Where's the property, and who should Jeff call?</h1>
+          <p class="muted" style="margin: 0;">Jeff will call you to talk it through and set a time to see the property.</p>
+        </div>
+        <label class="field">Street address<input class="input" type="text" name="address" autocomplete="street-address" autocapitalize="words" enterkeyhint="next" required></label>
+        <div class="grid-2" style="gap: 16px;">
+          <label class="field">Name<input class="input" type="text" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
+          <label class="field">Phone<input class="input" type="tel" name="phone" autocomplete="tel" enterkeyhint="next" required></label>
+        </div>
+        <label class="field">Email <span class="opt">Optional</span><input class="input" type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
+        <label class="field">Anything we should know? <span class="opt">Optional</span><textarea class="input" name="notes" rows="3" placeholder="Slope, wet spots, HOA, gate access…"></textarea></label>
+        <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAFLY6LehAdeewofI" data-appearance="interaction-only" data-theme="dark"></div>
+      </form>
+
+      <!-- Sent -->
+      <div data-step="4" hidden style="display: flex; flex-direction: column; gap: 20px;" role="status">
+        <h1 class="h2">Request sent</h1>
+        <p class="muted" style="margin: 0; font-size: 17px; line-height: 1.5; max-width: 60ch;">Thanks, <span id="done-name"></span>. Jeff will call <b id="done-phone" style="color: var(--text-light);"></b> to talk through your project and set a time to see the property.</p>
+        <p class="muted" style="margin: 0; font-size: 15px;">Need him sooner? Call <a class="text-link" href="tel:+15715919283">(571) 591-9283</a></p>
+        <a class="btn btn-ghost" href="index.html#work" style="align-self: flex-start;">Look through recent work</a>
+      </div>
+
+      <div class="est-nav" id="est-nav">
+        <button class="btn btn-ghost" type="button" id="back" hidden>Back</button>
+        <button class="btn btn-gold next" type="button" id="next">Continue</button>
+        <button class="btn btn-gold next" type="submit" form="contact" id="reveal" hidden>Send my request</button>
+      </div>
+    </section>
+
+    <aside class="est-side" aria-label="Your project so far">
+      <div class="side-photo"><img src="assets/img/deck-patio-sm.jpg" alt="Paver patio under a deck, lit at dusk"></div>
+      <div class="panel" style="display: flex; flex-direction: column; gap: 16px; padding: 28px;">
+        <h2 class="panel-title">Your project</h2>
+        <div id="summary" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        <!-- Trust list removed until Jeff confirms: free consultation, licensed and insured, workmanship warranty -->
+        <p class="fine">Every yard is different, so there are no prices here. Jeff will talk it through with you.</p>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-base" style="margin-top: 0; padding-top: 0; border-top: 0;"><span>© <span data-year>2026</span> Golden Landscaping LLC, King George, VA · <a href="tel:+15715919283" style="color: inherit;">(571) 591-9283</a></span><span><a href="index.html" style="color: inherit;">Back to the homepage</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/estimate.js"></script>
+</body>
+</html>
