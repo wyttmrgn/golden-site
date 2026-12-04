@@ -58,15 +58,14 @@
     }));
   }
 
-  // ---------- About: Jeff's intro video plays only when asked ----------
+  // ---------- About: Jeff's intro reel plays muted on a loop while it's on screen (its captions are burned in) ----------
   const intro = document.getElementById('intro-video');
-  const introBtn = document.querySelector('.intro-play');
-  if (intro && introBtn) introBtn.addEventListener('click', () => {
-    introBtn.hidden = true;
-    intro.controls = true;
-    intro.play().catch(() => {});
-    intro.focus({ preventScroll: true });
-  });
+  if (intro) {
+    if (reduce) intro.controls = true;
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { e.isIntersecting ? intro.play().catch(() => {}) : intro.pause(); }, { threshold: 0.25 }).observe(intro);
+    } else intro.autoplay = true;
+  }
 
   // ---------- Reviews: six show (three on phones); the button opens the rest ----------
   const more = document.getElementById('reviews-more');
