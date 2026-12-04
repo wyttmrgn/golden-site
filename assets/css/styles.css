@@ -910,9 +910,9 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 
 /* ---------- Reviews ---------- */
 .reviews-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: clamp(32px, 4vw, 48px); }
-.reviews-score { margin: 0; font-size: 15px; color: var(--text-dark-2); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
+.reviews-score { margin: 0; font-size: 15px; color: var(--text-dark-2); display: flex; align-items: center; justify-content: center; gap: 10px; }
 .stars { display: inline-flex; gap: 2px; fill: var(--gold); }
-.reviews-score b { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--text-dark); margin-right: 4px; }
+.reviews-score b { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--text-dark); }
 .review-grid { columns: 3 300px; column-gap: 20px; }
 .review-grid .review { break-inside: avoid; margin-bottom: 20px; }
 .review-grid .review[hidden] { display: none; }
