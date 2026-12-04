@@ -8,11 +8,11 @@
   --ink: #000000;
   --ink-raised: #121212;
   --ink-input: #1E1E1E;
-  --text-light: #F1EAE1;
-  --text-light-2: #D3CDC4;   /* oklch(0.85 0.014 78): Lc 75 on every ink surface, the body floor */
-  --text-light-3: #BDB6AD;   /* oklch(0.78 0.015 78): Lc 61 even on --ink-input, for small captions */
-  --field-edge: #807C76;     /* oklch(0.58 0.010 78): a field's edge, Lc 30 on the ink surfaces */
-  --rule-light: rgba(241, 234, 225, 0.12);
+  --text-light: #FFFFFF;
+  --text-light-2: #D4D4D4;   /* neutral light grey: Lc 75+ on every black surface, the body floor */
+  --text-light-3: #BDBDBD;   /* neutral grey: Lc 60+ even on --ink-input, for small captions */
+  --field-edge: #808080;     /* a field's edge on the black surfaces */
+  --rule-light: rgba(255,255,255, 0.12);
 
   /* Limestone ramp (light sections). Tinted warm like the ink ramp, so the site never mixes warm and cool greys */
   --stone: #EDECE8;
@@ -120,8 +120,8 @@ button, input, select, textarea { font: inherit; }
 .option:active { background: #2A2621; }  /* wide surface: background on press, not scale */
 .btn-gold { background: var(--gold); color: var(--on-gold); }
 @media (hover: hover) and (pointer: fine) { .btn-gold:hover { background: var(--gold-hover); color: var(--on-gold); } }
-.btn-ghost { border-color: rgba(241, 234, 225, 0.4); color: var(--text-light); background: transparent; }
-@media (hover: hover) and (pointer: fine) { .btn-ghost:hover { border-color: var(--text-light); color: var(--text-light); background: rgba(241, 234, 225, 0.06); } }
+.btn-ghost { border-color: rgba(255,255,255, 0.4); color: var(--text-light); background: transparent; }
+@media (hover: hover) and (pointer: fine) { .btn-ghost:hover { border-color: var(--text-light); color: var(--text-light); background: rgba(255,255,255, 0.06); } }
 .btn-dark { background: var(--text-dark); color: var(--stone-card); }
 @media (hover: hover) and (pointer: fine) { .btn-dark:hover { background: #35322C; color: var(--stone-card); } }
 .btn[disabled] { background: var(--ink-input); color: var(--text-light-3); cursor: not-allowed; }
@@ -443,7 +443,7 @@ button, input, select, textarea { font: inherit; }
   font-size: 15px; font-weight: 500; line-height: 1.4;
   background: var(--ink-input); color: var(--text-light); border: 1px solid transparent;
 }
-@media (hover: hover) and (pointer: fine) { .chip:hover { border-color: rgba(241,234,225,0.3); } }
+@media (hover: hover) and (pointer: fine) { .chip:hover { border-color: rgba(255,255,255,0.3); } }
 .chip[aria-pressed="true"], .pill[aria-pressed="true"], .option[aria-pressed="true"] { background: #2E2A24; border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); color: var(--text-light); }
 
 .field { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: var(--text-light); }
@@ -465,7 +465,7 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
   position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 24px;
   background: var(--ink-input); border: 1px solid var(--rule-light); border-radius: 2px; cursor: pointer;
 }
-@media (hover: hover) and (pointer: fine) { .upload:hover { border-color: rgba(241,234,225,0.3); } }
+@media (hover: hover) and (pointer: fine) { .upload:hover { border-color: rgba(255,255,255,0.3); } }
 .upload:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
 .upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .upload svg { width: 20px; height: 20px; color: var(--text-light-2); flex: none; }
@@ -514,7 +514,7 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
   background: var(--ink-raised); color: var(--text-light); border: 1px solid transparent;
   transition: background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
 }
-@media (hover: hover) and (pointer: fine) { .option:hover { border-color: rgba(241,234,225,0.25); } }
+@media (hover: hover) and (pointer: fine) { .option:hover { border-color: rgba(255,255,255,0.25); } }
 .option .row { display: flex; width: 100%; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .option .row .tick { margin-top: 2px; }
 .option b { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.2; }
@@ -538,7 +538,7 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 .size-card input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--ink-raised), 0 0 0 5px var(--gold); }
 .scale { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-light-3); }
 .pill { min-height: 44px; padding: 0 22px; line-height: 1.4; border-radius: 2px; cursor: pointer; font-size: 15px; font-weight: 500; background: var(--ink-raised); color: var(--text-light); border: 1px solid transparent; }
-@media (hover: hover) and (pointer: fine) { .pill:hover { border-color: rgba(241,234,225,0.25); } }
+@media (hover: hover) and (pointer: fine) { .pill:hover { border-color: rgba(255,255,255,0.25); } }
 .est-nav { display: flex; gap: 12px; }
 .est-nav .next { margin-left: auto; }
 .result-box { padding: clamp(28px, 4vw, 40px); background: var(--ink-raised); box-shadow: inset 2px 0 0 var(--gold); display: flex; flex-direction: column; gap: 15px; }
@@ -595,7 +595,7 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 
 /* ---------- Hero: the rating is a link to the reviews ---------- */
 .stat-link { text-decoration: none; color: inherit; }
-.stat-link span:last-child { text-decoration: underline; text-decoration-color: rgba(241, 234, 225, 0.35); text-underline-offset: 3px; }
+.stat-link span:last-child { text-decoration: underline; text-decoration-color: rgba(255,255,255, 0.35); text-underline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .stat-link:hover span:last-child { text-decoration-color: var(--text-light); color: var(--text-light); } }
 .stat .star { color: var(--gold); font-size: 0.6em; margin-left: 6px; vertical-align: 0.35em; }
 
@@ -655,7 +655,7 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 .viewer-figure { margin: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; pointer-events: none; }
 .viewer-figure img { max-width: min(1100px, calc(100vw - 160px)); max-height: calc(100vh - 140px); width: auto; height: auto; object-fit: contain; }
 .viewer-figure figcaption { font-family: var(--serif); font-size: 20px; }
-.viewer-btn { position: fixed; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; background: rgba(0,0,0,0.6); border: 1px solid rgba(241,234,225,0.55); color: var(--text-light); }
+.viewer-btn { position: fixed; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.55); color: var(--text-light); }
 .viewer-btn svg { width: 22px; height: 22px; }
 .viewer-close { top: 20px; right: 20px; }
 .viewer-prev { left: 20px; top: 50%; margin-top: -24px; }
@@ -693,7 +693,7 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 .pkg-list { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--rule-light); display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: var(--text-light-2); }
 .pkg-list li { padding-left: 16px; position: relative; }
 .pkg-list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 6px; height: 2px; background: var(--gold); }
-@media (hover: hover) and (pointer: fine) { .package:not(.is-picked):hover { box-shadow: inset 0 0 0 1px rgba(241,234,225,0.25); } }
+@media (hover: hover) and (pointer: fine) { .package:not(.is-picked):hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); } }
 .range-meta { margin-top: -12px; font-size: 15px; color: var(--text-light-2); }
 .book { display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 3vw, 32px); background: var(--ink-raised); }
 .book legend { color: var(--text-light); }
@@ -877,7 +877,7 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 .pin { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(0,0,0,0.85), 0 0 0 4px rgba(212,175,55,0.5); transition: transform var(--dur-press) var(--ease-out); }
 .pin-wrap:hover .pin, .pin-wrap.is-on .pin { transform: scale(1.35); }
 .cluster { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font: 700 14px/1 var(--sans); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 4px rgba(212,175,55,0.3); }
-.area-map .leaflet-popup-content-wrapper { background: var(--ink-raised); color: var(--text-light); border-radius: 2px; box-shadow: 0 0 0 1px rgba(241,234,225,0.08), 0 12px 28px -6px rgba(0,0,0,0.6); padding: 0; }
+.area-map .leaflet-popup-content-wrapper { background: var(--ink-raised); color: var(--text-light); border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 12px 28px -6px rgba(0,0,0,0.6); padding: 0; }
 .area-map .leaflet-popup-content { margin: 0; width: 240px !important; }
 .area-map .leaflet-popup-tip { background: var(--ink-raised); }
 .area-map .leaflet-popup-close-button { color: var(--text-light) !important; width: 32px !important; height: 32px !important; font-size: 22px !important; top: 2px !important; right: 2px !important; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
@@ -885,7 +885,7 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 .job-pop div { margin: 12px 14px 14px; padding-left: 10px; border-left: 3px solid var(--gold); }
 .job-pop b { display: block; font: 500 18px/1.25 var(--serif); }
 .job-pop span { display: block; margin-top: 2px; font-size: 13px; color: var(--text-light-3); }
-.area-map .leaflet-control-zoom a { background: var(--ink-raised); color: var(--text-light); border-color: rgba(241,234,225,0.12); }
+.area-map .leaflet-control-zoom a { background: var(--ink-raised); color: var(--text-light); border-color: rgba(255,255,255,0.12); }
 .area-map .leaflet-control-attribution { background: rgba(0,0,0,0.8); color: var(--text-light-3); }
 .area-map .leaflet-control-attribution a { color: var(--text-light-2); }
 
