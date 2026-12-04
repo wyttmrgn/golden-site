@@ -156,7 +156,7 @@ button, input, select, textarea { font: inherit; }
   background: none; border: 0; color: var(--text-light); cursor: pointer; text-decoration: none;
 }
 .icon-btn svg { width: 22px; height: 22px; }
-.icon-btn.is-gold, .icon-btn.menu-toggle { color: var(--gold); }
+.icon-btn.menu-toggle { color: var(--gold); }
 
 .mobile-menu {
   display: none; position: absolute; left: 0; right: 0; top: 100%;
@@ -182,8 +182,7 @@ button, input, select, textarea { font: inherit; }
   :root { --header-h: 64px; }
   .nav, .header-cta { display: none; }
   .icon-btn { display: inline-flex; }
-  .icon-btn.is-gold { margin-left: -8px; }   /* phone on the left, menu on the right */
-  .icon-btn.menu-toggle { margin-right: -4px; }
+  .icon-btn.menu-toggle { margin-right: -11px; }   /* the icon itself lines up with the page edge, like the logo */
   .brand { margin-right: auto; }
   .brand img { width: 48px; }
   .brand-name { font-size: 19px; }
