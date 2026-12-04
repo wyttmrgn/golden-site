@@ -156,7 +156,7 @@ button, input, select, textarea { font: inherit; }
   background: none; border: 0; color: var(--text-light); cursor: pointer; text-decoration: none;
 }
 .icon-btn svg { width: 22px; height: 22px; }
-.icon-btn.is-gold { color: var(--gold); }
+.icon-btn.is-gold, .icon-btn.menu-toggle { color: var(--gold); }
 
 .mobile-menu {
   display: none; position: absolute; left: 0; right: 0; top: 100%;
