@@ -188,7 +188,7 @@
     vis.forEach((s, i) => s.classList.toggle('is-extra', i >= SHOW));
     const collapsed = gallery.classList.contains('is-collapsed');
     more.hidden = !collapsed || vis.length <= SHOW;
-    more.textContent = `Show all ${vis.length} photos`;
+    more.textContent = `Show All ${vis.length} Photos`;
   }
   if (more) more.addEventListener('click', () => {
     gallery.classList.remove('is-collapsed'); more.hidden = true;
@@ -274,7 +274,7 @@
       label.textContent = `Question ${n} of ${total}`;
       fill.style.transform = `scaleX(${n / total})`;
       back.hidden = n === 1;
-      next.textContent = n === total ? 'Send my request' : 'Continue';
+      next.textContent = n === total ? 'Send My Request' : 'Continue';
       const cur = steps[n - 1]; enter(cur);
       const first = cur.querySelector('input.input');
       (first || cur.querySelector('legend')).focus({ preventScroll: true });

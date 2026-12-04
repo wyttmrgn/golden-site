@@ -165,7 +165,7 @@
 <body>
   <header class="top">
     <a class="brand" href="#/"><img src="assets/img/logo-mark.png" alt="Golden Landscaping" width="228" height="140"><b>Leads</b></a>
-    <div class="top-right"><p id="status" class="meta"></p><span class="sample" title="Every name, number and address here is made up">Sample data</span></div>
+    <div class="top-right"><p id="status" class="meta"></p><span class="sample" title="Every name, number and address here is made up">Sample Data</span></div>
   </header>
   <nav id="nav" aria-label="Screens">
     <a href="#/" data-screen="">New Leads</a>
@@ -179,10 +179,10 @@
 <script>
 (function () {
   var STAGES = [
-    { key: 'new', label: 'New' }, { key: 'contacted', label: 'Contacted' }, { key: 'site_visit', label: 'Site visit' },
-    { key: 'quote_sent', label: 'Quote sent' }, { key: 'won', label: 'Won' }, { key: 'lost', label: 'Lost' }
+    { key: 'new', label: 'New' }, { key: 'contacted', label: 'Contacted' }, { key: 'site_visit', label: 'Site Visit' },
+    { key: 'quote_sent', label: 'Quote Sent' }, { key: 'won', label: 'Won' }, { key: 'lost', label: 'Lost' }
   ];
-  var SERVICES = ['Patio or walkway', 'Retaining wall', 'French drain', 'Fence', 'Lighting', 'Sod or beds', 'Power washing or gutters'];
+  var SERVICES = ['Patio or Walkway', 'Retaining Wall', 'French Drain', 'Fence', 'Lighting', 'Sod or Beds', 'Power Washing or Gutters'];
   var TOWNS = ['Colonial Beach', 'Dahlgren', 'Fredericksburg', 'King George', 'Stafford'];
   var DAY = 864e5, NOW = Date.now();
   function ago(d, h) { return NOW - d * DAY - (h || 0) * 36e5; }
@@ -190,33 +190,33 @@
   // Made-up leads. Fields match the estimate form (name, phone, address, project, size, timeline, notes) plus the quote.
   // log: [how, days ago, what happened]. next: what Jeff does next and when it is due (days from now, negative = late).
   var LEADS = [
-    { name: 'Brenda Tolliver', phone: '(540) 555-0142', address: '118 Oak Hollow Ln, King George', service: 'Patio or walkway', size: 'About 320 sq ft', timeline: 'In 1 to 3 months', message: 'Want a paver patio off the back door, big enough for a table for six. Ground slopes a little toward the house.', status: 'new', at: ago(0, 2) },
-    { name: 'Darnell Pickett', phone: '(540) 555-0187', address: '4410 Kings Hwy, King George', service: 'French drain', size: 'About 60 linear ft', timeline: 'As soon as possible', message: 'Water sits along the side of the house after every rain and the crawlspace is getting damp.', status: 'new', at: ago(0, 5), text: true },
-    { name: 'Ellen Whitcomb', phone: '(540) 555-0119', address: '27 Riverside Dr, Dahlgren', service: 'Retaining wall', size: 'About 45 linear ft', timeline: 'In 1 to 3 months', message: 'Old timber wall along the driveway is rotting and leaning. Would like stone this time.', status: 'new', at: ago(1, 3) },
-    { name: 'Hector Salinas', phone: '(540) 555-0138', address: '9 Weedon St, Colonial Beach', service: 'Power washing or gutters', size: '', timeline: 'This month', message: 'Two story house, siding and the back deck. Gutters need cleaning too.', status: 'new', at: ago(1, 9), text: true },
+    { name: 'Brenda Tolliver', phone: '(540) 555-0142', address: '118 Oak Hollow Ln, King George', service: 'Patio or Walkway', size: 'About 320 sq ft', timeline: 'In 1 to 3 months', message: 'Want a paver patio off the back door, big enough for a table for six. Ground slopes a little toward the house.', status: 'new', at: ago(0, 2) },
+    { name: 'Darnell Pickett', phone: '(540) 555-0187', address: '4410 Kings Hwy, King George', service: 'French Drain', size: 'About 60 linear ft', timeline: 'As soon as possible', message: 'Water sits along the side of the house after every rain and the crawlspace is getting damp.', status: 'new', at: ago(0, 5), text: true },
+    { name: 'Ellen Whitcomb', phone: '(540) 555-0119', address: '27 Riverside Dr, Dahlgren', service: 'Retaining Wall', size: 'About 45 linear ft', timeline: 'In 1 to 3 months', message: 'Old timber wall along the driveway is rotting and leaning. Would like stone this time.', status: 'new', at: ago(1, 3) },
+    { name: 'Hector Salinas', phone: '(540) 555-0138', address: '9 Weedon St, Colonial Beach', service: 'Power Washing or Gutters', size: '', timeline: 'This month', message: 'Two story house, siding and the back deck. Gutters need cleaning too.', status: 'new', at: ago(1, 9), text: true },
     { name: 'Gail Ruffin', phone: '(540) 555-0102', address: '612 Lafayette Blvd, Fredericksburg', service: 'Lighting', size: '', timeline: 'Before the holidays', message: 'Path lights up the front walk and a couple on the big magnolia.', status: 'new', at: ago(0, 1) },
     { name: 'Wes Harrington', phone: '(540) 555-0163', address: '2280 Ridge Rd, King George', service: 'Fence', size: 'About 280 linear ft', timeline: 'In 1 to 3 months', message: 'Black aluminum fence around the back yard for the dogs.', status: 'contacted', at: ago(4), log: [['Call', 2, 'No answer, left a voicemail']], next: ['call', -1, 'Call back'] },
-    { name: 'Tamika Hollins', phone: '(540) 555-0193', address: '15 Cedar Grove Ct, Stafford', service: 'Sod or beds', size: 'About 2,000 sq ft', timeline: 'In the spring', message: 'Back yard is mostly mud since we built the addition. Sod and a bed along the fence.', status: 'contacted', at: ago(6), log: [['Text', 4, 'Wants a visit after the 15th']], next: ['text', 0, 'Text to book a visit'] },
-    { name: 'Roy Abernathy', phone: '(540) 555-0154', address: '7731 Caledon Rd, King George', service: 'Patio or walkway', size: 'About 90 sq ft', timeline: 'Just planning', message: 'Flagstone path from the driveway to the side door.', status: 'contacted', at: ago(8), log: [['Call', 7, 'Talked, wants pricing in February']], next: ['call', 60, 'Call in February'] },
-    { name: 'Marisol Quintero', phone: '(540) 555-0124', address: '340 Hanover St, Fredericksburg', service: 'Retaining wall', size: 'About 30 linear ft', timeline: 'In 1 to 3 months', message: 'Need a short wall to level the side yard so the kids can play.', status: 'site_visit', at: ago(5), log: [['Call', 4, 'Booked visit for today, 9:00 AM']], next: ['visit', 0, 'Site visit 9:00 AM'] },
-    { name: 'Calvin Brooks', phone: '(540) 555-0171', address: '58 Millbank Rd, King George', service: 'French drain', size: 'About 110 linear ft', timeline: 'As soon as possible', message: 'Back yard floods and the shed sits in water. Need it to drain to the ditch.', status: 'site_visit', at: ago(4), log: [['Text', 3, 'Booked visit for today, 2:00 PM']], next: ['visit', 0, 'Site visit 2:00 PM'] },
-    { name: 'Lorraine Petty', phone: '(540) 555-0178', address: '1906 Fall Hill Ave, Fredericksburg', service: 'Patio or walkway', size: 'About 400 sq ft', timeline: 'In 1 to 3 months', message: 'Paver patio with a fire pit, steps down from the deck.', status: 'quote_sent', budget: 16400, at: ago(9), log: [['Visit', 7, 'Measured, needs two steps off the deck'], ['Email', 5, 'Quote sent, $16,400']], next: ['call', -2, 'Follow up on quote'] },
+    { name: 'Tamika Hollins', phone: '(540) 555-0193', address: '15 Cedar Grove Ct, Stafford', service: 'Sod or Beds', size: 'About 2,000 sq ft', timeline: 'In the spring', message: 'Back yard is mostly mud since we built the addition. Sod and a bed along the fence.', status: 'contacted', at: ago(6), log: [['Text', 4, 'Wants a visit after the 15th']], next: ['text', 0, 'Text to book a visit'] },
+    { name: 'Roy Abernathy', phone: '(540) 555-0154', address: '7731 Caledon Rd, King George', service: 'Patio or Walkway', size: 'About 90 sq ft', timeline: 'Just planning', message: 'Flagstone path from the driveway to the side door.', status: 'contacted', at: ago(8), log: [['Call', 7, 'Talked, wants pricing in February']], next: ['call', 60, 'Call in February'] },
+    { name: 'Marisol Quintero', phone: '(540) 555-0124', address: '340 Hanover St, Fredericksburg', service: 'Retaining Wall', size: 'About 30 linear ft', timeline: 'In 1 to 3 months', message: 'Need a short wall to level the side yard so the kids can play.', status: 'site_visit', at: ago(5), log: [['Call', 4, 'Booked visit for today, 9:00 AM']], next: ['visit', 0, 'Site visit 9:00 AM'] },
+    { name: 'Calvin Brooks', phone: '(540) 555-0171', address: '58 Millbank Rd, King George', service: 'French Drain', size: 'About 110 linear ft', timeline: 'As soon as possible', message: 'Back yard floods and the shed sits in water. Need it to drain to the ditch.', status: 'site_visit', at: ago(4), log: [['Text', 3, 'Booked visit for today, 2:00 PM']], next: ['visit', 0, 'Site visit 2:00 PM'] },
+    { name: 'Lorraine Petty', phone: '(540) 555-0178', address: '1906 Fall Hill Ave, Fredericksburg', service: 'Patio or Walkway', size: 'About 400 sq ft', timeline: 'In 1 to 3 months', message: 'Paver patio with a fire pit, steps down from the deck.', status: 'quote_sent', budget: 16400, at: ago(9), log: [['Visit', 7, 'Measured, needs two steps off the deck'], ['Email', 5, 'Quote sent, $16,400']], next: ['call', -2, 'Follow up on quote'] },
     { name: 'Dwayne Cutler', phone: '(540) 555-0131', address: '13 Potomac Dr, Dahlgren', service: 'Fence', size: 'About 190 linear ft', timeline: 'In 1 to 3 months', message: 'Privacy fence along the back line, 6 foot.', status: 'quote_sent', budget: 7900, at: ago(10), log: [['Text', 6, 'Quote sent, $7,900']], next: ['text', 0, 'Follow up on quote'] },
-    { name: 'Nadine Forbes', phone: '(540) 555-0166', address: '420 Purkins Corner Rd, King George', service: 'Retaining wall', size: 'About 60 linear ft', timeline: 'This month', message: 'Hillside behind the house is washing onto the patio.', status: 'quote_sent', budget: 12300, at: ago(12), log: [['Visit', 9, 'Wall needs drainage behind it'], ['Text', 8, 'Quote sent, $12,300']], next: ['call', -4, 'Follow up on quote'] },
-    { name: 'Gordon Pruitt', phone: '(540) 555-0156', address: '88 Sealston Rd, King George', service: 'Sod or beds', size: 'About 1,200 sq ft', timeline: 'This month', message: 'New sod in the front and fresh mulch in the beds.', status: 'won', budget: 3100, at: ago(14), log: [['Text', 12, 'Quote sent, $3,100'], ['Call', 10, 'Said yes, booked for Tuesday'], ['Job', 3, 'Done, sent before and after photos']] },
+    { name: 'Nadine Forbes', phone: '(540) 555-0166', address: '420 Purkins Corner Rd, King George', service: 'Retaining Wall', size: 'About 60 linear ft', timeline: 'This month', message: 'Hillside behind the house is washing onto the patio.', status: 'quote_sent', budget: 12300, at: ago(12), log: [['Visit', 9, 'Wall needs drainage behind it'], ['Text', 8, 'Quote sent, $12,300']], next: ['call', -4, 'Follow up on quote'] },
+    { name: 'Gordon Pruitt', phone: '(540) 555-0156', address: '88 Sealston Rd, King George', service: 'Sod or Beds', size: 'About 1,200 sq ft', timeline: 'This month', message: 'New sod in the front and fresh mulch in the beds.', status: 'won', budget: 3100, at: ago(14), log: [['Text', 12, 'Quote sent, $3,100'], ['Call', 10, 'Said yes, booked for Tuesday'], ['Job', 3, 'Done, sent before and after photos']] },
     { name: 'Shirley Vance', phone: '(540) 555-0109', address: '241 Washington Ave, Colonial Beach', service: 'Lighting', size: '', timeline: 'Before the holidays', message: 'Uplights on the front of the house and along the walk.', status: 'won', budget: 2650, at: ago(15), log: [['Call', 13, 'Said yes'], ['Job', 0, 'Install set for Dec 6']] },
-    { name: 'Terrence Ladd', phone: '(540) 555-0115', address: '6012 Dahlgren Rd, King George', service: 'Power washing or gutters', size: '', timeline: 'This month', message: '', status: 'won', budget: 480, at: ago(13), manual: true, log: [['Call', 13, 'Called in, not from the website'], ['Job', 9, 'Done']] },
-    { name: 'Opal Simmons', phone: '(540) 555-0183', address: '35 Ferry Rd, Fredericksburg', service: 'Patio or walkway', size: 'About 150 sq ft', timeline: 'In 1 to 3 months', message: 'Front walkway to match the new porch.', status: 'won', budget: 5800, at: ago(20), log: [['Text', 18, 'Said yes'], ['Job', 15, 'Done, asked for a Facebook review']] },
+    { name: 'Terrence Ladd', phone: '(540) 555-0115', address: '6012 Dahlgren Rd, King George', service: 'Power Washing or Gutters', size: '', timeline: 'This month', message: '', status: 'won', budget: 480, at: ago(13), manual: true, log: [['Call', 13, 'Called in, not from the website'], ['Job', 9, 'Done']] },
+    { name: 'Opal Simmons', phone: '(540) 555-0183', address: '35 Ferry Rd, Fredericksburg', service: 'Patio or Walkway', size: 'About 150 sq ft', timeline: 'In 1 to 3 months', message: 'Front walkway to match the new porch.', status: 'won', budget: 5800, at: ago(20), log: [['Text', 18, 'Said yes'], ['Job', 15, 'Done, asked for a Facebook review']] },
     { name: 'Lyle Garrison', phone: '(540) 555-0147', address: '502 Garrisonville Rd, Stafford', service: 'Fence', size: 'About 320 linear ft', timeline: 'Just planning', message: 'Split rail along the front of the property.', status: 'lost', budget: 6200, at: ago(22), log: [['Text', 18, 'Quote sent, $6,200'], ['Text', 12, 'Went with a cheaper quote']] },
-    { name: 'Faye Kittredge', phone: '(540) 555-0129', address: '19 Office Hall Rd, King George', service: 'Retaining wall', size: 'About 80 linear ft', timeline: 'Just planning', message: 'Terraced beds on the slope out back.', status: 'lost', at: ago(25), log: [['Call', 23, 'Out of budget for now, try in spring']] }
+    { name: 'Faye Kittredge', phone: '(540) 555-0129', address: '19 Office Hall Rd, King George', service: 'Retaining Wall', size: 'About 80 linear ft', timeline: 'Just planning', message: 'Terraced beds on the slope out back.', status: 'lost', at: ago(25), log: [['Call', 23, 'Out of budget for now, try in spring']] }
   ];
 
   // Anything sent through this site's forms on this phone (demo mode saves them locally) joins the list as a new lead.
   function serviceOf(text) {
     var t = (text || '').toLowerCase();
-    var map = [['patio', 'Patio or walkway'], ['walk', 'Patio or walkway'], ['wall', 'Retaining wall'], ['drain', 'French drain'], ['fence', 'Fence'], ['light', 'Lighting'], ['sod', 'Sod or beds'], ['bed', 'Sod or beds'], ['wash', 'Power washing or gutters'], ['gutter', 'Power washing or gutters']];
+    var map = [['patio', 'Patio or Walkway'], ['walk', 'Patio or Walkway'], ['wall', 'Retaining Wall'], ['drain', 'French Drain'], ['fence', 'Fence'], ['light', 'Lighting'], ['sod', 'Sod or Beds'], ['bed', 'Sod or Beds'], ['wash', 'Power Washing or Gutters'], ['gutter', 'Power Washing or Gutters']];
     for (var i = 0; i < map.length; i++) if (t.indexOf(map[i][0]) !== -1) return map[i][1];
-    return 'Not sure yet';
+    return 'Not Sure Yet';
   }
   try {
     JSON.parse(localStorage.getItem('gl-demo-leads') || '[]').forEach(function (w) {
@@ -255,20 +255,20 @@
     return '<span class="tag' + cls + '">' + esc(stage(l).label) + '</span>';
   }
   function tc(s) { return s.replace(/(^|\s)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
-  function svcShort(s) { return { 'Patio or walkway': 'Patio', 'Power washing or gutters': 'Washing, gutters' }[s] || s; }
+  function svcShort(s) { return { 'Patio or Walkway': 'Patio', 'Power Washing or Gutters': 'Washing, Gutters' }[s] || s; }
   function source(l) { return l.manual ? 'Called in' : l.web ? (l.form + ', from your site') : 'Estimate request'; }
 
   // ---------- New leads ----------
   function newCard(l) {
     var today = NOW - l.at < DAY;
     return '<li class="card"><div class="card-top"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a>'
-      + '<span class="tag hot">' + (today ? 'New today' : 'New') + '</span></div>'
+      + '<span class="tag hot">' + (today ? 'New Today' : 'New') + '</span></div>'
       + '<p class="sub">' + esc(town(l)) + ' · ' + esc(l.service) + (l.size ? ', ' + esc(l.size.replace('About', 'about')) : '') + '</p>'
       + '<p class="meta">Came in ' + since(l.at) + ' · ' + (l.manual ? 'called in' : l.web ? 'from your site' : 'website form') + '</p>'
       + (l.message ? '<p class="quote">' + esc(l.message) + '</p>' : '<p class="quote" style="color:var(--muted)">No message</p>')
       + '<dl class="mini"><dt>Phone</dt><dd>' + esc(l.phone || 'Not given') + '</dd><dt>Address</dt><dd>' + esc(l.address) + '</dd></dl>'
       + '<div class="actions">' + (l.phone ? '<a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call</a><a class="btn" href="sms:' + tel(l) + '" data-sample>Text</a>' : '')
-      + '<button type="button" data-contact="' + l.id + '">Mark contacted</button></div></li>';
+      + '<button type="button" data-contact="' + l.id + '">Mark Contacted</button></div></li>';
   }
   function renderToday() {
     var fresh = LEADS.filter(function (l) { return l.status === 'new'; }).sort(function (a, b) { return b.at - a.at; });
@@ -285,7 +285,7 @@
   }
 
   // ---------- Board ----------
-  function svcList() { return SERVICES.concat(LEADS.some(function (l) { return l.service === 'Not sure yet'; }) ? ['Not sure yet'] : []); }
+  function svcList() { return SERVICES.concat(LEADS.some(function (l) { return l.service === 'Not Sure Yet'; }) ? ['Not Sure Yet'] : []); }
   function svcChips(list) {
     return '<div class="chips" role="group" aria-label="Project">'
       + ['all'].concat(svcList()).map(function (s) {
@@ -302,7 +302,7 @@
   function renderBoard() {
     var list = bySvc(LEADS).filter(function (l) { return !F.town || town(l) === F.town; });
     view.innerHTML = '<div class="filters board-filters"><div class="chip-rows">' + svcChips(LEADS) + '</div>'
-      + '<select id="town" aria-label="Town"><option value="">All towns</option>' + TOWNS.map(function (t) { return '<option' + (F.town === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>'
+      + '<select id="town" aria-label="Town"><option value="">All Towns</option>' + TOWNS.map(function (t) { return '<option' + (F.town === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>'
       + '<div class="chips board-tabs" role="group" aria-label="Stage">' + STAGES.map(function (s) {
         return '<button type="button" data-col="' + s.key + '" aria-pressed="' + (F.col === s.key) + '">' + s.label + ' <small>' + list.filter(function (l) { return l.status === s.key; }).length + '</small></button>';
       }).join('') + '</div>'
@@ -311,7 +311,7 @@
         return '<section class="column' + (F.col === s.key ? ' chosen' : '') + '" aria-label="' + s.label + '" style="border:0;padding:0"><h2>' + tc(s.label) + ' (' + items.length + ')</h2>'
           + '<ul class="cards">' + (items.length ? items.map(function (l) {
             return '<li class="card"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a><p class="sub">' + esc(town(l)) + '</p>'
-              + '<div class="tags"><span class="tag">' + esc(svcShort(l.service)) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + (l.manual ? '<span class="tag">Called in</span>' : '') + (l.web ? '<span class="tag hot">Your site</span>' : '') + '</div>'
+              + '<div class="tags"><span class="tag">' + esc(svcShort(l.service)) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + (l.manual ? '<span class="tag">Called In</span>' : '') + (l.web ? '<span class="tag hot">Your Site</span>' : '') + '</div>'
               + stageSelect(l) + '</li>';
           }).join('') : '<li class="meta" style="padding:6px 2px">Nothing here</li>') + '</ul></section>';
       }).join('') + '</div>';
@@ -339,14 +339,14 @@
         + '<span class="c-last">' + (e ? '<span class="tag hot">' + esc(e.how) + ' · ' + date(e.at) + '</span>' : '<span class="tag">Came in ' + date(l.at) + '</span>') + '</span></a></li>';
     }).join('');
     view.innerHTML = '<div class="filters"><input type="search" id="q" placeholder="Search name, road, phone" aria-label="Search leads" value="' + esc(F.q) + '">'
-      + '<select id="sort" aria-label="Sort"><option value="newest">Sort: newest first</option><option value="stage">Sort: stage</option><option value="budget">Sort: quote</option><option value="name">Sort: name</option></select>'
+      + '<select id="sort" aria-label="Sort"><option value="newest">Sort: Newest First</option><option value="stage">Sort: Stage</option><option value="budget">Sort: Quote</option><option value="name">Sort: Name</option></select>'
       + '<div class="chip-rows">' + svcChips(searched)
-      + '<div class="chips" role="group" aria-label="Stage"><button type="button" data-stagef="all" aria-pressed="' + (F.stage === 'all') + '">Any stage <small>' + stagePool.length + '</small></button>'
+      + '<div class="chips" role="group" aria-label="Stage"><button type="button" data-stagef="all" aria-pressed="' + (F.stage === 'all') + '">Any Stage <small>' + stagePool.length + '</small></button>'
       + STAGES.map(function (s) { return '<button type="button" data-stagef="' + s.key + '" aria-pressed="' + (F.stage === s.key) + '">' + s.label + ' <small>' + stagePool.filter(function (l) { return l.status === s.key; }).length + '</small></button>'; }).join('')
       + '</div></div></div>'
       + '<p class="meta count">' + list.length + (list.length === 1 ? ' lead' : ' leads') + '</p>'
-      + (list.length ? '<div class="thead"><span class="c-name">Name</span><span class="c-town">Town</span><span class="c-svc">Project</span><span class="c-stage">Stage</span><span class="c-budget">Quote</span><span class="c-phone">Phone</span><span class="c-last">Last contact</span></div><ul class="rows">' + rows + '</ul>'
-        : '<div class="empty"><p>No leads match' + (F.q ? ' “' + esc(F.q) + '”' : '') + '.</p><div class="actions"><button type="button" data-clear>Clear search and filters</button></div></div>');
+      + (list.length ? '<div class="thead"><span class="c-name">Name</span><span class="c-town">Town</span><span class="c-svc">Project</span><span class="c-stage">Stage</span><span class="c-budget">Quote</span><span class="c-phone">Phone</span><span class="c-last">Last Contact</span></div><ul class="rows">' + rows + '</ul>'
+        : '<div class="empty"><p>No leads match' + (F.q ? ' “' + esc(F.q) + '”' : '') + '.</p><div class="actions"><button type="button" data-clear>Clear Search and Filters</button></div></div>');
     document.getElementById('sort').value = F.sort;
     if (keepFocus) { var qi = document.getElementById('q'); qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
     status.textContent = LEADS.length + ' leads';
@@ -366,7 +366,7 @@
       + (l.message ? '<section><h2>What They Asked For</h2><p class="quote" style="font-size:18px;color:var(--paper)">' + esc(l.message) + '</p></section>' : '')
       + '<section><h2>History</h2><ul class="history">' + hist + '</ul></section>'
       + '<section><h2>Notes</h2><div>' + (l.notes.length ? l.notes.map(function (n) { return '<p style="margin-bottom:10px">' + esc(n.body) + ' <span class="meta">' + since(n.at) + '</span></p>'; }).join('') : '<p class="meta">No notes yet.</p>') + '</div>'
-      + '<div class="stack"><textarea id="note" placeholder="Gate code, dog in the yard, wants stone to match the house…" aria-label="Add a note"></textarea><button type="button" data-note="' + l.id + '">Save note</button></div></section>'
+      + '<div class="stack"><textarea id="note" placeholder="Gate code, dog in the yard, wants stone to match the house…" aria-label="Add a note"></textarea><button type="button" data-note="' + l.id + '">Save Note</button></div></section>'
       + '</div><div>'
       + '<section><h2>Stage</h2>' + stageSelect(l) + '</section>'
       + '<section><h2>Details</h2><dl><dt>Address</dt><dd>' + esc(l.address) + (/,/.test(l.address) && !/\bVA\b/i.test(l.address) ? ', VA' : '') + '</dd>'
@@ -375,7 +375,7 @@
       + (l.timeline ? '<dt>When</dt><dd>' + esc(l.timeline) + '</dd>' : '')
       + '<dt>Quote</dt><dd>' + (l.budget ? money(l.budget) : 'Not quoted yet') + '</dd>'
       + (l.email ? '<dt>Email</dt><dd>' + esc(l.email) + '</dd>' : '')
-      + '<dt>Source</dt><dd>' + esc(source(l)) + '</dd><dt>Came in</dt><dd>' + date(l.at) + '</dd></dl></section>'
+      + '<dt>Source</dt><dd>' + esc(source(l)) + '</dd><dt>Came In</dt><dd>' + date(l.at) + '</dd></dl></section>'
       + '</div></div>';
     status.textContent = '';
   }

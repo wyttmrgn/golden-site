@@ -2,19 +2,19 @@
 // No prices are shown. The request goes to the form pipeline through GL.sendLead (main.js).
 (function () {
   const TYPES = [
-    { id: 'patio', label: 'Patio or walkway', desc: 'Pavers or stone, with borders and steps', unit: 'sq ft', min: 50, max: 2000, step: 10, def: 400, hint: 'Typical 150 to 800' },
-    { id: 'wall', label: 'Retaining wall', desc: 'Block walls for slopes, beds and terraces', unit: 'linear ft', min: 10, max: 300, step: 5, def: 50, hint: 'Typical 20 to 120' },
-    { id: 'drain', label: 'French drain', desc: 'Move standing water away from the yard and house', unit: 'linear ft', min: 10, max: 500, step: 10, def: 80, hint: 'Typical 40 to 200' },
+    { id: 'patio', label: 'Patio or Walkway', desc: 'Pavers or stone, with borders and steps', unit: 'sq ft', min: 50, max: 2000, step: 10, def: 400, hint: 'Typical 150 to 800' },
+    { id: 'wall', label: 'Retaining Wall', desc: 'Block walls for slopes, beds and terraces', unit: 'linear ft', min: 10, max: 300, step: 5, def: 50, hint: 'Typical 20 to 120' },
+    { id: 'drain', label: 'French Drain', desc: 'Move standing water away from the yard and house', unit: 'linear ft', min: 10, max: 500, step: 10, def: 80, hint: 'Typical 40 to 200' },
     { id: 'fence', label: 'Fence', desc: 'Privacy, pets and property lines', unit: 'linear ft', min: 20, max: 1000, step: 10, def: 150, hint: 'Typical 100 to 400' },
-    { id: 'light', label: 'Outdoor lighting', desc: 'Landscape and roofline lighting', unit: 'lights', min: 2, max: 60, step: 1, def: 10, hint: 'Typical 6 to 20' },
-    { id: 'sod', label: 'Sod and beds', desc: 'New sod, beds, stone and plantings', unit: 'sq ft', min: 100, max: 10000, step: 50, def: 1000, hint: 'Typical 500 to 3,000' },
-    { id: 'wash', label: 'Power washing', desc: 'Siding, walks, patios and driveways' },
-    { id: 'gutter', label: 'Gutter cleaning', desc: 'Clear gutters and downspouts' },
-    { id: 'other', label: 'Something else', desc: 'Tell us about it on the last step' }
+    { id: 'light', label: 'Outdoor Lighting', desc: 'Landscape and roofline lighting', unit: 'lights', min: 2, max: 60, step: 1, def: 10, hint: 'Typical 6 to 20' },
+    { id: 'sod', label: 'Sod and Beds', desc: 'New sod, beds, stone and plantings', unit: 'sq ft', min: 100, max: 10000, step: 50, def: 1000, hint: 'Typical 500 to 3,000' },
+    { id: 'wash', label: 'Power Washing', desc: 'Siding, walks, patios and driveways' },
+    { id: 'gutter', label: 'Gutter Cleaning', desc: 'Clear gutters and downspouts' },
+    { id: 'other', label: 'Something Else', desc: 'Tell us about it on the last step' }
   ];
   const NAMES = ['Your project', 'Size and timing', 'Address and contact'];
-  const KEY = 'gl-estimate-v2';
-  const state = { step: 1, picked: new Set(), qty: {}, unsure: false, timeline: 'In 1–3 months' };
+  const KEY = 'gl-estimate-v3';
+  const state = { step: 1, picked: new Set(), qty: {}, unsure: false, timeline: 'In 1–3 Months' };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved) {
@@ -122,7 +122,7 @@
     if (s < 4) $('step-label').textContent = `${s} of 3`;
     $('back').hidden = s === 1 || s === 4;
     $('next').hidden = s >= 3;
-    $('next').textContent = s === 1 ? 'Continue' : 'Continue to your details';
+    $('next').textContent = s === 1 ? 'Continue' : 'Continue to Your Details';
     $('next').disabled = s === 1 && state.picked.size === 0;
     $('reveal').hidden = s !== 3;
     $('est-nav').hidden = s === 4;
