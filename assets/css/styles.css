@@ -15,9 +15,9 @@
   --rule-light: rgba(255,255,255, 0.12);
 
   /* Limestone ramp (light sections). Tinted warm like the ink ramp, so the site never mixes warm and cool greys */
-  --stone: #EDECE8;
-  --stone-card: #F8F7F5;
-  --stone-raised: #E2E0DB;
+  --stone: #F6F5F2;
+  --stone-card: #FFFFFF;
+  --stone-raised: #EBE9E5;
   --text-dark: #1C1B19;
   --text-dark-2: #4F4C47;
   --text-dark-3: #64615B;
