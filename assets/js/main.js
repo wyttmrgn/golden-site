@@ -272,6 +272,8 @@
     const CKEY = 'gl-consult-v1';
     const fields = ['address', 'name', 'phone', 'email'];
     const pressedIn = (id) => [...document.querySelectorAll(`#${id} [aria-pressed="true"]`)].map((b) => b.textContent.trim());
+    // Question 2 moves on by itself once a timing is tapped, so its Continue button only shows when coming back to an answer already picked
+    const syncNext = () => { next.hidden = step === 2 && !document.querySelector('#consult-timeline [aria-pressed="true"]'); };
     const save = () => {
       const data = { step, projects: pressedIn('consult-projects'), timeline: pressedIn('consult-timeline'), time: pressedIn('consult-time') };
       fields.forEach((f) => { data[f] = cForm[f].value; });
@@ -283,6 +285,7 @@
       label.textContent = `Question ${n} of ${total}`;
       back.hidden = n === 1;
       next.textContent = n === total ? 'Send My Request' : 'Continue';
+      syncNext();
       save();
       const cur = steps[n - 1]; enter(cur);
       const first = cur.querySelector('input.input');
@@ -306,6 +309,7 @@
     });
     // Picking a timeline answers question 2, so move on after a beat that shows the choice landed
     single(document.getElementById('consult-timeline'), () => setTimeout(() => { if (step === 2) go(3); }, 220));
+    document.getElementById('consult-timeline').addEventListener('click', syncNext);
     single(document.getElementById('consult-time'));
     document.querySelectorAll('a[href$="#consult"][data-project]').forEach((a) => a.addEventListener('click', () => {
       const chip = projects.querySelector(`[data-project="${a.dataset.project}"]`);
@@ -327,6 +331,7 @@
           label.textContent = `Question ${step} of ${total}`;
           back.hidden = false;
           next.textContent = step === total ? 'Send My Request' : 'Continue';
+          syncNext();
         }
       }
     } catch (e) {}
