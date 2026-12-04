@@ -103,6 +103,16 @@
   // Leads go to the Morgan Web Co form pipeline (handleFormIntake in the morgan-web-co Worker).
   // The Turnstile token is sent whole: it runs past 500 characters and a cut token fails.
   const FORMS_URL = 'https://dashboard.morganwebco.com/api/forms';
+  // LIVE = false while this is a mockup: nothing is sent and Turnstile never loads. Each request is
+  // kept on this device instead, so it shows up in the CRM mockup (crm.html). To go live, set LIVE
+  // to true, add the site to the D1 sites table and the hostname to the Turnstile widget.
+  const LIVE = false;
+  const DEMO_KEY = 'gl-demo-leads';
+  if (LIVE && document.querySelector('.cf-turnstile')) {
+    const ts = document.createElement('script');
+    ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; ts.async = true; ts.defer = true;
+    document.head.appendChild(ts);
+  }
   const PHONE = '(571) 591-9283', TEL = 'tel:+15715919283';
   async function turnstileToken(form) {
     const field = () => form.querySelector('[name="cf-turnstile-response"]');
@@ -121,6 +131,15 @@
     let slow;
     if (button) { button.disabled = true; slow = setTimeout(() => { button.textContent = 'Sending…'; }, 300); }
     try {
+      if (!LIVE) {
+        await new Promise((r) => setTimeout(r, 700));
+        try {
+          const saved = JSON.parse(localStorage.getItem(DEMO_KEY) || '[]');
+          saved.push(Object.assign({}, fields, { submitted_at: new Date().toISOString() }));
+          localStorage.setItem(DEMO_KEY, JSON.stringify(saved.slice(-20)));
+        } catch (e) { /* storage off: the demo still shows success */ }
+        return true;
+      }
       const token = await turnstileToken(form);
       const res = await fetch(FORMS_URL, {
         method: 'POST',

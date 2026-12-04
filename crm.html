@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leads | Golden Landscaping (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#161310">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #161310; --raised: #1C1915; --input: #25221F;
+  --fg: #F1EAE1; --fg-2: #D3CDC4; --fg-3: #BDB6AD;
+  --line: rgba(241, 234, 225, 0.12); --line-2: rgba(241, 234, 225, 0.28);
+  --gold: #D4AF37; --on-gold: #221901; --won: #9FC48A; --lost: #EFA187;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ink); color: var(--fg); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, .btn { font: 600 14px/1.2 var(--sans); color: var(--fg); background: transparent; border: 1px solid var(--line-2); border-radius: 2px; padding: 0 18px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; white-space: nowrap; transition: background-color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-out); }
+button:active, .btn:active { transform: scale(0.97); }
+button:focus-visible, .btn:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.gold { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+@media (hover: hover) and (pointer: fine) { .gold:hover { background: #E2C254; } button:not(.gold):hover, .btn:not(.gold):hover { border-color: var(--fg-3); } }
+select, input, textarea { font: 400 16px var(--sans); color: var(--fg); background: var(--input); border: 1px solid #807C76; border-radius: 2px; min-height: 44px; padding: 0 12px; }
+textarea { padding: 10px 12px; width: 100%; resize: vertical; min-height: 88px; }
+
+.demo { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: center; padding: 8px 16px; background: var(--gold); color: var(--on-gold); font-size: 13px; font-weight: 600; text-align: center; }
+.demo button { min-height: 32px; padding: 0 12px; border-color: rgba(34, 25, 1, 0.4); color: var(--on-gold); font-size: 13px; }
+
+header { border-bottom: 1px solid var(--line); }
+.top { max-width: 1320px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 48px); display: flex; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 46px; height: auto; }
+.brand b { font: 600 19px/1 var(--serif); color: var(--gold); }
+.brand span { display: block; margin-top: 3px; font-size: 12px; color: var(--fg-3); }
+.count { margin-left: auto; font-size: 14px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+nav { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); display: flex; gap: 4px; }
+nav button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--fg-3); padding: 0 16px; min-height: 48px; }
+nav button.on { color: var(--fg); border-bottom-color: var(--gold); }
+
+main { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px) 72px; }
+h1 { font: 500 clamp(30px, 4vw, 40px)/1.15 var(--serif); letter-spacing: -0.01em; margin: 0 0 20px; }
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.tile { background: var(--raised); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.tile span { font-size: 13px; color: var(--fg-3); }
+.tile b { font: 500 30px/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+.tile.hot { box-shadow: inset 0 2px 0 var(--gold); }
+.label { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); margin: 32px 0 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; align-items: start; }
+.card { background: var(--raised); padding: 16px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-width: 0; border: 1px solid transparent; transition: border-color 150ms ease; }
+@media (hover: hover) and (pointer: fine) { .card:hover { border-color: var(--line-2); } }
+.name { all: unset; font: 600 17px/1.3 var(--sans); color: var(--fg); cursor: pointer; overflow-wrap: anywhere; }
+.name:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sub { font-size: 14px; color: var(--fg-2); }
+.snippet { font-size: 14px; color: var(--fg-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meta { font-size: 13px; color: var(--fg-3); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.chip { font-size: 12px; font-weight: 500; line-height: 1.4; padding: 3px 8px; border-radius: 2px; background: var(--input); color: var(--fg-2); }
+.chip.web { background: rgba(212, 175, 55, 0.16); color: #E9CF7A; }
+.chip.won { background: rgba(159, 196, 138, 0.14); color: var(--won); }
+.chip.lost { background: rgba(239, 161, 135, 0.12); color: var(--lost); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.empty { color: var(--fg-3); padding: 24px 0; }
+
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 10px; overflow-x: auto; padding-bottom: 8px; }
+.col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.col .label { margin: 0 0 4px; }
+.col select { width: 100%; margin-top: 6px; font-size: 14px; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.bar input { flex: 1; min-width: 200px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.pills button { min-height: 40px; padding: 0 14px; font-weight: 500; }
+.pills button.on { background: var(--fg); border-color: var(--fg); color: var(--ink); }
+.pills b { font-weight: 400; opacity: 0.7; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 12px 8px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--fg-2); vertical-align: middle; }
+tbody tr { cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { tbody tr:hover { background: rgba(241, 234, 225, 0.03); } }
+
+dialog { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; background: var(--raised); color: var(--fg); border: 1px solid var(--line); padding: 24px; }
+dialog[open] { animation: pop 220ms var(--ease-out); }
+@keyframes pop { from { opacity: 0; transform: scale(0.97); } }
+dialog::backdrop { background: rgba(10, 8, 6, 0.72); }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.head h2 { margin: 0; font: 500 26px/1.2 var(--serif); }
+.facts { margin: 16px 0; }
+.facts td { border: 0; padding: 6px 16px 6px 0; color: var(--fg); vertical-align: top; }
+.facts td:first-child { font-size: 13px; color: var(--fg-3); white-space: nowrap; width: 1%; }
+.facts a { color: #E9CF7A; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; margin: 16px 0; }
+.note { box-shadow: inset 2px 0 0 var(--line-2); padding-left: 12px; margin-bottom: 12px; }
+.note span { font-size: 12px; color: var(--fg-3); }
+.note p { margin: 2px 0 0; white-space: pre-wrap; }
+
+@media (max-width: 900px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .brand img { width: 38px; }
+  nav button { flex: 1; padding: 0 8px; }
+  .cards { grid-template-columns: 1fr; }
+  .board { grid-auto-columns: 82%; scroll-snap-type: x mandatory; margin: 0 calc(clamp(16px, 4vw, 48px) * -1); padding: 0 clamp(16px, 4vw, 48px) 8px; }
+  .col { scroll-snap-align: start; }
+  .actions .btn, .actions button { flex: 1; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; }
+  tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 2px 0; }
+  td:empty { display: none; }
+  td[data-label]::before { content: attr(data-label) ": "; color: var(--fg-3); }
+}
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } button:active, .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<div class="demo" role="note">Demo with sample leads. None of these are real customers. <button type="button" id="reset">Reset demo</button></div>
+<header>
+  <div class="top">
+    <a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt="" width="228" height="140"><div><b>Golden Landscaping</b><span>Leads</span></div></a>
+    <div class="count" id="count"></div>
+  </div>
+  <nav id="tabs" aria-label="Views">
+    <button type="button" data-view="today">Today</button>
+    <button type="button" data-view="board">Board</button>
+    <button type="button" data-view="leads">All leads</button>
+  </nav>
+</header>
+<main id="view"></main>
+<dialog id="dialog" aria-label="Lead"></dialog>
+
+<script>
+(function () {
+  // Demo only: sample leads live in this page and in this device's storage. Nothing is sent anywhere.
+  const STAGES = [
+    { key: 'new', label: 'New', type: 'open' },
+    { key: 'contacted', label: 'Contacted', type: 'open' },
+    { key: 'site_visit', label: 'Site visit', type: 'open' },
+    { key: 'quote_sent', label: 'Quote sent', type: 'open' },
+    { key: 'won', label: 'Won', type: 'won' },
+    { key: 'lost', label: 'Lost', type: 'lost' }
+  ];
+  const H = 3600e3, D = 24 * H;
+  const SAMPLE = [
+    { id: 1, name: 'Megan Carter', phone: '(540) 555-0142', email: 'megan.c@example.com', ago: 0.4 * H, status: 'new', form: 'Estimate request', projects: 'Patio or walkway (about 450 sq ft)', address: 'Oak Hollow Ln, King George', timeline: 'In 1–3 months', message: 'Want a paver patio off the back deck with room for a table and a fire pit.' },
+    { id: 2, name: 'Darnell Brooks', phone: '(540) 555-0187', ago: 3 * H, status: 'new', form: 'Walk-through request', projects: 'French drain', address: 'Kings Hwy, King George', timeline: 'As soon as possible', best_time_to_call: 'Evening', message: 'Water sits along the side of the house every time it rains.' },
+    { id: 3, name: 'Patricia Nguyen', phone: '(540) 555-0119', email: 'pnguyen@example.com', ago: 1.2 * D, status: 'new', form: 'Estimate request', projects: 'Fence (about 220 linear ft), Sod and beds', address: 'Lafayette Blvd, Fredericksburg', timeline: 'In 3–6 months' },
+    { id: 4, name: 'Tom Haskins', phone: '(540) 555-0164', ago: 2 * D, status: 'contacted', form: 'Walk-through request', projects: 'Retaining wall', address: 'Dahlgren Rd, King George', timeline: 'In 1–3 months', notes: [['Left a voicemail, will try again Thursday.', 1.8 * D], ['Talked. Wants the slope by the driveway terraced. Coming out Saturday.', 0.6 * D]] },
+    { id: 5, name: 'Angela Ruiz', phone: '(540) 555-0133', email: 'angela.ruiz@example.com', ago: 4 * D, status: 'contacted', form: 'Estimate request', projects: 'Outdoor lighting (about 12 lights)', address: 'Caledon Rd, King George', timeline: 'Just planning', notes: [['Sent photos of the roofline lighting jobs. Thinking it over.', 3 * D]] },
+    { id: 6, name: 'Kevin and Sara Mills', phone: '(540) 555-0175', ago: 6 * D, status: 'site_visit', form: 'Walk-through request', projects: 'Patio or walkway, Retaining wall', address: 'Plank Rd, Fredericksburg', timeline: 'In 1–3 months', notes: [['Walk-through booked for Tuesday at 10.', 5 * D]] },
+    { id: 7, name: 'Lisa Grant', phone: '(540) 555-0128', ago: 9 * D, status: 'quote_sent', form: 'Estimate request', projects: 'Sod and beds (about 2,000 sq ft)', address: 'Ridge Rd, King George', timeline: 'As soon as possible', notes: [['Measured. Front and side yard, new beds along the walk.', 7 * D], ['Quote sent by text. Follow up Friday.', 6 * D]] },
+    { id: 8, name: 'Robert Fields', phone: '(540) 555-0156', ago: 12 * D, status: 'quote_sent', form: 'Phone call', projects: 'Power washing, Gutter cleaning', address: 'Route 3, King George', timeline: 'In 1–3 months', notes: [['Called in. Quote sent for house and driveway.', 11 * D]] },
+    { id: 9, name: 'Janet Okafor', phone: '(540) 555-0191', ago: 18 * D, status: 'won', form: 'Walk-through request', projects: 'Patio or walkway', address: 'Mount Rd, King George', timeline: 'In 1–3 months', notes: [['Signed. Starting the 14th.', 10 * D]] },
+    { id: 10, name: 'Chris Delgado', phone: '(540) 555-0109', ago: 21 * D, status: 'won', form: 'Estimate request', projects: 'Fence (about 300 linear ft)', address: 'Fall Hill Ave, Fredericksburg', timeline: 'As soon as possible', notes: [['Done. Asked him to leave a Facebook review.', 4 * D]] },
+    { id: 11, name: 'Mark Ellison', phone: '(540) 555-0170', ago: 25 * D, status: 'lost', form: 'Estimate request', projects: 'Retaining wall (about 40 linear ft)', address: 'Salem Church Rd, Fredericksburg', timeline: 'Just planning', notes: [['Went with a cheaper quote. Check back in the spring.', 15 * D]] }
+  ];
+  const STORE = 'gl-crm-demo', WEB = 'gl-demo-leads';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const now = Date.now();
+
+  // Build the lead list: the samples, plus anything sent through this site's demo forms on this device.
+  function load() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) {}
+    const leads = SAMPLE.map((s) => ({
+      id: s.id, name: s.name, phone: s.phone, email: s.email || '', at: now - s.ago, status: s.status, form: s.form,
+      details: { project: s.projects, address: s.address, timeline: s.timeline, best_time_to_call: s.best_time_to_call, message: s.message },
+      notes: (s.notes || []).map(([body, ago]) => ({ body, at: now - ago }))
+    }));
+    let web = [];
+    try { web = JSON.parse(localStorage.getItem(WEB) || '[]'); } catch (e) {}
+    web.forEach((w, i) => leads.push({
+      id: 1000 + i, name: w.name || '(no name)', phone: w.phone || '', email: w.email || '', at: Date.parse(w.submitted_at) || now,
+      status: 'new', form: w.form_type === 'estimate' ? 'Estimate request' : 'Walk-through request', web: true,
+      details: { project: w.projects, address: w.address, timeline: w.timeline, best_time_to_call: w.best_time_to_call, message: w.notes },
+      notes: []
+    }));
+    leads.forEach((l) => {
+      const s = saved[l.id];
+      if (s) { if (s.status) l.status = s.status; if (s.notes) l.notes = l.notes.concat(s.notes); }
+    });
+    return leads.sort((a, b) => b.at - a.at);
+  }
+  let LEADS = load();
+  function persist(l, change) {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) {}
+    const s = saved[l.id] || {};
+    if (change.status) s.status = change.status;
+    if (change.note) s.notes = (s.notes || []).concat([change.note]);
+    saved[l.id] = s;
+    try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {}
+  }
+
+  const stage = (l) => STAGES.find((s) => s.key === l.status) || STAGES[0];
+  const byId = (id) => LEADS.find((l) => l.id === id);
+  const tel = (p) => 'tel:' + p.replace(/[^0-9+]/g, '');
+  const sms = (p) => 'sms:' + p.replace(/[^0-9+]/g, '');
+  function ago(t) {
+    const m = Math.round((now - t) / 60000);
+    if (m < 60) return m <= 1 ? 'just now' : m + ' min ago';
+    const h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+    const d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago';
+  }
+  const stamp = (t) => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  function chips(l) {
+    const c = [];
+    if (l.web) c.push('<span class="chip web">From the website, just now</span>');
+    if (l.details.project) c.push('<span class="chip">' + esc(l.details.project) + '</span>');
+    if (l.details.address) c.push('<span class="chip">' + esc(l.details.address) + '</span>');
+    return c.length ? '<div class="chips">' + c.join('') + '</div>' : '';
+  }
+  const stageSelect = (l) => '<select data-stage="' + l.id + '" aria-label="Stage for ' + esc(l.name) + '">' + STAGES.map((s) => '<option value="' + s.key + '"' + (s.key === l.status ? ' selected' : '') + '>' + s.label + '</option>').join('') + '</select>';
+
+  // Today: what needs a call, oldest waiting first after the new ones
+  function today() {
+    const tiles = STAGES.map((s) => '<div class="tile' + (s.key === 'new' ? ' hot' : '') + '"><span>' + s.label + '</span><b>' + LEADS.filter((l) => l.status === s.key).length + '</b></div>').join('');
+    const sections = STAGES.filter((s) => s.type === 'open').map((s, i) => {
+      let list = LEADS.filter((l) => l.status === s.key);
+      if (!list.length) return '';
+      if (i > 0) list = list.slice().reverse();
+      const next = STAGES[i + 1];
+      return '<section><h2 class="label">' + (i === 0 ? 'New, to call' : s.label) + ' (' + list.length + ')</h2><div class="cards">' + list.map((l) => {
+        const msg = l.details.message ? '<div class="snippet">' + esc(l.details.message) + '</div>' : '';
+        const last = l.notes.length ? ' · last note ' + ago(l.notes[l.notes.length - 1].at) : '';
+        return '<div class="card" data-id="' + l.id + '"><button type="button" class="name">' + esc(l.name) + '</button>' + msg + chips(l)
+          + '<div class="meta">' + esc(l.form) + ', ' + ago(l.at) + last + '</div>'
+          + '<div class="actions">' + (l.phone ? '<a class="btn gold" href="' + tel(l.phone) + '">Call ' + esc(l.phone) + '</a>' : '')
+          + (next && next.type === 'open' ? '<button type="button" data-move="' + next.key + '">Mark ' + next.label.toLowerCase() + '</button>' : '') + '</div></div>';
+      }).join('') + '</div></section>';
+    }).join('');
+    const day = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    return '<h1>' + day + '</h1><div class="tiles">' + tiles + '</div>' + (sections || '<p class="empty">Nothing open. You are caught up.</p>');
+  }
+
+  function board() {
+    return '<h1>Every job, by stage</h1><div class="board">' + STAGES.map((s) => {
+      const list = LEADS.filter((l) => l.status === s.key);
+      return '<div class="col"><h2 class="label">' + s.label + ' (' + list.length + ')</h2>' + list.map((l) =>
+        '<div class="card" data-id="' + l.id + '"><button type="button" class="name">' + esc(l.name) + '</button><div class="sub">' + esc(l.details.project || '') + '</div><div class="meta">' + ago(l.at) + '</div>' + stageSelect(l) + '</div>').join('') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  let FILTER = 'all', QUERY = '';
+  function leads() {
+    return '<h1>All leads</h1><div class="bar"><input type="search" id="search" placeholder="Search name, phone, project or road" aria-label="Search leads" value="' + esc(QUERY) + '"></div><div class="pills" id="pills"></div><div id="rows"></div>';
+  }
+  function rows() {
+    const q = QUERY.toLowerCase(), digits = QUERY.replace(/\D/g, '');
+    const base = LEADS.filter((l) => !q || (l.name + ' ' + l.email + ' ' + Object.values(l.details).join(' ')).toLowerCase().includes(q) || (digits.length > 2 && l.phone.replace(/\D/g, '').includes(digits)));
+    const list = FILTER === 'all' ? base : base.filter((l) => stage(l).type === FILTER);
+    $('pills').innerHTML = [['all', 'All'], ['open', 'Open'], ['won', 'Won'], ['lost', 'Lost']].map(([k, t]) =>
+      '<button type="button" data-filter="' + k + '" class="' + (FILTER === k ? 'on' : '') + '">' + t + ' <b>' + (k === 'all' ? base.length : base.filter((l) => stage(l).type === k).length) + '</b></button>').join('');
+    $('rows').innerHTML = list.length ? '<table><thead><tr><th>Name</th><th>Phone</th><th>Project</th><th>Stage</th><th>Came in</th></tr></thead><tbody>' + list.map((l) => {
+      const s = stage(l);
+      return '<tr data-id="' + l.id + '"><td><button type="button" class="name">' + esc(l.name) + '</button></td><td>' + esc(l.phone) + '</td><td data-label="Project">' + esc(l.details.project || '') + '</td><td><span class="chip ' + (s.type === 'open' ? '' : s.type) + '">' + s.label + '</span></td><td data-label="Came in">' + ago(l.at) + '</td></tr>';
+    }).join('') + '</tbody></table>' : '<p class="empty">No leads match that search.</p>';
+  }
+
+  let VIEW = ['today', 'board', 'leads'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'today';
+  function render() {
+    $('tabs').querySelectorAll('button').forEach((b) => { b.className = b.dataset.view === VIEW ? 'on' : ''; b.setAttribute('aria-current', b.dataset.view === VIEW ? 'page' : 'false'); });
+    const waiting = LEADS.filter((l) => l.status === 'new').length;
+    $('count').textContent = waiting + ' new to call';
+    if (VIEW === 'leads') { $('view').innerHTML = leads(); rows(); return; }
+    $('view').innerHTML = VIEW === 'board' ? board() : today();
+  }
+
+  function move(l, status) { l.status = status; persist(l, { status }); }
+
+  function open(id) {
+    const l = byId(id), d = l.details;
+    const facts = [['Phone', l.phone ? '<a href="' + tel(l.phone) + '">' + esc(l.phone) + '</a>' : ''], ['Email', l.email ? '<a href="mailto:' + esc(l.email) + '">' + esc(l.email) + '</a>' : ''],
+      ['Project', esc(d.project)], ['Address', esc(d.address)], ['Timing', esc(d.timeline)], ['Best time', esc(d.best_time_to_call)], ['Message', esc(d.message)], ['Came from', esc(l.form)]]
+      .filter((f) => f[1]).map((f) => '<tr><td>' + f[0] + '</td><td>' + f[1] + '</td></tr>').join('');
+    const notes = l.notes.length ? l.notes.map((n) => '<div class="note"><span>Jeff · ' + stamp(n.at) + '</span><p>' + esc(n.body) + '</p></div>').join('') : '<p class="meta">No notes yet.</p>';
+    $('dialog').innerHTML = '<div class="head"><h2>' + esc(l.name) + '</h2><button type="button" data-close>Close</button></div>'
+      + '<div class="meta">Came in ' + stamp(l.at) + '</div>'
+      + (l.phone ? '<div class="actions"><a class="btn gold" href="' + tel(l.phone) + '">Call</a><a class="btn" href="' + sms(l.phone) + '">Text</a></div>' : '')
+      + '<table class="facts">' + facts + '</table>'
+      + '<label class="field">Stage' + stageSelect(l) + '</label>'
+      + '<h3 class="label" style="margin-top:8px">Notes</h3><div id="notes">' + notes + '</div>'
+      + '<form id="note-form"><label class="field">Add a note<textarea name="body" placeholder="Called, left a voicemail…"></textarea></label><button type="submit" class="gold">Save note</button></form>';
+    if (!$('dialog').open) $('dialog').showModal();
+    $('note-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const body = e.target.body.value.trim(); if (!body) return;
+      const note = { body, at: Date.now() };
+      l.notes.push(note); persist(l, { note }); open(id); render();
+    });
+  }
+
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; VIEW = b.dataset.view; history.replaceState(null, '', '#' + VIEW); render(); });
+  $('view').addEventListener('click', (e) => {
+    if (e.target.closest('a, select')) return;
+    const mv = e.target.closest('[data-move]');
+    if (mv) { move(byId(Number(mv.closest('[data-id]').dataset.id)), mv.dataset.move); render(); return; }
+    const f = e.target.closest('[data-filter]');
+    if (f) { FILTER = f.dataset.filter; rows(); return; }
+    const row = e.target.closest('[data-id]');
+    if (row) open(Number(row.dataset.id));
+  });
+  $('view').addEventListener('input', (e) => { if (e.target.id === 'search') { QUERY = e.target.value; rows(); } });
+  document.addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-stage]'); if (!sel) return;
+    move(byId(Number(sel.dataset.stage)), sel.value); render();
+  });
+  $('dialog').addEventListener('click', (e) => { if (e.target.closest('[data-close]') || e.target === $('dialog')) $('dialog').close(); });
+  $('reset').addEventListener('click', () => {
+    try { localStorage.removeItem(STORE); localStorage.removeItem(WEB); } catch (e) {}
+    LEADS = load(); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
