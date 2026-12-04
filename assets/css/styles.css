@@ -911,10 +911,16 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 @media (hover: hover) and (pointer: fine) { .btn-ghost-dark:hover { border-color: var(--text-dark); } }
 
 /* ---------- About: Jeff's intro video ---------- */
-.intro-video { margin: 0; justify-self: center; width: min(100%, 360px); }
+/* About: the reel as big as the screen allows while it still fits whole under the header, with the copy beside it */
+@media (min-width: 901px) {
+  #about .split { grid-template-columns: auto minmax(0, 1fr); gap: clamp(48px, 7vw, 112px); }
+  #about .copy { max-width: 600px; }
+  #about .copy .lede, #about .copy > p { font-size: 20px; line-height: 1.55; }
+}
+.intro-video { margin: 0; justify-self: center; width: clamp(320px, calc((100svh - var(--header-h) - 96px) * 9 / 16), 500px); }
 .intro-frame { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 1px rgb(15 13 9 / 0.06), 0 2px 4px rgb(15 13 9 / 0.06), 0 12px 28px -6px rgb(15 13 9 / 0.16); }
 .intro-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 900px) { .intro-video { width: min(100%, 320px); } }
+@media (max-width: 900px) { .intro-video { width: min(100%, 360px); } }
 
 /* ---------- Hero: no false floor. The fold cuts the first line of the Services heading in half ----------
    hero height = screen - header - Services top padding - half of one .h2 line (1.15 x its font size) */
