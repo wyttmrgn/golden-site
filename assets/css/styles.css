@@ -216,7 +216,7 @@ button, input, select, textarea { font: inherit; }
   .hero-inner { gap: 16px; }
   .hero .btn-row { flex-direction: column; }
   .hero .btn-row .btn { width: 100%; }
-  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+  .hero-stats { display: flex; gap: 12px; margin-top: 8px; }
   .stat { min-width: 0; }
   .stat b { font-size: 22px; overflow-wrap: anywhere; }
   .stat span { font-size: 12px; line-height: 1.35; }
@@ -715,8 +715,6 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 .cform { display: flex; flex-direction: column; gap: 20px; }
 .cform-head { display: flex; flex-direction: column; gap: 8px; }
 .cform-label { font-size: 13px; font-weight: 600; color: var(--text-dark-2); }
-.cform-bar { display: block; height: 3px; background: var(--stone-raised); overflow: hidden; border-radius: 2px; }
-.cform-bar span { display: block; height: 100%; background: var(--gold-text); transform-origin: left; transform: scaleX(0.25); transition: transform var(--dur-panel) var(--ease-in-out); }
 .cstep { display: flex; flex-direction: column; gap: 12px; border: 0; margin: 0; padding: 0; min-width: 0; min-height: 168px; }
 .cstep legend { float: left; width: 100%; padding: 0; margin: 0 0 4px; font-size: 26px; outline: none; }
 .cstep legend + * { clear: both; }
@@ -729,7 +727,6 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 .cform-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-dark-2); }
 .cform-note a { color: var(--gold-text); font-weight: 600; }
 @media (max-width: 600px) { .cform-nav .btn { flex: 1; } }
-@media (prefers-reduced-motion: reduce) { .cform-bar span { transition: none; } }
 
 /* ---------- Phones: most visits come from here ---------- */
 .studio-head { flex: 1 1 100%; display: flex; flex-direction: column; gap: 10px; }
@@ -836,8 +833,6 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 }
 
 /* ---------- Before and after: copy and job picker beside one big slider ---------- */
-.kicker { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--gold); }
-.on-stone .kicker { color: var(--gold-text); }
 .ba-studio { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
 .ba-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .ba-copy .h2 { margin-top: -8px; }
@@ -904,7 +899,6 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
   .review-grid:not(.is-open) .review:nth-child(n+4) { display: none; }   /* phones start with three */
 }
 .review { margin: 0; display: flex; flex-direction: column; gap: 20px; padding: 32px; background: var(--stone-card); border-radius: 2px; box-shadow: 0 0 0 1px rgb(15 13 9 / 0.06), 0 2px 4px rgb(15 13 9 / 0.04), 0 12px 28px -6px rgb(15 13 9 / 0.1); }
-.review-mark { width: 32px; height: 24px; color: var(--gold); }
 .review blockquote { margin: 0; flex: 1; }
 .review blockquote p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.5; color: var(--text-dark); }
 .review figcaption { padding-top: 16px; border-top: 1px solid var(--rule-dark); display: flex; flex-direction: column; gap: 2px; }

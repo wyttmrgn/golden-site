@@ -264,7 +264,7 @@
   const cForm = document.getElementById('consult-form');
   if (cForm) {
     const steps = [...cForm.querySelectorAll('.cstep')], total = steps.length;
-    const label = document.getElementById('cform-label'), fill = document.getElementById('cform-fill');
+    const label = document.getElementById('cform-label');
     const back = document.getElementById('cform-back'), next = document.getElementById('cform-next');
     const projects = document.getElementById('consult-projects'), projErr = document.getElementById('projects-error');
     let step = 1;
@@ -272,7 +272,6 @@
       step = n;
       steps.forEach((el, i) => { el.hidden = i + 1 !== n; });
       label.textContent = `Question ${n} of ${total}`;
-      fill.style.transform = `scaleX(${n / total})`;
       back.hidden = n === 1;
       next.textContent = n === total ? 'Send My Request' : 'Continue';
       const cur = steps[n - 1]; enter(cur);
