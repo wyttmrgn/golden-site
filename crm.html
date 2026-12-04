@@ -53,9 +53,6 @@
     h3 { font: 600 15px var(--body); margin: 16px 0 8px; color: var(--text2); }
     hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 0; }
 
-    .meters { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .meters li { display: flex; gap: 8px; align-items: baseline; padding: 5px 10px; border: 1px solid var(--line); border-radius: 2px; font-size: 13px; color: var(--muted); }
-    .meters strong { color: var(--paper); font-weight: 600; font-variant-numeric: tabular-nums; }
 
     .cards { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
     .card { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
@@ -66,7 +63,9 @@
     .quote { margin-top: 10px; border-left: 2px solid var(--gold); padding-left: 10px; font-size: 15px; color: var(--text2); }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .actions .btn, .actions button { min-height: 48px; padding: 0 20px; font-size: 15px; }
-    .card .actions > * { flex: 1 1 auto; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-top .tag { flex: none; margin-top: 3px; }
+    dl.mini { margin-top: 12px; font-size: 14px; grid-template-columns: 64px 1fr; gap: 4px 10px; }
     .card select { margin-top: 12px; min-height: 40px; font-size: 15px; }
 
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -134,9 +133,6 @@
       #nav { justify-content: center; }
       #nav a { flex: none; padding: 0 28px; }
 
-      .meters { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
-      .meters li { flex-direction: column; gap: 4px; padding: 12px 14px; }
-      .meters strong { font: 600 30px/1.1 var(--head); }
       .cards { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 
       .filters { grid-template-columns: minmax(0, 1fr) 260px; }
@@ -263,24 +259,27 @@
 
   // ---------- New leads ----------
   function newCard(l) {
-    var line = 'Came in ' + since(l.at) + (l.timeline ? ' · wants it ' + esc(l.timeline.charAt(0).toLowerCase() + l.timeline.slice(1)) : '') + (l.web ? ' · from your site' : '');
-    return '<li class="card"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a>'
-      + '<p class="sub">' + esc(l.service) + (l.size ? ', ' + esc(l.size.replace('About', 'about')) : '') + ' · ' + esc(town(l)) + '</p>'
-      + '<p class="meta">' + line + '</p>'
-      + (l.message ? '<p class="quote">' + esc(l.message) + '</p>' : '')
-      + '<div class="actions">' + (l.phone ? '<a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call ' + esc(l.phone) + '</a>' : '')
+    var today = NOW - l.at < DAY;
+    return '<li class="card"><div class="card-top"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a>'
+      + '<span class="tag hot">' + (today ? 'New today' : 'New') + '</span></div>'
+      + '<p class="sub">' + esc(town(l)) + ' · ' + esc(l.service) + (l.size ? ', ' + esc(l.size.replace('About', 'about')) : '') + '</p>'
+      + '<p class="meta">Came in ' + since(l.at) + ' · ' + (l.manual ? 'called in' : l.web ? 'from your site' : 'website form') + '</p>'
+      + (l.message ? '<p class="quote">' + esc(l.message) + '</p>' : '<p class="quote" style="color:var(--muted)">No message</p>')
+      + '<dl class="mini"><dt>Phone</dt><dd>' + esc(l.phone || 'Not given') + '</dd><dt>Address</dt><dd>' + esc(l.address) + '</dd></dl>'
+      + '<div class="actions">' + (l.phone ? '<a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call</a><a class="btn" href="sms:' + tel(l) + '" data-sample>Text</a>' : '')
       + '<button type="button" data-contact="' + l.id + '">Mark contacted</button></div></li>';
   }
   function renderToday() {
     var fresh = LEADS.filter(function (l) { return l.status === 'new'; }).sort(function (a, b) { return b.at - a.at; });
-    var won = LEADS.filter(function (l) { return l.status === 'won' && l.budget; }).reduce(function (t, l) { return t + l.budget; }, 0);
+    var today = fresh.filter(function (l) { return NOW - l.at < DAY; });
+    var earlier = fresh.filter(function (l) { return NOW - l.at >= DAY; });
+    var list = function (items) { return '<ul class="cards">' + items.map(newCard).join('') + '</ul>'; };
     view.innerHTML = '<h1 class="day">New leads</h1>'
-      + '<ul class="meters">'
-      + '<li>Quotes out <strong>' + LEADS.filter(function (l) { return l.status === 'quote_sent'; }).length + '</strong></li>'
-      + '<li>Won this month <strong>' + money(won) + '</strong></li></ul>'
-      + '<h2>Not contacted yet (' + fresh.length + ')</h2>'
-      + (fresh.length ? '<ul class="cards">' + fresh.map(newCard).join('') + '</ul>'
-        : '<div class="empty"><p>Every new lead has been contacted.</p><div class="actions"><a class="btn" href="#/board">Open the board</a></div></div>');
+      + '<p class="meta">' + date(NOW) + ' · ' + (fresh.length ? fresh.length + (fresh.length === 1 ? ' lead' : ' leads') + ' waiting to hear back' : 'all caught up') + '</p>'
+      + (fresh.length
+        ? (today.length ? '<h2>Came in today (' + today.length + ')</h2>' + list(today) : '')
+          + (earlier.length ? '<h2>Earlier (' + earlier.length + ')</h2>' + list(earlier) : '')
+        : '<p class="empty">No new leads right now. New estimate requests from your website show up here.</p>');
     status.textContent = fresh.length + ' new';
   }
 
@@ -429,7 +428,7 @@
     if (t.dataset.contact) {
       var l = byId(+t.dataset.contact), was = l.status, log = l.log.slice();
       l.status = 'contacted';
-      l.log.push({ how: 'Call', at: Date.now(), what: 'Contacted' });
+      l.log.push({ how: 'Contacted', at: Date.now(), what: 'Marked contacted from New leads' });
       refresh();
       toast(l.name + ' moved to contacted.', function () { l.status = was; l.log = log; });
       return;
