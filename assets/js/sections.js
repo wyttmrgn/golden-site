@@ -58,6 +58,18 @@
     }));
   }
 
+  // ---------- Reviews: six show (three on phones); the button opens the rest ----------
+  const more = document.getElementById('reviews-more');
+  if (more) more.addEventListener('click', () => {
+    const grid = document.getElementById('review-grid');
+    const first = [...grid.children].find((r) => r.hidden || getComputedStyle(r).display === 'none');
+    grid.querySelectorAll('.review[hidden]').forEach((r) => r.removeAttribute('hidden'));
+    grid.classList.add('is-open');
+    more.remove();
+    const q = first?.querySelector('blockquote');
+    if (q) { q.setAttribute('tabindex', '-1'); q.style.outline = 'none'; q.focus({ preventScroll: true }); }
+  });
+
   // ---------- Service area map: loads when it's about to scroll into view ----------
   // Pin locations are placeholders spread around the towns Jeff serves; swap in each job's real town once he shares them.
   const PINS = [

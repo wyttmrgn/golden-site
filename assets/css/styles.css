@@ -640,19 +640,6 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 .rating .stars { color: var(--gold-text); letter-spacing: 0.08em; }
 .rating .ext { font-weight: 600; color: var(--gold-text); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 @media (hover: hover) and (pointer: fine) { .rating:hover .ext { color: var(--text-dark); } }
-.reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.review { margin: 0; background: var(--stone-card); display: flex; flex-direction: column; }
-.review img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.review blockquote { margin: 0; padding: 24px 24px 16px; flex: 1; }
-.review blockquote p { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 1.4; }
-.review figcaption { padding: 0 24px 24px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.5; color: var(--text-dark-2); }
-.review figcaption b { font-weight: 600; color: var(--text-dark); }
-.review figcaption a { color: var(--gold-text); font-weight: 600; }
-@media (max-width: 1080px) {
-  .reviews { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); padding: 0 var(--gutter); scrollbar-width: none; }
-  .reviews::-webkit-scrollbar { display: none; }
-  .review { flex: none; width: min(360px, 82vw); scroll-snap-align: start; }
-}
 
 /* ---------- Consult form: photos and a time to call ---------- */
 .upload-text { display: flex; flex-direction: column; line-height: 1.4; }
@@ -910,12 +897,20 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 .reviews-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: clamp(32px, 4vw, 48px); }
 .reviews-score { margin: 0; font-size: 15px; color: var(--text-dark-2); }
 .reviews-score b { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--text-dark); margin-right: 4px; }
-.review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 420px)); justify-content: center; gap: 20px; }
+.review-grid { columns: 3 300px; column-gap: 20px; }
+.review-grid .review { break-inside: avoid; margin-bottom: 20px; }
+.review-grid .review[hidden] { display: none; }
+@media (max-width: 700px) {
+  .review { padding: 24px; gap: 16px; }
+  .review-grid:not(.is-open) .review:nth-child(n+4) { display: none; }   /* phones start with three */
+}
 .review { margin: 0; display: flex; flex-direction: column; gap: 20px; padding: 32px; background: var(--stone-card); border-radius: 2px; box-shadow: 0 0 0 1px rgb(15 13 9 / 0.06), 0 2px 4px rgb(15 13 9 / 0.04), 0 12px 28px -6px rgb(15 13 9 / 0.1); }
 .review-mark { width: 32px; height: 24px; color: var(--gold); }
 .review blockquote { margin: 0; flex: 1; }
-.review blockquote p { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 1.45; color: var(--text-dark); }
+.review blockquote p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.5; color: var(--text-dark); }
 .review figcaption { padding-top: 16px; border-top: 1px solid var(--rule-dark); display: flex; flex-direction: column; gap: 2px; }
 .review figcaption b { font-size: 15px; font-weight: 600; }
 .review figcaption span { font-size: 14px; color: var(--text-dark-2); }
-.reviews-cta { display: flex; justify-content: center; margin-top: 32px; }
+.reviews-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+.btn-ghost-dark { border-color: rgba(28, 27, 25, 0.45); color: var(--text-dark); background: transparent; }
+@media (hover: hover) and (pointer: fine) { .btn-ghost-dark:hover { border-color: var(--text-dark); } }
