@@ -825,7 +825,6 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 }
 .work-arrow svg { width: 22px; height: 22px; }
 .work-arrow:active { transform: scale(0.97); }
-.work-arrow[disabled] { opacity: 0; pointer-events: none; }
 .work-prev { left: 16px; } .work-next { right: 16px; }   /* sit over the photos at each edge */
 @media (max-width: 900px) {
   .work-track { gap: 10px; }

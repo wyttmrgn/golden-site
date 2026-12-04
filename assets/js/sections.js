@@ -6,24 +6,22 @@
   const track = document.getElementById('gallery');
   const arrows = [...document.querySelectorAll('[data-work]')];
   if (track && arrows.length) {
-    const update = () => {
-      const max = track.scrollWidth - track.clientWidth - 2;
-      arrows.forEach((b) => { b.disabled = +b.dataset.work < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max; });
-    };
+    // Both arrows always work: at the last photos Next goes back to the first, and at the first Previous jumps to the last
     arrows.forEach((b) => b.addEventListener('click', () => {
+      const dir = +b.dataset.work, max = track.scrollWidth - track.clientWidth;
+      const behavior = reduce ? 'auto' : 'smooth';
+      if (dir > 0 && track.scrollLeft >= max - 2) return track.scrollTo({ left: 0, behavior });
+      if (dir < 0 && track.scrollLeft <= 2) return track.scrollTo({ left: max, behavior });
       const card = track.querySelector('.shot');
       const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
       const cards = Math.max(1, Math.floor(track.clientWidth / step) - 1);
-      track.scrollBy({ left: +b.dataset.work * step * cards, behavior: reduce ? 'auto' : 'smooth' });
+      track.scrollBy({ left: dir * step * cards, behavior });
     }));
     // "See Wall Work" and similar links land on the row already showing that kind of job
     document.querySelectorAll('[data-work-cat]').forEach((l) => l.addEventListener('click', () => {
       const shot = track.querySelector(`.shot[data-cat="${l.dataset.workCat}"]`);
       if (shot) track.scrollTo({ left: track.scrollLeft + shot.getBoundingClientRect().left - track.getBoundingClientRect().left, behavior: 'auto' });
     }));
-    track.addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-    update();
   }
 
   // ---------- Before and after: pick a job, the slider swaps to it ----------
