@@ -12,10 +12,13 @@
       const behavior = reduce ? 'auto' : 'smooth';
       if (dir > 0 && track.scrollLeft >= max - 2) return track.scrollTo({ left: 0, behavior });
       if (dir < 0 && track.scrollLeft <= 2) return track.scrollTo({ left: max, behavior });
-      const card = track.querySelector('.shot');
-      const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
-      const cards = Math.max(1, Math.floor(track.clientWidth / step) - 1);
-      track.scrollBy({ left: dir * step * cards, behavior });
+      // Page by whole photos: land each tap exactly on a photo's left edge, so the snap never fights the arrow
+      const shots = [...track.querySelectorAll('.shot')];
+      const lefts = shots.map((el) => el.offsetLeft - shots[0].offsetLeft);
+      const now = lefts.reduce((best, x, i) => (Math.abs(x - track.scrollLeft) < Math.abs(lefts[best] - track.scrollLeft) ? i : best), 0);
+      const perPage = Math.max(1, Math.round(track.clientWidth / (lefts[1] || track.clientWidth)) - 1);
+      const to = Math.min(shots.length - 1, Math.max(0, now + dir * perPage));
+      track.scrollTo({ left: Math.min(lefts[to], max), behavior });
     }));
     // "See Wall Work" and similar links land on the row already showing that kind of job
     document.querySelectorAll('[data-work-cat]').forEach((l) => l.addEventListener('click', () => {

@@ -210,18 +210,33 @@ button, input, select, textarea { font: inherit; }
 
 
 @media (max-width: 900px) {
-  .hero { min-height: 540px; height: calc(100svh - var(--header-h) - 56px - 0.575 * 34px); max-height: 760px; }   /* the fold cuts the Services heading's first line in half */
+  .hero { min-height: 540px; height: calc(100svh - var(--header-h) - 56px - 0.575 * 34px); max-height: 760px; }
   #process { padding-top: 56px; }
   .hero::before { background: linear-gradient(0deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 52%, rgba(0,0,0,0.12) 86%); }
   .hero-inner { gap: 16px; }
   .hero .btn-row { flex-direction: column; }
   .hero .btn-row .btn { width: 100%; }
-  .hero-stats { display: flex; gap: 12px; margin-top: 8px; }
-  .stat { min-width: 0; }
-  .stat b { font-size: 22px; overflow-wrap: anywhere; }
-  .stat span { font-size: 12px; line-height: 1.35; }
-  .stat { gap: 12px; }
 }
+/* Phones: the lit house sits whole in a band at the top and the words sit under it on black,
+   instead of words over a slice of night sky. The next heading still peeks in at the fold. */
+@media (max-width: 700px) {
+  .hero { display: block; height: auto; min-height: 0; max-height: none; background: var(--ink); }
+  .hero::before { display: none; }
+  .hero-media { position: relative; inset: auto; z-index: 0; aspect-ratio: 4 / 3; }
+  .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--ink) 0%, rgba(0,0,0,0) 38%); pointer-events: none; }
+  .hero-content { position: relative; margin-top: -16px; padding: 0 0 32px; }
+  .hero .display { font-size: clamp(32px, 9vw, 38px); line-height: 1.12; }
+  .hero-inner { gap: 14px; }
+  .hero-inner .lede { font-size: 16px; line-height: 1.5; }
+  .hero .btn-row { gap: 10px; margin-top: 6px; }
+  .hero-stats { margin-top: 4px; }
+  .stat { flex-direction: row; align-items: baseline; gap: 8px; }
+  .stat b { font-size: 22px; }
+  .stat span { font-size: 13px; line-height: 1.35; }
+}
+
+/* Phones: tighter rhythm between sections, so each screen holds more than padding */
+@media (max-width: 700px) { :root { --section: 64px; } }
 
 /* ---------- Sections ---------- */
 
@@ -372,6 +387,8 @@ button, input, select, textarea { font: inherit; }
 .pillars > div { display: flex; flex-direction: column; gap: 0; padding: 16px 0; border-top: 1px solid var(--rule-dark); }
 .pillars b { font-size: 16px; font-weight: 600; line-height: 1.5; }
 .pillars span { font-size: 15px; line-height: 1.5; color: var(--text-dark-2); }
+/* Phones: About keeps two sentences; the area repeats the lede and the Call button is already in the bar at the bottom */
+@media (max-width: 700px) { #about .pillars, .hide-phone { display: none; } #about .copy { gap: 16px; } }
 
 /* CTA band */
 .cta { position: relative; overflow: hidden; isolation: isolate; }
@@ -794,8 +811,8 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
 @media (hover: hover) and (pointer: fine) { .step a:hover { color: var(--text-dark); } }
 .process-cta { display: flex; justify-content: center; margin-top: clamp(48px, 6vw, 72px); }
 @media (max-width: 760px) {
-  .steps { grid-template-columns: 1fr; gap: 48px; }
-  .step-num { width: 96px; height: 96px; font-size: 42px; }
+  .steps { grid-template-columns: 1fr; gap: 40px; }
+  .step-num { width: 80px; height: 80px; font-size: 36px; }
   .process-cta .btn { width: 100%; }
 }
 
@@ -830,7 +847,8 @@ textarea.input { padding: 11px 22px; min-height: 96px; resize: vertical; }
   .work-track { gap: 10px; }
   .work-track .shot { width: 82vw; aspect-ratio: 4 / 5; }
   .work-track .shot figcaption { font-size: 18px; padding: 72px 16px 16px; }
-  .work-arrow { display: none; }
+  .work-arrow { width: 44px; height: 44px; margin-top: -22px; }   /* smaller on phones; swiping still works too */
+  .work-prev { left: 10px; } .work-next { right: 10px; }
 }
 
 /* ---------- Before and after: copy and job picker beside one big slider ---------- */
