@@ -150,8 +150,6 @@ button, input, select, textarea { font: inherit; }
 
 .header-phone { color: var(--text-light); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
 .header-cta { min-height: 40px; padding: 0 20px; }
-.header-cta.btn-ghost { border-color: rgba(212, 175, 55, 0.55); color: var(--gold); }
-@media (hover: hover) and (pointer: fine) { .header-cta.btn-ghost:hover { border-color: var(--gold); color: var(--gold); background: rgba(212, 175, 55, 0.08); } }
 
 .icon-btn {
   display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
@@ -162,7 +160,8 @@ button, input, select, textarea { font: inherit; }
 
 .mobile-menu {
   display: none; position: absolute; left: 0; right: 0; top: 100%;
-  padding: 8px var(--gutter) 24px; background: var(--ink); border-bottom: 1px solid var(--rule-light);
+  height: calc(100svh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain;   /* covers the page, so only its own gold button shows */
+  padding: 8px var(--gutter) 24px; background: var(--ink);
   opacity: 0; transform: translateY(-8px); pointer-events: none;
   transition: opacity var(--dur-exit) var(--ease-out), transform var(--dur-exit) var(--ease-out);
 }
@@ -211,7 +210,8 @@ button, input, select, textarea { font: inherit; }
 
 
 @media (max-width: 900px) {
-  .hero { min-height: 540px; height: calc(100svh - var(--header-h) - 84px); max-height: 760px; }   /* the quick-tool tiles peek in under it */
+  .hero { min-height: 540px; height: calc(100svh - var(--header-h) - 56px - 0.575 * 34px); max-height: 760px; }   /* the fold cuts the Services heading's first line in half */
+  #services { padding-top: 56px; }
   .hero::before { background: linear-gradient(0deg, rgba(15,13,9,0.96) 0%, rgba(15,13,9,0.72) 52%, rgba(15,13,9,0.12) 86%); }
   .hero-inner { gap: 16px; }
   .hero .btn-row { flex-direction: column; }
@@ -222,18 +222,6 @@ button, input, select, textarea { font: inherit; }
   .stat span { font-size: 12px; line-height: 1.35; }
   .stat { gap: 12px; }
 }
-
-/* ---------- Quick tools (phones) ---------- */
-
-.quick-tools { display: none; background: var(--ink-raised); padding: 20px var(--gutter); }
-.quick-tools .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.tool-tile {
-  display: flex; flex-direction: column; gap: 13px; padding: 16px;
-  background: var(--ink-input); border-radius: 2px; color: var(--text-light); text-decoration: none;
-}
-.tool-tile b { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.15; }
-.tool-tile span { font-size: 13px; line-height: 1.4; color: var(--text-light-2); }
-@media (max-width: 900px) { .quick-tools { display: block; } }
 
 /* ---------- Sections ---------- */
 

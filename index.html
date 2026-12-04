@@ -31,25 +31,25 @@
       <span class="brand-name">Golden Landscaping</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#work">Our Work</a>
       <a href="#services">Services</a>
-      <a href="#about">About</a>
+      <a href="#work">Our Work</a>
       <a href="#before-after">Before and After</a>
-      <a href="estimate.html">Get an Estimate</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#about">About</a>
     </nav>
     <a class="header-phone" href="tel:+15715919283">(571) 591-9283</a>
-    <a class="btn btn-ghost header-cta" href="#consult">Book a Consultation</a>
+    <a class="btn btn-ghost header-cta" href="#consult">Get an Estimate</a>
     <a class="icon-btn is-gold" href="tel:+15715919283" aria-label="Call Golden Landscaping">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
     </a>
   </div>
   <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" inert>
-    <a href="#work">Our Work</a>
     <a href="#services">Services</a>
-    <a href="#about">About</a>
+    <a href="#work">Our Work</a>
     <a href="#before-after">Before and After</a>
-    <a href="estimate.html">Get an Estimate</a>
-    <a class="btn btn-gold" href="#consult">Book a Consultation</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#about">About</a>
+    <a class="btn btn-gold" href="#consult">Get an Estimate</a>
   </nav>
 </header>
 
@@ -68,7 +68,7 @@
           <h1 class="display">Patios, Retaining Walls and French Drains in King George.</h1>
           <p class="lede">Outdoor lighting too, for homes across Fredericksburg and the surrounding counties.</p>
           <div class="btn-row">
-            <a class="btn btn-gold btn-hero" href="estimate.html">Get an Estimate</a>
+            <a class="btn btn-gold btn-hero" href="#consult">Get an Estimate</a>
             <a class="btn btn-ghost" href="#before-after">See Before and After</a>
           </div>
           <div class="hero-stats">
@@ -81,13 +81,6 @@
     </div>
   </section>
 
-  <!-- QUICK TOOLS (phones) -->
-  <div class="quick-tools">
-    <div class="grid">
-      <a class="tool-tile" href="#before-after"><b>Before and After</b><span>Drag to compare real jobs</span></a>
-      <a class="tool-tile" href="estimate.html"><b>Get an Estimate</b><span>Tell us about your project</span></a>
-    </div>
-  </div>
 
   <!-- SERVICES -->
   <section id="services" class="section on-stone">
@@ -99,7 +92,7 @@
           <div class="frow-copy">
             <h3 class="h2">Patios and Paver Walkways</h3>
             <p>Paver and stone patios, walkways and steps, with borders and curves laid out to suit your house and yard.</p>
-            <a class="text-link" href="#work">See Patio and Walkway Work</a>
+            <a class="text-link" href="#work" data-work-cat="hard">See Patio and Walkway Work</a>
           </div>
         </article>
         <article class="frow flip">
@@ -107,12 +100,11 @@
           <div class="frow-copy">
             <h3 class="h2">Retaining Walls</h3>
             <p>A slope you can't use becomes level ground you can. Block retaining walls for terraces, garden beds and property lines.</p>
-            <a class="text-link" href="#work">See Wall Work</a>
+            <a class="text-link" href="#work" data-work-cat="walls">See Wall Work</a>
           </div>
         </article>
       </div>
       <div class="services-more">
-        <!-- Links to a page that doesn't exist yet: build services.html (drains, fences, lighting, sod and beds, fire pits, washing and gutters) once Jeff confirms the list -->
         <a class="btn btn-dark" href="services.html">See Everything We Do</a>
       </div>
     </div>
@@ -122,7 +114,7 @@
   <section id="work" class="section work" aria-labelledby="work-title">
     <div class="wrap work-head">
       <h2 id="work-title" class="h2">Recent Work, Photographed on Site.</h2>
-      <a class="btn btn-gold" href="estimate.html">Get an Estimate</a>
+      <a class="btn btn-gold" href="#consult">Get an Estimate</a>
     </div>
     <div class="work-rail">
       <div class="work-track" id="gallery" tabindex="0" role="region" aria-label="Recent work photos, scroll sideways for more">
@@ -157,7 +149,7 @@
         </div>
         <p class="ba-note" id="ba-note" aria-live="polite">Thin, patchy mulch and a bed line that wandered. Now a sweeping bed line with a clean edge, fresh plantings stepped down toward the walk, and new mulch.</p>
         <!-- Materials, timeline, town and a client quote for each job: add once Jeff confirms -->
-        <a class="btn btn-gold" href="estimate.html">Get an Estimate for Your Yard</a>
+        <a class="btn btn-gold" href="#consult">Get an Estimate for Your Yard</a>
       </div>
       <figure class="compare ba-stage">
         <div class="compare-frame" data-compare id="ba-frame">
@@ -314,7 +306,7 @@
     <div class="wrap">
       <div class="cta-grid">
         <div class="cta-copy">
-          <h2 id="consult-title" class="h2">Book a Walk-Through of Your Property.</h2>
+          <h2 id="consult-title" class="h2">Get an Estimate for Your Property.</h2>
           <p class="lede">Answer four quick questions and Jeff will call you to talk it through and set a time to see the property.</p>
           <!-- "Free consultation" and a starting price: add once Jeff confirms -->
           <a class="text-link" href="estimate.html">Have Sizes in Mind? Request a Detailed Estimate</a>
@@ -398,8 +390,8 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-logo"><img src="assets/img/logo-mark.png" alt="" width="228" height="140" loading="lazy"><span class="brand-name">Golden Landscaping</span></div>
-      <div class="footer-col"><h2>Services</h2><a href="#services">Patios and Walkways</a><a href="#services">Retaining Walls</a><a href="#services">French Drains</a><a href="#services">Fences</a><a href="#services">Lighting and Sod</a></div>
-      <div class="footer-col"><h2>Company</h2><a href="#work">Our Work</a><a href="#before-after">Before and After</a><a href="estimate.html">Get an Estimate</a><a href="#about">About</a><a href="https://www.facebook.com/profile.php?id=61570409302997" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/goldenlandscaping24/" target="_blank" rel="noopener">Instagram</a></div>
+      <div class="footer-col"><h2>Services</h2><a href="services.html#patios">Patios and Walkways</a><a href="services.html#walls">Retaining Walls</a><a href="services.html#drains">French Drains</a><a href="services.html#fences">Fences</a><a href="services.html#lighting">Lighting</a><a href="services.html">Everything We Do</a></div>
+      <div class="footer-col"><h2>Company</h2><a href="#work">Our Work</a><a href="#before-after">Before and After</a><a href="#consult">Get an Estimate</a><a href="#about">About</a><a href="https://www.facebook.com/profile.php?id=61570409302997" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/goldenlandscaping24/" target="_blank" rel="noopener">Instagram</a></div>
       <div class="footer-col"><h2>Contact</h2><a class="phone" href="tel:+15715919283">(571) 591-9283</a><a href="mailto:goldenlandscaping24@gmail.com">goldenlandscaping24@gmail.com</a><span>King George, VA 22485</span><span>Serving King George, Fredericksburg and the surrounding counties</span></div>
     </div>
     <div class="footer-base"><span>© <span data-year>2026</span> Golden Landscaping LLC, King George, VA</span><!-- "Licensed and insured" removed until Jeff confirms --></div>
@@ -418,7 +410,7 @@
 
 <div class="action-bar" aria-label="Quick contact">
   <a class="btn btn-ghost" href="tel:+15715919283">Call</a>
-  <a class="btn btn-gold" href="estimate.html">Get an Estimate</a>
+  <a class="btn btn-gold" href="#consult">Get an Estimate</a>
 </div>
 
 <script src="assets/js/main.js"></script>

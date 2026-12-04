@@ -268,12 +268,22 @@
     const back = document.getElementById('cform-back'), next = document.getElementById('cform-next');
     const projects = document.getElementById('consult-projects'), projErr = document.getElementById('projects-error');
     let step = 1;
+    // Answers are saved as people go, so a reload or a later visit picks up at the same question
+    const CKEY = 'gl-consult-v1';
+    const fields = ['address', 'name', 'phone', 'email'];
+    const pressedIn = (id) => [...document.querySelectorAll(`#${id} [aria-pressed="true"]`)].map((b) => b.textContent.trim());
+    const save = () => {
+      const data = { step, projects: pressedIn('consult-projects'), timeline: pressedIn('consult-timeline'), time: pressedIn('consult-time') };
+      fields.forEach((f) => { data[f] = cForm[f].value; });
+      try { localStorage.setItem(CKEY, JSON.stringify(data)); } catch (e) {}
+    };
     const go = (n) => {
       step = n;
       steps.forEach((el, i) => { el.hidden = i + 1 !== n; });
       label.textContent = `Question ${n} of ${total}`;
       back.hidden = n === 1;
       next.textContent = n === total ? 'Send My Request' : 'Continue';
+      save();
       const cur = steps[n - 1]; enter(cur);
       const first = cur.querySelector('input.input');
       (first || cur.querySelector('legend')).focus({ preventScroll: true });
@@ -302,6 +312,24 @@
       if (chip) chip.setAttribute('aria-pressed', 'true');
     }));
     back.addEventListener('click', () => go(step - 1));
+    cForm.addEventListener('input', save);
+    cForm.addEventListener('click', (e) => { if (e.target.closest('.chip')) setTimeout(save, 0); });
+    try {
+      const saved = JSON.parse(localStorage.getItem(CKEY) || 'null');
+      if (saved) {
+        [['consult-projects', saved.projects], ['consult-timeline', saved.timeline], ['consult-time', saved.time]].forEach(([id, list]) => {
+          document.querySelectorAll(`#${id} .chip`).forEach((c) => c.setAttribute('aria-pressed', String((list || []).includes(c.textContent.trim()))));
+        });
+        fields.forEach((f) => { if (saved[f]) cForm[f].value = saved[f]; });
+        if (saved.step > 1 && saved.step <= total) {   // reopen at the same question, without stealing focus or scrolling
+          step = saved.step;
+          steps.forEach((el, i) => { el.hidden = i + 1 !== step; });
+          label.textContent = `Question ${step} of ${total}`;
+          back.hidden = false;
+          next.textContent = step === total ? 'Send My Request' : 'Continue';
+        }
+      }
+    } catch (e) {}
     const picked = (sel) => [...document.querySelectorAll(sel + ' [aria-pressed="true"]')].map((b) => b.textContent.trim()).join(', ');
     cForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -317,6 +345,7 @@
         timeline: picked('#consult-timeline'), best_time_to_call: picked('#consult-time')
       }, next);
       if (!sent) return;
+      try { localStorage.removeItem(CKEY); } catch (err) {}
       document.getElementById('consult-when').textContent = t ? `in the ${t.textContent.toLowerCase()} ` : '';
       document.getElementById('consult-phone').textContent = cForm.phone.value;
       cForm.hidden = true;

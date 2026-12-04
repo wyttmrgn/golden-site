@@ -13,8 +13,8 @@
     { id: 'other', label: 'Something Else', desc: 'Tell us about it on the last step' }
   ];
   const NAMES = ['Your project', 'Size and timing', 'Address and contact'];
-  const KEY = 'gl-estimate-v3';
-  const state = { step: 1, picked: new Set(), qty: {}, unsure: false, timeline: 'In 1–3 Months' };
+  const KEY = 'gl-estimate-v4';
+  const state = { step: 1, picked: new Set(), qty: {}, unsure: false, timeline: '' };   // no timing preselected: it's the customer's call
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved) {
@@ -97,7 +97,7 @@
       name: f.name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(),
       address: f.address.value.trim(),
       projects: chosen().map((t) => t.label + (t.unit ? ` (${sizeText(t)})` : '')).join(', '),
-      timeline: state.timeline,
+      timeline: state.timeline || 'Not Picked',
       notes: f.notes.value.trim()
     }, $('reveal'));
     if (!sent) return;
@@ -111,7 +111,7 @@
     const list = chosen();
     $('summary').innerHTML = list.length
       ? list.map((t) => `<div class="summary-row"><span>${t.label}</span><span>${state.step >= 2 ? sizeText(t) : ''}</span></div>`).join('')
-        + (state.step >= 2 ? `<div class="summary-row"><span>Timing</span><span>${state.timeline}</span></div>` : '')
+        + (state.step >= 2 && state.timeline ? `<div class="summary-row"><span>Timing</span><span>${state.timeline}</span></div>` : '')
       : '<span class="muted" style="font-size: 14px;">Pick one or more projects to begin.</span>';
   }
 

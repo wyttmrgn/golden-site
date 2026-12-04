@@ -16,6 +16,11 @@
       const cards = Math.max(1, Math.floor(track.clientWidth / step) - 1);
       track.scrollBy({ left: +b.dataset.work * step * cards, behavior: reduce ? 'auto' : 'smooth' });
     }));
+    // "See Wall Work" and similar links land on the row already showing that kind of job
+    document.querySelectorAll('[data-work-cat]').forEach((l) => l.addEventListener('click', () => {
+      const shot = track.querySelector(`.shot[data-cat="${l.dataset.workCat}"]`);
+      if (shot) track.scrollTo({ left: track.scrollLeft + shot.getBoundingClientRect().left - track.getBoundingClientRect().left, behavior: 'auto' });
+    }));
     track.addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
     update();
