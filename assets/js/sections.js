@@ -6,12 +6,18 @@
   const track = document.getElementById('gallery');
   const arrows = [...document.querySelectorAll('[data-work]')];
   if (track && arrows.length) {
-    // Both arrows always work: at the last photos Next goes back to the first, and at the first Previous jumps to the last
+    // Both arrows always work: at the last photo Next goes back to the first, and at the first Previous goes to the last
     arrows.forEach((b) => b.addEventListener('click', () => {
       const dir = +b.dataset.work, max = track.scrollWidth - track.clientWidth;
       const behavior = reduce ? 'auto' : 'smooth';
-      if (dir > 0 && track.scrollLeft >= max - 2) return track.scrollTo({ left: 0, behavior });
-      if (dir < 0 && track.scrollLeft <= 2) return track.scrollTo({ left: max, behavior });
+      // At either end, fade out, jump straight to the other end and fade back in, instead of scrolling past every photo
+      const wrapTo = (left) => {
+        if (reduce) return track.scrollTo({ left, behavior: 'instant' });
+        track.classList.add('is-wrapping');
+        setTimeout(() => { track.scrollTo({ left, behavior: 'instant' }); track.classList.remove('is-wrapping'); }, 160);
+      };
+      if (dir > 0 && track.scrollLeft >= max - 2) return wrapTo(0);
+      if (dir < 0 && track.scrollLeft <= 2) return wrapTo(max);
       // Page by whole photos: land each tap exactly on a photo's left edge, so the snap never fights the arrow
       const shots = [...track.querySelectorAll('.shot')];
       const lefts = shots.map((el) => el.offsetLeft - shots[0].offsetLeft);
