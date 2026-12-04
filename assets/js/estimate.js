@@ -51,7 +51,7 @@
   function buildSizes() {
     $('sizes').innerHTML = sized().map((t) => `
       <div class="size-card">
-        <div class="row"><b class="h3" style="font-size: 26px;">${t.label}</b><output id="out-${t.id}" for="rng-${t.id}">${fmt(qty(t))} ${t.unit}</output></div>
+        <div class="row"><b class="h3" style="font-size: 20px;">${t.label}</b><output id="out-${t.id}" for="rng-${t.id}">${fmt(qty(t))} ${t.unit}</output></div>
         <input id="rng-${t.id}" type="range" min="${t.min}" max="${t.max}" step="${t.step}" value="${qty(t)}" data-id="${t.id}" aria-label="${t.label} size in ${t.unit}">
         <div class="scale"><span>${fmt(t.min)}</span><span>${t.hint}</span><span>${fmt(t.max)}+</span></div>
       </div>`).join('');
@@ -119,7 +119,7 @@
     const s = state.step;
     document.querySelectorAll('[data-step]').forEach((el) => { el.hidden = Number(el.dataset.step) !== s; });
     $('step-label').hidden = s === 4;
-    if (s < 4) $('step-label').textContent = `Step ${s} of 3: ${NAMES[s - 1].toLowerCase()}`;
+    if (s < 4) $('step-label').textContent = `${s} of 3`;
     $('back').hidden = s === 1 || s === 4;
     $('next').hidden = s >= 3;
     $('next').textContent = s === 1 ? 'Continue' : 'Continue to your details';

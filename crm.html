@@ -1,325 +1,500 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leads | Golden Landscaping (demo)</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#161310">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
-<style>
-:root {
-  color-scheme: dark;
-  --ink: #161310; --raised: #1C1915; --input: #25221F;
-  --fg: #F1EAE1; --fg-2: #D3CDC4; --fg-3: #BDB6AD;
-  --line: rgba(241, 234, 225, 0.12); --line-2: rgba(241, 234, 225, 0.28);
-  --gold: #D4AF37; --on-gold: #221901; --won: #9FC48A; --lost: #EFA187;
-  --serif: "Source Serif 4", Georgia, serif;
-  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
-}
-*, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0; background: var(--ink); color: var(--fg); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-button, .btn { font: 600 14px/1.2 var(--sans); color: var(--fg); background: transparent; border: 1px solid var(--line-2); border-radius: 2px; padding: 0 18px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; white-space: nowrap; transition: background-color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-out); }
-button:active, .btn:active { transform: scale(0.97); }
-button:focus-visible, .btn:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.gold { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
-@media (hover: hover) and (pointer: fine) { .gold:hover { background: #E2C254; } button:not(.gold):hover, .btn:not(.gold):hover { border-color: var(--fg-3); } }
-select, input, textarea { font: 400 16px var(--sans); color: var(--fg); background: var(--input); border: 1px solid #807C76; border-radius: 2px; min-height: 44px; padding: 0 12px; }
-textarea { padding: 10px 12px; width: 100%; resize: vertical; min-height: 88px; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#161310">
+  <title>Today · Leads · Golden Landscaping</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+  <style>
+    /* Golden's lead tracker demo. Same screens as the Morgan Web Co leads app (Today, Board, Leads, one lead),
+       in Golden's colours. Sample data only: nothing here reads or writes the real dashboard. */
+    :root {
+      --ink: #161310; --panel: #1C1915; --raise: #25221F; --line: #3A342D;
+      --paper: #F1EAE1; --text2: #D3CDC4; --muted: #BDB6AD; --gold: #D4AF37; --on-gold: #221901; --warn: #E9A48C;
+      --head: "Source Serif 4", Georgia, serif;
+      --body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: hidden; }
+    body { background: var(--ink); color: var(--paper); font: 400 16px/1.5 var(--body); -webkit-font-smoothing: antialiased; padding-bottom: calc(40px + env(safe-area-inset-bottom)); min-height: 100vh; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+    .meta { font-size: 13px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.demo { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: center; padding: 8px 16px; background: var(--gold); color: var(--on-gold); font-size: 13px; font-weight: 600; text-align: center; }
-.demo button { min-height: 32px; padding: 0 12px; border-color: rgba(34, 25, 1, 0.4); color: var(--on-gold); font-size: 13px; }
+    .top, #nav, main { max-width: 760px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+    .brand img { width: 52px; height: 32px; object-fit: contain; flex: none; }
+    .brand b { font: 600 24px/1 var(--head); letter-spacing: -.01em; }
+    .top-right { display: flex; align-items: center; gap: 10px; text-align: right; }
+    .sample { font-size: 12px; line-height: 1; color: var(--warn); border: 1px solid var(--warn); border-radius: 2px; padding: 6px 8px; white-space: nowrap; }
 
-header { border-bottom: 1px solid var(--line); }
-.top { max-width: 1320px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 48px); display: flex; align-items: center; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand img { width: 46px; height: auto; }
-.brand b { font: 600 19px/1 var(--serif); color: var(--gold); }
-.brand span { display: block; margin-top: 3px; font-size: 12px; color: var(--fg-3); }
-.count { margin-left: auto; font-size: 14px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
-nav { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); display: flex; gap: 4px; }
-nav button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--fg-3); padding: 0 16px; min-height: 48px; }
-nav button.on { color: var(--fg); border-bottom-color: var(--gold); }
+    #nav { display: flex; gap: 4px; padding-bottom: 14px; }
+    #nav a { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line); border-radius: 2px; font: 600 14px var(--body); text-decoration: none; }
+    #nav a[aria-current="page"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 
-main { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px) 72px; }
-h1 { font: 500 clamp(30px, 4vw, 40px)/1.15 var(--serif); letter-spacing: -0.01em; margin: 0 0 20px; }
-.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-.tile { background: var(--raised); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
-.tile span { font-size: 13px; color: var(--fg-3); }
-.tile b { font: 500 30px/1.1 var(--serif); font-variant-numeric: tabular-nums; }
-.tile.hot { box-shadow: inset 0 2px 0 var(--gold); }
-.label { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); margin: 32px 0 12px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; align-items: start; }
-.card { background: var(--raised); padding: 16px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-width: 0; border: 1px solid transparent; transition: border-color 150ms ease; }
-@media (hover: hover) and (pointer: fine) { .card:hover { border-color: var(--line-2); } }
-.name { all: unset; font: 600 17px/1.3 var(--sans); color: var(--fg); cursor: pointer; overflow-wrap: anywhere; }
-.name:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.sub { font-size: 14px; color: var(--fg-2); }
-.snippet { font-size: 14px; color: var(--fg-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.meta { font-size: 13px; color: var(--fg-3); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-.chip { font-size: 12px; font-weight: 500; line-height: 1.4; padding: 3px 8px; border-radius: 2px; background: var(--input); color: var(--fg-2); }
-.chip.web { background: rgba(212, 175, 55, 0.16); color: #E9CF7A; }
-.chip.won { background: rgba(159, 196, 138, 0.14); color: var(--won); }
-.chip.lost { background: rgba(239, 161, 135, 0.12); color: var(--lost); }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.empty { color: var(--fg-3); padding: 24px 0; }
+    button, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--paper); font: 600 14px var(--body); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .15s ease, border-color .15s ease, transform .15s cubic-bezier(.32,.72,0,1); }
+    button:active, .btn:active { transform: scale(.97); }
+    @media (hover: hover) and (pointer: fine) { button:hover, .btn:hover { border-color: var(--muted); } }
+    button[aria-pressed="true"] { background: var(--raise); border-color: var(--paper); }
+    .btn.primary, button.primary { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+    input[type="search"], select, textarea { width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; background: var(--panel); color: var(--paper); border: 1px solid var(--line); border-radius: 2px; font: 400 16px var(--body); }
+    textarea { padding: 10px 12px; resize: vertical; min-height: 88px; }
 
-.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 10px; overflow-x: auto; padding-bottom: 8px; }
-.col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.col .label { margin: 0 0 4px; }
-.col select { width: 100%; margin-top: 6px; font-size: 14px; }
+    h1.day { font: 600 clamp(32px, 7vw, 48px)/1.1 var(--head); letter-spacing: -.02em; margin: 8px 0 4px; }
+    h1.name { font: 600 clamp(28px, 6vw, 40px)/1.1 var(--head); letter-spacing: -.015em; margin-top: 6px; overflow-wrap: anywhere; }
+    h2 { font: 600 14px/1.4 var(--body); color: var(--muted); margin: 28px 0 10px; }
+    h3 { font: 600 15px var(--body); margin: 16px 0 8px; color: var(--text2); }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 0; }
 
-.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.bar input { flex: 1; min-width: 200px; }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.pills button { min-height: 40px; padding: 0 14px; font-weight: 500; }
-.pills button.on { background: var(--fg); border-color: var(--fg); color: var(--ink); }
-.pills b { font-weight: 400; opacity: 0.7; font-variant-numeric: tabular-nums; }
-table { width: 100%; border-collapse: collapse; }
-th { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); }
-td { padding: 12px 8px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--fg-2); vertical-align: middle; }
-tbody tr { cursor: pointer; }
-@media (hover: hover) and (pointer: fine) { tbody tr:hover { background: rgba(241, 234, 225, 0.03); } }
+    .meters { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .meters li { display: flex; gap: 8px; align-items: baseline; padding: 5px 10px; border: 1px solid var(--line); border-radius: 2px; font-size: 13px; color: var(--muted); }
+    .meters strong { color: var(--paper); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .meters li.used { border-color: var(--gold); }
 
-dialog { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; background: var(--raised); color: var(--fg); border: 1px solid var(--line); padding: 24px; }
-dialog[open] { animation: pop 220ms var(--ease-out); }
-@keyframes pop { from { opacity: 0; transform: scale(0.97); } }
-dialog::backdrop { background: rgba(10, 8, 6, 0.72); }
-.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.head h2 { margin: 0; font: 500 26px/1.2 var(--serif); }
-.facts { margin: 16px 0; }
-.facts td { border: 0; padding: 6px 16px 6px 0; color: var(--fg); vertical-align: top; }
-.facts td:first-child { font-size: 13px; color: var(--fg-3); white-space: nowrap; width: 1%; }
-.facts a { color: #E9CF7A; }
-.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; margin: 16px 0; }
-.note { box-shadow: inset 2px 0 0 var(--line-2); padding-left: 12px; margin-bottom: 12px; }
-.note span { font-size: 12px; color: var(--fg-3); }
-.note p { margin: 2px 0 0; white-space: pre-wrap; }
+    .cards { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+    .card-name { font: 600 18px/1.3 var(--head); text-decoration: none; display: inline-block; }
+    .card-name:hover { text-decoration: underline; }
+    .sub { color: var(--text2); font-size: 15px; }
+    .card > .meta { margin-top: 4px; }
+    .quote { margin-top: 10px; border-left: 2px solid var(--gold); padding-left: 10px; font-size: 15px; color: var(--text2); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .actions .btn, .actions button { min-height: 48px; padding: 0 20px; font-size: 15px; }
+    .card select { margin-top: 12px; min-height: 40px; font-size: 15px; }
 
-@media (max-width: 900px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 700px) {
-  .brand img { width: 38px; }
-  nav button { flex: 1; padding: 0 8px; }
-  .cards { grid-template-columns: 1fr; }
-  .board { grid-auto-columns: 82%; scroll-snap-type: x mandatory; margin: 0 calc(clamp(16px, 4vw, 48px) * -1); padding: 0 clamp(16px, 4vw, 48px) 8px; }
-  .col { scroll-snap-align: start; }
-  .actions .btn, .actions button { flex: 1; }
-  thead { display: none; }
-  table, tbody, tr, td { display: block; }
-  tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  td { border: 0; padding: 2px 0; }
-  td:empty { display: none; }
-  td[data-label]::before { content: attr(data-label) ": "; color: var(--fg-3); }
-}
-@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } button:active, .btn:active { transform: none; } }
-</style>
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag { padding: 2px 7px; border: 1px solid var(--line); border-radius: 2px; font-size: 12px; line-height: 1.5; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .tag.hot { border-color: var(--gold); color: var(--gold); }
+    .tag.warn { border-color: var(--warn); color: var(--warn); }
+
+    .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .chip-rows { display: grid; gap: 8px; min-width: 0; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding: 3px; margin: -3px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips button { flex: none; min-height: 36px; padding: 0 12px; font-size: 13px; }
+    .chips small { font-size: 12px; opacity: .7; font-variant-numeric: tabular-nums; }
+    .count { padding: 12px 0 4px; }
+
+    /* Leads list: stacked rows on a phone, a table on a PC */
+    .rows { list-style: none; }
+    .rows a { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+    .thead { display: none; }
+    .c-name { flex: 1 1 0; min-width: 0; font-weight: 600; }
+    .c-stage { flex: none; }
+    .c-town { flex-basis: 100%; color: var(--muted); font-size: 14px; }
+    .c-svc, .c-budget, .c-phone { display: none; }
+    .c-last { margin-top: 6px; }
+    .rows a > span:empty { display: none; }
+
+    /* Board: one column at a time on a phone */
+    .board-tabs { padding: 10px 0; }
+    .column { display: none; min-width: 0; }
+    .column.chosen { display: block; }
+    .column h2 { margin-top: 12px; }
+
+    /* One lead */
+    .back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    section { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    section h2 { margin-top: 0; }
+    dl { display: grid; grid-template-columns: minmax(96px, auto) 1fr; gap: 8px 14px; font-size: 15px; }
+    dt { color: var(--muted); }
+    dd { overflow-wrap: anywhere; }
+    .history { list-style: none; display: grid; gap: 14px; }
+    .history strong { font-weight: 600; }
+    .history p { color: var(--text2); font-size: 15px; }
+    .stack { display: grid; gap: 10px; margin-top: 12px; }
+    .stack > button { justify-self: start; min-height: 48px; padding: 0 24px; }
+    .lead-cols { display: block; }
+
+    .empty { padding: 32px 0; color: var(--muted); }
+    .foot { padding: 28px 0 0; }
+
+    #toast { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 10; max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; background: var(--paper); color: var(--ink); border-radius: 2px; font-size: 14px; }
+    #toast[hidden] { display: none; }
+    #toast button { flex: none; color: var(--ink); border-color: var(--ink); }
+
+    @media (max-width: 420px) {
+      .brand b { font-size: 21px; }
+      .top-right .meta { display: none; }
+      #nav a { font-size: 13px; }
+    }
+
+    @media (min-width: 960px) {
+      .top, #nav, main { max-width: 1840px; padding-left: 32px; padding-right: 32px; }
+      .top { display: grid; grid-template-columns: 1fr auto 1fr; }
+      .brand { grid-column: 2; }
+      .top-right { grid-column: 3; justify-self: end; }
+      #nav { justify-content: center; }
+      #nav a { flex: none; padding: 0 28px; }
+
+      .meters { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+      .meters li { flex-direction: column; gap: 4px; padding: 12px 14px; }
+      .meters strong { font: 600 30px/1.1 var(--head); }
+      .cards { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+      .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 0 24px; align-items: start; }
+
+      .filters { grid-template-columns: minmax(0, 1fr) 260px; }
+      .chip-rows { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+      .board-filters .chip-rows { grid-column: 1; }
+      .board-tabs { display: none; }
+      .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 10px; overflow-x: auto; padding-top: 12px; }
+      .column, .column.chosen { display: flex; flex-direction: column; max-height: calc(100vh - 240px); min-height: 360px; }
+      .column .cards { grid-template-columns: minmax(0, 1fr); overflow-y: auto; flex: 1; }
+      .column .card-name { font-size: 17px; }
+
+      .thead, .rows a { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1.3fr) 130px 100px 150px minmax(0, 1.6fr); column-gap: 14px; align-items: center; padding: 11px 8px; }
+      .thead { position: sticky; top: 0; background: var(--ink); border-bottom: 1px solid var(--line); z-index: 1; }
+      .rows a:hover { background: var(--panel); }
+      .thead > span, .rows a > span { grid-row: 1; margin: 0; min-width: 0; display: block; }
+      .c-name { grid-column: 1; font-size: 17px; }
+      .c-town { grid-column: 2; font-size: 15px; }
+      .c-svc { grid-column: 3; color: var(--text2); font-size: 15px; }
+      .c-stage { grid-column: 4; }
+      .c-budget { grid-column: 5; font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+      .c-phone { grid-column: 6; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .c-last { grid-column: 7; }
+      .narrow-svc { display: none; }
+      .thead > span { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+      .lead-cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 48px; align-items: start; }
+    }
+  </style>
 </head>
 <body>
-<div class="demo" role="note">Demo with sample leads. None of these are real customers. <button type="button" id="reset">Reset demo</button></div>
-<header>
-  <div class="top">
-    <a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt="" width="228" height="140"><div><b>Golden Landscaping</b><span>Leads</span></div></a>
-    <div class="count" id="count"></div>
-  </div>
-  <nav id="tabs" aria-label="Views">
-    <button type="button" data-view="today">Today</button>
-    <button type="button" data-view="board">Board</button>
-    <button type="button" data-view="leads">All leads</button>
+  <header class="top">
+    <a class="brand" href="#/"><img src="assets/img/logo-mark.png" alt="Golden Landscaping" width="228" height="140"><b>Leads</b></a>
+    <div class="top-right"><p id="status" class="meta"></p><span class="sample" title="Every name, number and address here is made up">Sample data</span></div>
+  </header>
+  <nav id="nav" aria-label="Screens">
+    <a href="#/" data-screen="">Today</a>
+    <a href="#/board" data-screen="board">Board</a>
+    <a href="#/leads" data-screen="leads">Leads</a>
   </nav>
-</header>
-<main id="view"></main>
-<dialog id="dialog" aria-label="Lead"></dialog>
+  <main id="view"></main>
+  <main><p class="meta foot">Sample data: every name, phone number and address here is made up. Requests sent from this site's forms on this phone show up here too. Changes reset when the page reloads.</p></main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
 (function () {
-  // Demo only: sample leads live in this page and in this device's storage. Nothing is sent anywhere.
-  const STAGES = [
-    { key: 'new', label: 'New', type: 'open' },
-    { key: 'contacted', label: 'Contacted', type: 'open' },
-    { key: 'site_visit', label: 'Site visit', type: 'open' },
-    { key: 'quote_sent', label: 'Quote sent', type: 'open' },
-    { key: 'won', label: 'Won', type: 'won' },
-    { key: 'lost', label: 'Lost', type: 'lost' }
+  var STAGES = [
+    { key: 'new', label: 'New' }, { key: 'contacted', label: 'Contacted' }, { key: 'site_visit', label: 'Site visit' },
+    { key: 'quote_sent', label: 'Quote sent' }, { key: 'won', label: 'Won' }, { key: 'lost', label: 'Lost' }
   ];
-  const H = 3600e3, D = 24 * H;
-  const SAMPLE = [
-    { id: 1, name: 'Megan Carter', phone: '(540) 555-0142', email: 'megan.c@example.com', ago: 0.4 * H, status: 'new', form: 'Estimate request', projects: 'Patio or walkway (about 450 sq ft)', address: 'Oak Hollow Ln, King George', timeline: 'In 1–3 months', message: 'Want a paver patio off the back deck with room for a table and a fire pit.' },
-    { id: 2, name: 'Darnell Brooks', phone: '(540) 555-0187', ago: 3 * H, status: 'new', form: 'Walk-through request', projects: 'French drain', address: 'Kings Hwy, King George', timeline: 'As soon as possible', best_time_to_call: 'Evening', message: 'Water sits along the side of the house every time it rains.' },
-    { id: 3, name: 'Patricia Nguyen', phone: '(540) 555-0119', email: 'pnguyen@example.com', ago: 1.2 * D, status: 'new', form: 'Estimate request', projects: 'Fence (about 220 linear ft), Sod and beds', address: 'Lafayette Blvd, Fredericksburg', timeline: 'In 3–6 months' },
-    { id: 4, name: 'Tom Haskins', phone: '(540) 555-0164', ago: 2 * D, status: 'contacted', form: 'Walk-through request', projects: 'Retaining wall', address: 'Dahlgren Rd, King George', timeline: 'In 1–3 months', notes: [['Left a voicemail, will try again Thursday.', 1.8 * D], ['Talked. Wants the slope by the driveway terraced. Coming out Saturday.', 0.6 * D]] },
-    { id: 5, name: 'Angela Ruiz', phone: '(540) 555-0133', email: 'angela.ruiz@example.com', ago: 4 * D, status: 'contacted', form: 'Estimate request', projects: 'Outdoor lighting (about 12 lights)', address: 'Caledon Rd, King George', timeline: 'Just planning', notes: [['Sent photos of the roofline lighting jobs. Thinking it over.', 3 * D]] },
-    { id: 6, name: 'Kevin and Sara Mills', phone: '(540) 555-0175', ago: 6 * D, status: 'site_visit', form: 'Walk-through request', projects: 'Patio or walkway, Retaining wall', address: 'Plank Rd, Fredericksburg', timeline: 'In 1–3 months', notes: [['Walk-through booked for Tuesday at 10.', 5 * D]] },
-    { id: 7, name: 'Lisa Grant', phone: '(540) 555-0128', ago: 9 * D, status: 'quote_sent', form: 'Estimate request', projects: 'Sod and beds (about 2,000 sq ft)', address: 'Ridge Rd, King George', timeline: 'As soon as possible', notes: [['Measured. Front and side yard, new beds along the walk.', 7 * D], ['Quote sent by text. Follow up Friday.', 6 * D]] },
-    { id: 8, name: 'Robert Fields', phone: '(540) 555-0156', ago: 12 * D, status: 'quote_sent', form: 'Phone call', projects: 'Power washing, Gutter cleaning', address: 'Route 3, King George', timeline: 'In 1–3 months', notes: [['Called in. Quote sent for house and driveway.', 11 * D]] },
-    { id: 9, name: 'Janet Okafor', phone: '(540) 555-0191', ago: 18 * D, status: 'won', form: 'Walk-through request', projects: 'Patio or walkway', address: 'Mount Rd, King George', timeline: 'In 1–3 months', notes: [['Signed. Starting the 14th.', 10 * D]] },
-    { id: 10, name: 'Chris Delgado', phone: '(540) 555-0109', ago: 21 * D, status: 'won', form: 'Estimate request', projects: 'Fence (about 300 linear ft)', address: 'Fall Hill Ave, Fredericksburg', timeline: 'As soon as possible', notes: [['Done. Asked him to leave a Facebook review.', 4 * D]] },
-    { id: 11, name: 'Mark Ellison', phone: '(540) 555-0170', ago: 25 * D, status: 'lost', form: 'Estimate request', projects: 'Retaining wall (about 40 linear ft)', address: 'Salem Church Rd, Fredericksburg', timeline: 'Just planning', notes: [['Went with a cheaper quote. Check back in the spring.', 15 * D]] }
-  ];
-  const STORE = 'gl-crm-demo', WEB = 'gl-demo-leads';
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const now = Date.now();
+  var SERVICES = ['Patio or walkway', 'Retaining wall', 'French drain', 'Fence', 'Lighting', 'Sod or beds', 'Power washing or gutters'];
+  var TOWNS = ['Colonial Beach', 'Dahlgren', 'Fredericksburg', 'King George', 'Stafford'];
+  var DAY = 864e5, NOW = Date.now();
+  function ago(d, h) { return NOW - d * DAY - (h || 0) * 36e5; }
 
-  // Build the lead list: the samples, plus anything sent through this site's demo forms on this device.
-  function load() {
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) {}
-    const leads = SAMPLE.map((s) => ({
-      id: s.id, name: s.name, phone: s.phone, email: s.email || '', at: now - s.ago, status: s.status, form: s.form,
-      details: { project: s.projects, address: s.address, timeline: s.timeline, best_time_to_call: s.best_time_to_call, message: s.message },
-      notes: (s.notes || []).map(([body, ago]) => ({ body, at: now - ago }))
-    }));
-    let web = [];
-    try { web = JSON.parse(localStorage.getItem(WEB) || '[]'); } catch (e) {}
-    web.forEach((w, i) => leads.push({
-      id: 1000 + i, name: w.name || '(no name)', phone: w.phone || '', email: w.email || '', at: Date.parse(w.submitted_at) || now,
-      status: 'new', form: w.form_type === 'estimate' ? 'Estimate request' : 'Walk-through request', web: true,
-      details: { project: w.projects, address: w.address, timeline: w.timeline, best_time_to_call: w.best_time_to_call, message: w.notes },
-      notes: []
-    }));
-    leads.forEach((l) => {
-      const s = saved[l.id];
-      if (s) { if (s.status) l.status = s.status; if (s.notes) l.notes = l.notes.concat(s.notes); }
+  // Made-up leads. Fields match the estimate form (name, phone, address, project, size, timeline, notes) plus the quote.
+  // log: [how, days ago, what happened]. next: what Jeff does next and when it is due (days from now, negative = late).
+  var LEADS = [
+    { name: 'Brenda Tolliver', phone: '(540) 555-0142', address: '118 Oak Hollow Ln, King George', service: 'Patio or walkway', size: 'About 320 sq ft', timeline: 'In 1 to 3 months', message: 'Want a paver patio off the back door, big enough for a table for six. Ground slopes a little toward the house.', status: 'new', at: ago(0, 2) },
+    { name: 'Darnell Pickett', phone: '(540) 555-0187', address: '4410 Kings Hwy, King George', service: 'French drain', size: 'About 60 linear ft', timeline: 'As soon as possible', message: 'Water sits along the side of the house after every rain and the crawlspace is getting damp.', status: 'new', at: ago(0, 5), text: true },
+    { name: 'Ellen Whitcomb', phone: '(540) 555-0119', address: '27 Riverside Dr, Dahlgren', service: 'Retaining wall', size: 'About 45 linear ft', timeline: 'In 1 to 3 months', message: 'Old timber wall along the driveway is rotting and leaning. Would like stone this time.', status: 'new', at: ago(1, 3) },
+    { name: 'Hector Salinas', phone: '(540) 555-0138', address: '9 Weedon St, Colonial Beach', service: 'Power washing or gutters', size: '', timeline: 'This month', message: 'Two story house, siding and the back deck. Gutters need cleaning too.', status: 'new', at: ago(1, 9), text: true },
+    { name: 'Gail Ruffin', phone: '(540) 555-0102', address: '612 Lafayette Blvd, Fredericksburg', service: 'Lighting', size: '', timeline: 'Before the holidays', message: 'Path lights up the front walk and a couple on the big magnolia.', status: 'new', at: ago(0, 1) },
+    { name: 'Wes Harrington', phone: '(540) 555-0163', address: '2280 Ridge Rd, King George', service: 'Fence', size: 'About 280 linear ft', timeline: 'In 1 to 3 months', message: 'Black aluminum fence around the back yard for the dogs.', status: 'contacted', at: ago(4), log: [['Call', 2, 'No answer, left a voicemail']], next: ['call', -1, 'Call back'] },
+    { name: 'Tamika Hollins', phone: '(540) 555-0193', address: '15 Cedar Grove Ct, Stafford', service: 'Sod or beds', size: 'About 2,000 sq ft', timeline: 'In the spring', message: 'Back yard is mostly mud since we built the addition. Sod and a bed along the fence.', status: 'contacted', at: ago(6), log: [['Text', 4, 'Wants a visit after the 15th']], next: ['text', 0, 'Text to book a visit'] },
+    { name: 'Roy Abernathy', phone: '(540) 555-0154', address: '7731 Caledon Rd, King George', service: 'Patio or walkway', size: 'About 90 sq ft', timeline: 'Just planning', message: 'Flagstone path from the driveway to the side door.', status: 'contacted', at: ago(8), log: [['Call', 7, 'Talked, wants pricing in February']], next: ['call', 60, 'Call in February'] },
+    { name: 'Marisol Quintero', phone: '(540) 555-0124', address: '340 Hanover St, Fredericksburg', service: 'Retaining wall', size: 'About 30 linear ft', timeline: 'In 1 to 3 months', message: 'Need a short wall to level the side yard so the kids can play.', status: 'site_visit', at: ago(5), log: [['Call', 4, 'Booked visit for today, 9:00 AM']], next: ['visit', 0, 'Site visit 9:00 AM'] },
+    { name: 'Calvin Brooks', phone: '(540) 555-0171', address: '58 Millbank Rd, King George', service: 'French drain', size: 'About 110 linear ft', timeline: 'As soon as possible', message: 'Back yard floods and the shed sits in water. Need it to drain to the ditch.', status: 'site_visit', at: ago(4), log: [['Text', 3, 'Booked visit for today, 2:00 PM']], next: ['visit', 0, 'Site visit 2:00 PM'] },
+    { name: 'Lorraine Petty', phone: '(540) 555-0178', address: '1906 Fall Hill Ave, Fredericksburg', service: 'Patio or walkway', size: 'About 400 sq ft', timeline: 'In 1 to 3 months', message: 'Paver patio with a fire pit, steps down from the deck.', status: 'quote_sent', budget: 16400, at: ago(9), log: [['Visit', 7, 'Measured, needs two steps off the deck'], ['Email', 5, 'Quote sent, $16,400']], next: ['call', -2, 'Follow up on quote'] },
+    { name: 'Dwayne Cutler', phone: '(540) 555-0131', address: '13 Potomac Dr, Dahlgren', service: 'Fence', size: 'About 190 linear ft', timeline: 'In 1 to 3 months', message: 'Privacy fence along the back line, 6 foot.', status: 'quote_sent', budget: 7900, at: ago(10), log: [['Text', 6, 'Quote sent, $7,900']], next: ['text', 0, 'Follow up on quote'] },
+    { name: 'Nadine Forbes', phone: '(540) 555-0166', address: '420 Purkins Corner Rd, King George', service: 'Retaining wall', size: 'About 60 linear ft', timeline: 'This month', message: 'Hillside behind the house is washing onto the patio.', status: 'quote_sent', budget: 12300, at: ago(12), log: [['Visit', 9, 'Wall needs drainage behind it'], ['Text', 8, 'Quote sent, $12,300']], next: ['call', -4, 'Follow up on quote'] },
+    { name: 'Gordon Pruitt', phone: '(540) 555-0156', address: '88 Sealston Rd, King George', service: 'Sod or beds', size: 'About 1,200 sq ft', timeline: 'This month', message: 'New sod in the front and fresh mulch in the beds.', status: 'won', budget: 3100, at: ago(14), log: [['Text', 12, 'Quote sent, $3,100'], ['Call', 10, 'Said yes, booked for Tuesday'], ['Job', 3, 'Done, sent before and after photos']] },
+    { name: 'Shirley Vance', phone: '(540) 555-0109', address: '241 Washington Ave, Colonial Beach', service: 'Lighting', size: '', timeline: 'Before the holidays', message: 'Uplights on the front of the house and along the walk.', status: 'won', budget: 2650, at: ago(15), log: [['Call', 13, 'Said yes'], ['Job', 0, 'Install set for Dec 6']] },
+    { name: 'Terrence Ladd', phone: '(540) 555-0115', address: '6012 Dahlgren Rd, King George', service: 'Power washing or gutters', size: '', timeline: 'This month', message: '', status: 'won', budget: 480, at: ago(13), manual: true, log: [['Call', 13, 'Called in, not from the website'], ['Job', 9, 'Done']] },
+    { name: 'Opal Simmons', phone: '(540) 555-0183', address: '35 Ferry Rd, Fredericksburg', service: 'Patio or walkway', size: 'About 150 sq ft', timeline: 'In 1 to 3 months', message: 'Front walkway to match the new porch.', status: 'won', budget: 5800, at: ago(20), log: [['Text', 18, 'Said yes'], ['Job', 15, 'Done, asked for a Facebook review']] },
+    { name: 'Lyle Garrison', phone: '(540) 555-0147', address: '502 Garrisonville Rd, Stafford', service: 'Fence', size: 'About 320 linear ft', timeline: 'Just planning', message: 'Split rail along the front of the property.', status: 'lost', budget: 6200, at: ago(22), log: [['Text', 18, 'Quote sent, $6,200'], ['Text', 12, 'Went with a cheaper quote']] },
+    { name: 'Faye Kittredge', phone: '(540) 555-0129', address: '19 Office Hall Rd, King George', service: 'Retaining wall', size: 'About 80 linear ft', timeline: 'Just planning', message: 'Terraced beds on the slope out back.', status: 'lost', at: ago(25), log: [['Call', 23, 'Out of budget for now, try in spring']] }
+  ];
+
+  // Anything sent through this site's forms on this phone (demo mode saves them locally) joins the list as a new lead.
+  function serviceOf(text) {
+    var t = (text || '').toLowerCase();
+    var map = [['patio', 'Patio or walkway'], ['walk', 'Patio or walkway'], ['wall', 'Retaining wall'], ['drain', 'French drain'], ['fence', 'Fence'], ['light', 'Lighting'], ['sod', 'Sod or beds'], ['bed', 'Sod or beds'], ['wash', 'Power washing or gutters'], ['gutter', 'Power washing or gutters']];
+    for (var i = 0; i < map.length; i++) if (t.indexOf(map[i][0]) !== -1) return map[i][1];
+    return 'Not sure yet';
+  }
+  try {
+    JSON.parse(localStorage.getItem('gl-demo-leads') || '[]').forEach(function (w) {
+      var addr = (w.address || '').trim();
+      LEADS.push({ name: w.name || 'No name given', phone: w.phone || '', email: w.email || '', address: addr || 'No address given', service: serviceOf(w.projects), projects: w.projects || '',
+        timeline: w.timeline || '', message: w.notes || '', status: 'new', at: Date.parse(w.submitted_at) || NOW, web: true, form: w.form_type === 'estimate' ? 'Estimate request' : 'Walk-through request' });
     });
-    return leads.sort((a, b) => b.at - a.at);
+  } catch (e) { /* storage off: samples only */ }
+
+  LEADS.forEach(function (l, i) {
+    l.id = i + 1;
+    l.log = (l.log || []).map(function (e) { return { how: e[0], at: ago(e[1]), what: e[2] }; });
+    if (l.next) l.next = { kind: l.next[0], due: NOW + l.next[1] * DAY, what: l.next[2] };
+    l.notes = [];
+  });
+  var DONE = { call: 0, text: 0, visit: 0 };
+
+  var view = document.getElementById('view');
+  var status = document.getElementById('status');
+  var F = { svc: 'all', stage: 'all', q: '', sort: 'newest', col: 'new', town: '' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function byId(id) { return LEADS.filter(function (l) { return l.id === id; })[0]; }
+  function stage(l) { return STAGES.filter(function (s) { return s.key === l.status; })[0] || STAGES[0]; }
+  function town(l) { var a = l.address.replace(/,?\s*VA\b.*$/i, ''); return a.indexOf(', ') === -1 ? a : a.split(', ').pop(); }
+  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function tel(l) { return '+1' + l.phone.replace(/[^0-9]/g, '').replace(/^1(?=\d{10}$)/, ''); }
+  function date(t) { return new Date(t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+  function since(t) {
+    var d = Math.floor((NOW - t) / DAY);
+    if (d < 1) return Math.max(1, Math.round((NOW - t) / 36e5)) + 'h ago';
+    return d === 1 ? 'yesterday' : d + ' days ago';
   }
-  let LEADS = load();
-  function persist(l, change) {
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) {}
-    const s = saved[l.id] || {};
-    if (change.status) s.status = change.status;
-    if (change.note) s.notes = (s.notes || []).concat([change.note]);
-    saved[l.id] = s;
-    try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {}
+  function last(l) { return l.log.length ? l.log[l.log.length - 1] : null; }
+  function stageTag(l) {
+    var cls = l.status === 'new' ? ' hot' : l.status === 'lost' ? ' warn' : '';
+    return '<span class="tag' + cls + '">' + esc(stage(l).label) + '</span>';
+  }
+  function svcShort(s) { return { 'Patio or walkway': 'Patio', 'Power washing or gutters': 'Washing, gutters' }[s] || s; }
+  function source(l) { return l.manual ? 'Called in' : l.web ? (l.form + ', from your site') : 'Estimate request'; }
+
+  // ---------- Today ----------
+  function todayCard(l, kind) {
+    var line, actions;
+    if (kind === 'new') {
+      line = 'Came in ' + since(l.at) + (l.timeline ? ' · wants it ' + esc(l.timeline.charAt(0).toLowerCase() + l.timeline.slice(1)) : '') + (l.web ? ' · from your site' : '');
+    } else {
+      var late = Math.round((NOW - l.next.due) / DAY);
+      var e = last(l);
+      line = esc(l.next.what) + (late > 0 ? ' · ' + late + (late === 1 ? ' day' : ' days') + ' late' : '') + (e ? ' · last: ' + esc(e.how) + ' ' + date(e.at) : '') + (l.budget ? ' · ' + money(l.budget) : '');
+    }
+    var how = kind === 'new' ? (l.text ? 'text' : 'call') : l.next.kind;
+    if (how === 'visit') {
+      actions = '<a class="btn primary" href="#/lead/' + l.id + '">Open lead</a><button type="button" data-log="visit" data-id="' + l.id + '">Visit done</button>';
+    } else if (how === 'text') {
+      actions = '<a class="btn primary" href="sms:' + tel(l) + '" data-sample>Text ' + esc(l.phone) + '</a><button type="button" data-log="text" data-id="' + l.id + '">Log text</button>';
+    } else {
+      actions = '<a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call ' + esc(l.phone) + '</a><button type="button" data-log="call" data-id="' + l.id + '">Log call</button>';
+    }
+    return '<li class="card"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a>'
+      + '<p class="sub">' + esc(l.service) + (l.size ? ', ' + esc(l.size.replace('About', 'about')) : '') + ' · ' + esc(town(l)) + '</p>'
+      + '<p class="meta">' + line + '</p>'
+      + (kind === 'new' && l.message ? '<p class="quote">' + esc(l.message) + '</p>' : '')
+      + '<div class="actions">' + actions + '</div></li>';
+  }
+  function group(title, list, kind) {
+    if (!list.length) return '';
+    return '<div><h3>' + title + '</h3><ul class="cards">' + list.map(function (l) { return todayCard(l, kind); }).join('') + '</ul></div>';
+  }
+  function renderToday() {
+    var due = LEADS.filter(function (l) { return l.next && l.next.due <= NOW + DAY / 2 && l.status !== 'won' && l.status !== 'lost'; })
+      .sort(function (a, b) { return a.next.due - b.next.due; });
+    var fresh = LEADS.filter(function (l) { return l.status === 'new'; }).sort(function (a, b) { return b.at - a.at; });
+    var of = function (k) { return due.filter(function (l) { return l.next.kind === k; }); };
+    var calls = of('call'), texts = of('text'), visits = of('visit');
+    var newCall = fresh.filter(function (l) { return !l.text; }), newText = fresh.filter(function (l) { return l.text; });
+    var won = LEADS.filter(function (l) { return l.status === 'won' && l.budget; }).reduce(function (t, l) { return t + l.budget; }, 0);
+    var meter = function (label, done, total) { return '<li class="' + (done ? 'used' : '') + '">' + label + ' <strong>' + done + '/' + (done + total) + '</strong></li>'; };
+    view.innerHTML = '<h1 class="day">' + date(NOW) + '</h1>'
+      + '<ul class="meters" aria-label="Done today">'
+      + meter('Calls', DONE.call, calls.length + newCall.length)
+      + meter('Texts', DONE.text, texts.length + newText.length)
+      + meter('Site visits', DONE.visit, visits.length)
+      + '<li>Quotes out <strong>' + LEADS.filter(function (l) { return l.status === 'quote_sent'; }).length + '</strong></li>'
+      + '<li>Won this month <strong>' + money(won) + '</strong></li></ul>'
+      + '<h2>Due (' + due.length + ')</h2>'
+      + (due.length ? '<div class="groups">' + group('Site visits', visits, 'due') + group('Call', calls, 'due') + group('Text', texts, 'due') + '</div>' : '<p class="empty">Nothing due. Nice.</p>')
+      + '<hr><h2>New, not contacted yet (' + fresh.length + ')</h2>'
+      + (fresh.length ? '<div class="groups">' + group('Call', newCall, 'new') + group('Text', newText, 'new') + '</div>' : '<p class="empty">Every new lead has been contacted.</p>');
+    status.textContent = (due.length + fresh.length) + ' to do';
   }
 
-  const stage = (l) => STAGES.find((s) => s.key === l.status) || STAGES[0];
-  const byId = (id) => LEADS.find((l) => l.id === id);
-  const tel = (p) => 'tel:' + p.replace(/[^0-9+]/g, '');
-  const sms = (p) => 'sms:' + p.replace(/[^0-9+]/g, '');
-  function ago(t) {
-    const m = Math.round((now - t) / 60000);
-    if (m < 60) return m <= 1 ? 'just now' : m + ' min ago';
-    const h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
-    const d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago';
+  // ---------- Board ----------
+  function svcList() { return SERVICES.concat(LEADS.some(function (l) { return l.service === 'Not sure yet'; }) ? ['Not sure yet'] : []); }
+  function svcChips(list) {
+    return '<div class="chips" role="group" aria-label="Project">'
+      + ['all'].concat(svcList()).map(function (s) {
+        var n = s === 'all' ? list.length : list.filter(function (l) { return l.service === s; }).length;
+        return '<button type="button" data-svc="' + esc(s) + '" aria-pressed="' + (F.svc === s) + '">' + (s === 'all' ? 'All' : esc(svcShort(s))) + ' <small>' + n + '</small></button>';
+      }).join('') + '</div>';
   }
-  const stamp = (t) => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-  function chips(l) {
-    const c = [];
-    if (l.web) c.push('<span class="chip web">From the website, just now</span>');
-    if (l.details.project) c.push('<span class="chip">' + esc(l.details.project) + '</span>');
-    if (l.details.address) c.push('<span class="chip">' + esc(l.details.address) + '</span>');
-    return c.length ? '<div class="chips">' + c.join('') + '</div>' : '';
+  function bySvc(list) { return F.svc === 'all' ? list : list.filter(function (l) { return l.service === F.svc; }); }
+  function stageSelect(l) {
+    return '<select data-stage="' + l.id + '" aria-label="Stage for ' + esc(l.name) + '">' + STAGES.map(function (s) {
+      return '<option value="' + s.key + '"' + (s.key === l.status ? ' selected' : '') + '>' + s.label + '</option>';
+    }).join('') + '</select>';
   }
-  const stageSelect = (l) => '<select data-stage="' + l.id + '" aria-label="Stage for ' + esc(l.name) + '">' + STAGES.map((s) => '<option value="' + s.key + '"' + (s.key === l.status ? ' selected' : '') + '>' + s.label + '</option>').join('') + '</select>';
+  function renderBoard() {
+    var list = bySvc(LEADS).filter(function (l) { return !F.town || town(l) === F.town; });
+    view.innerHTML = '<div class="filters board-filters"><div class="chip-rows">' + svcChips(LEADS) + '</div>'
+      + '<select id="town" aria-label="Town"><option value="">All towns</option>' + TOWNS.map(function (t) { return '<option' + (F.town === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>'
+      + '<div class="chips board-tabs" role="group" aria-label="Stage">' + STAGES.map(function (s) {
+        return '<button type="button" data-col="' + s.key + '" aria-pressed="' + (F.col === s.key) + '">' + s.label + ' <small>' + list.filter(function (l) { return l.status === s.key; }).length + '</small></button>';
+      }).join('') + '</div>'
+      + '<div class="board">' + STAGES.map(function (s) {
+        var items = list.filter(function (l) { return l.status === s.key; }).sort(function (a, b) { return b.at - a.at; });
+        return '<section class="column' + (F.col === s.key ? ' chosen' : '') + '" aria-label="' + s.label + '" style="border:0;padding:0"><h2>' + s.label + ' (' + items.length + ')</h2>'
+          + '<ul class="cards">' + (items.length ? items.map(function (l) {
+            return '<li class="card"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a><p class="sub">' + esc(town(l)) + '</p>'
+              + '<div class="tags"><span class="tag">' + esc(svcShort(l.service)) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + (l.manual ? '<span class="tag">Called in</span>' : '') + (l.web ? '<span class="tag hot">Your site</span>' : '') + '</div>'
+              + stageSelect(l) + '</li>';
+          }).join('') : '<li class="meta" style="padding:6px 2px">Nothing here</li>') + '</ul></section>';
+      }).join('') + '</div>';
+    status.textContent = LEADS.length + ' leads · ' + LEADS.filter(function (l) { return l.status === 'won'; }).length + ' won';
+  }
 
-  // Today: what needs a call, oldest waiting first after the new ones
-  function today() {
-    const tiles = STAGES.map((s) => '<div class="tile' + (s.key === 'new' ? ' hot' : '') + '"><span>' + s.label + '</span><b>' + LEADS.filter((l) => l.status === s.key).length + '</b></div>').join('');
-    const sections = STAGES.filter((s) => s.type === 'open').map((s, i) => {
-      let list = LEADS.filter((l) => l.status === s.key);
-      if (!list.length) return '';
-      if (i > 0) list = list.slice().reverse();
-      const next = STAGES[i + 1];
-      return '<section><h2 class="label">' + (i === 0 ? 'New, to call' : s.label) + ' (' + list.length + ')</h2><div class="cards">' + list.map((l) => {
-        const msg = l.details.message ? '<div class="snippet">' + esc(l.details.message) + '</div>' : '';
-        const last = l.notes.length ? ' · last note ' + ago(l.notes[l.notes.length - 1].at) : '';
-        return '<div class="card" data-id="' + l.id + '"><button type="button" class="name">' + esc(l.name) + '</button>' + msg + chips(l)
-          + '<div class="meta">' + esc(l.form) + ', ' + ago(l.at) + last + '</div>'
-          + '<div class="actions">' + (l.phone ? '<a class="btn gold" href="' + tel(l.phone) + '">Call ' + esc(l.phone) + '</a>' : '')
-          + (next && next.type === 'open' ? '<button type="button" data-move="' + next.key + '">Mark ' + next.label.toLowerCase() + '</button>' : '') + '</div></div>';
-      }).join('') + '</div></section>';
+  // ---------- Leads ----------
+  function renderLeads(keepFocus) {
+    var q = F.q.toLowerCase();
+    var searched = LEADS.filter(function (l) { return !q || (l.name + ' ' + l.address + ' ' + l.phone + ' ' + l.service).toLowerCase().indexOf(q) !== -1; });
+    var list = bySvc(searched).filter(function (l) { return F.stage === 'all' || l.status === F.stage; });
+    var sorts = {
+      newest: function (a, b) { return b.at - a.at; },
+      name: function (a, b) { return a.name.localeCompare(b.name); },
+      budget: function (a, b) { return (b.budget || 0) - (a.budget || 0); },
+      stage: function (a, b) { return STAGES.indexOf(stage(a)) - STAGES.indexOf(stage(b)) || b.at - a.at; }
+    };
+    list.sort(sorts[F.sort]);
+    var stagePool = bySvc(searched);
+    var rows = list.map(function (l) {
+      var e = last(l);
+      return '<li><a href="#/lead/' + l.id + '"><span class="c-name">' + esc(l.name) + '</span><span class="c-stage">' + stageTag(l) + '</span>'
+        + '<span class="c-town">' + esc(town(l)) + '<span class="narrow-svc"> · ' + esc(l.service) + '</span></span><span class="c-svc">' + esc(l.service) + '</span>'
+        + '<span class="c-budget">' + (l.budget ? money(l.budget) : '') + '</span><span class="c-phone">' + esc(l.phone) + '</span>'
+        + '<span class="c-last">' + (e ? '<span class="tag hot">' + esc(e.how) + ' · ' + date(e.at) + '</span>' : '<span class="tag">Came in ' + date(l.at) + '</span>') + '</span></a></li>';
     }).join('');
-    const day = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    return '<h1>' + day + '</h1><div class="tiles">' + tiles + '</div>' + (sections || '<p class="empty">Nothing open. You are caught up.</p>');
+    view.innerHTML = '<div class="filters"><input type="search" id="q" placeholder="Search name, road, phone" aria-label="Search leads" value="' + esc(F.q) + '">'
+      + '<select id="sort" aria-label="Sort"><option value="newest">Sort: newest first</option><option value="stage">Sort: stage</option><option value="budget">Sort: quote</option><option value="name">Sort: name</option></select>'
+      + '<div class="chip-rows">' + svcChips(searched)
+      + '<div class="chips" role="group" aria-label="Stage"><button type="button" data-stagef="all" aria-pressed="' + (F.stage === 'all') + '">Any stage <small>' + stagePool.length + '</small></button>'
+      + STAGES.map(function (s) { return '<button type="button" data-stagef="' + s.key + '" aria-pressed="' + (F.stage === s.key) + '">' + s.label + ' <small>' + stagePool.filter(function (l) { return l.status === s.key; }).length + '</small></button>'; }).join('')
+      + '</div></div></div>'
+      + '<p class="meta count">' + list.length + (list.length === 1 ? ' lead' : ' leads') + '</p>'
+      + (list.length ? '<div class="thead"><span class="c-name">Name</span><span class="c-town">Town</span><span class="c-svc">Project</span><span class="c-stage">Stage</span><span class="c-budget">Quote</span><span class="c-phone">Phone</span><span class="c-last">Last contact</span></div><ul class="rows">' + rows + '</ul>'
+        : '<div class="empty"><p>No leads match' + (F.q ? ' “' + esc(F.q) + '”' : '') + '.</p><div class="actions"><button type="button" data-clear>Clear search and filters</button></div></div>');
+    document.getElementById('sort').value = F.sort;
+    if (keepFocus) { var qi = document.getElementById('q'); qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
+    status.textContent = LEADS.length + ' leads';
   }
 
-  function board() {
-    return '<h1>Every job, by stage</h1><div class="board">' + STAGES.map((s) => {
-      const list = LEADS.filter((l) => l.status === s.key);
-      return '<div class="col"><h2 class="label">' + s.label + ' (' + list.length + ')</h2>' + list.map((l) =>
-        '<div class="card" data-id="' + l.id + '"><button type="button" class="name">' + esc(l.name) + '</button><div class="sub">' + esc(l.details.project || '') + '</div><div class="meta">' + ago(l.at) + '</div>' + stageSelect(l) + '</div>').join('') + '</div>';
-    }).join('') + '</div>';
+  // ---------- One lead ----------
+  function renderLead(id) {
+    var l = byId(id);
+    if (!l) { view.innerHTML = '<p class="empty">That lead is not here.</p>'; return; }
+    var hist = l.log.slice().reverse().map(function (e) { return '<li><strong>' + esc(e.how) + '</strong> <span class="meta">' + date(e.at) + '</span><p>' + esc(e.what) + '</p></li>'; }).join('');
+    hist += '<li><strong>' + esc(source(l)) + '</strong> <span class="meta">' + date(l.at) + '</span><p>' + (l.message ? esc(l.message) : 'No message') + '</p></li>';
+    view.innerHTML = '<a class="back meta" href="' + BACK + '">← ' + BACK_LABEL + '</a>'
+      + '<h1 class="name">' + esc(l.name) + '</h1>'
+      + '<div class="tags">' + stageTag(l) + '<span class="tag">' + esc(l.service) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + '</div>'
+      + '<div class="actions">' + (l.phone ? '<a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call ' + esc(l.phone) + '</a><a class="btn" href="sms:' + tel(l) + '" data-sample>Text</a>' : '') + '</div>'
+      + '<div class="lead-cols"><div>'
+      + (l.message ? '<section><h2>What they asked for</h2><p class="quote" style="font-size:18px;color:var(--paper)">' + esc(l.message) + '</p></section>' : '')
+      + '<section><h2>History</h2><ul class="history">' + hist + '</ul></section>'
+      + '<section><h2>Notes</h2><div>' + (l.notes.length ? l.notes.map(function (n) { return '<p style="margin-bottom:10px">' + esc(n.body) + ' <span class="meta">' + since(n.at) + '</span></p>'; }).join('') : '<p class="meta">No notes yet.</p>') + '</div>'
+      + '<div class="stack"><textarea id="note" placeholder="Gate code, dog in the yard, wants stone to match the house…" aria-label="Add a note"></textarea><button type="button" data-note="' + l.id + '">Save note</button></div></section>'
+      + '</div><div>'
+      + '<section><h2>Stage</h2>' + stageSelect(l) + '</section>'
+      + '<section><h2>Details</h2><dl><dt>Address</dt><dd>' + esc(l.address) + (/,/.test(l.address) && !/\bVA\b/i.test(l.address) ? ', VA' : '') + '</dd>'
+      + '<dt>Project</dt><dd>' + esc(l.projects || l.service) + '</dd>'
+      + (l.size ? '<dt>Size</dt><dd>' + esc(l.size) + '</dd>' : '')
+      + (l.timeline ? '<dt>When</dt><dd>' + esc(l.timeline) + '</dd>' : '')
+      + '<dt>Quote</dt><dd>' + (l.budget ? money(l.budget) : 'Not quoted yet') + '</dd>'
+      + (l.email ? '<dt>Email</dt><dd>' + esc(l.email) + '</dd>' : '')
+      + '<dt>Source</dt><dd>' + esc(source(l)) + '</dd><dt>Came in</dt><dd>' + date(l.at) + '</dd></dl></section>'
+      + '</div></div>';
+    status.textContent = '';
   }
 
-  let FILTER = 'all', QUERY = '';
-  function leads() {
-    return '<h1>All leads</h1><div class="bar"><input type="search" id="search" placeholder="Search name, phone, project or road" aria-label="Search leads" value="' + esc(QUERY) + '"></div><div class="pills" id="pills"></div><div id="rows"></div>';
+  // ---------- Router ----------
+  var SCREENS = { '': 'Today', board: 'Board', leads: 'Leads' };
+  var BACK = '#/', BACK_LABEL = 'Today', current = null;
+  function parse() {
+    var p = location.hash.replace(/^#\/?/, '').split('/');
+    if (p[0] === 'lead' && /^\d+$/.test(p[1] || '')) return { screen: 'lead', id: +p[1] };
+    return { screen: Object.prototype.hasOwnProperty.call(SCREENS, p[0]) ? p[0] : '' };
   }
-  function rows() {
-    const q = QUERY.toLowerCase(), digits = QUERY.replace(/\D/g, '');
-    const base = LEADS.filter((l) => !q || (l.name + ' ' + l.email + ' ' + Object.values(l.details).join(' ')).toLowerCase().includes(q) || (digits.length > 2 && l.phone.replace(/\D/g, '').includes(digits)));
-    const list = FILTER === 'all' ? base : base.filter((l) => stage(l).type === FILTER);
-    $('pills').innerHTML = [['all', 'All'], ['open', 'Open'], ['won', 'Won'], ['lost', 'Lost']].map(([k, t]) =>
-      '<button type="button" data-filter="' + k + '" class="' + (FILTER === k ? 'on' : '') + '">' + t + ' <b>' + (k === 'all' ? base.length : base.filter((l) => stage(l).type === k).length) + '</b></button>').join('');
-    $('rows').innerHTML = list.length ? '<table><thead><tr><th>Name</th><th>Phone</th><th>Project</th><th>Stage</th><th>Came in</th></tr></thead><tbody>' + list.map((l) => {
-      const s = stage(l);
-      return '<tr data-id="' + l.id + '"><td><button type="button" class="name">' + esc(l.name) + '</button></td><td>' + esc(l.phone) + '</td><td data-label="Project">' + esc(l.details.project || '') + '</td><td><span class="chip ' + (s.type === 'open' ? '' : s.type) + '">' + s.label + '</span></td><td data-label="Came in">' + ago(l.at) + '</td></tr>';
-    }).join('') + '</tbody></table>' : '<p class="empty">No leads match that search.</p>';
+  function draw() {
+    var at = parse();
+    if (at.screen === 'lead') renderLead(at.id);
+    else if (at.screen === 'board') renderBoard();
+    else if (at.screen === 'leads') renderLeads();
+    else renderToday();
+    var l = at.screen === 'lead' && byId(at.id);
+    document.title = (l ? l.name : SCREENS[at.screen] || 'Lead') + ' · Leads · Golden Landscaping';
+    return at;
   }
-
-  let VIEW = ['today', 'board', 'leads'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'today';
-  function render() {
-    $('tabs').querySelectorAll('button').forEach((b) => { b.className = b.dataset.view === VIEW ? 'on' : ''; b.setAttribute('aria-current', b.dataset.view === VIEW ? 'page' : 'false'); });
-    const waiting = LEADS.filter((l) => l.status === 'new').length;
-    $('count').textContent = waiting + ' new to call';
-    if (VIEW === 'leads') { $('view').innerHTML = leads(); rows(); return; }
-    $('view').innerHTML = VIEW === 'board' ? board() : today();
-  }
-
-  function move(l, status) { l.status = status; persist(l, { status }); }
-
-  function open(id) {
-    const l = byId(id), d = l.details;
-    const facts = [['Phone', l.phone ? '<a href="' + tel(l.phone) + '">' + esc(l.phone) + '</a>' : ''], ['Email', l.email ? '<a href="mailto:' + esc(l.email) + '">' + esc(l.email) + '</a>' : ''],
-      ['Project', esc(d.project)], ['Address', esc(d.address)], ['Timing', esc(d.timeline)], ['Best time', esc(d.best_time_to_call)], ['Message', esc(d.message)], ['Came from', esc(l.form)]]
-      .filter((f) => f[1]).map((f) => '<tr><td>' + f[0] + '</td><td>' + f[1] + '</td></tr>').join('');
-    const notes = l.notes.length ? l.notes.map((n) => '<div class="note"><span>Jeff · ' + stamp(n.at) + '</span><p>' + esc(n.body) + '</p></div>').join('') : '<p class="meta">No notes yet.</p>';
-    $('dialog').innerHTML = '<div class="head"><h2>' + esc(l.name) + '</h2><button type="button" data-close>Close</button></div>'
-      + '<div class="meta">Came in ' + stamp(l.at) + '</div>'
-      + (l.phone ? '<div class="actions"><a class="btn gold" href="' + tel(l.phone) + '">Call</a><a class="btn" href="' + sms(l.phone) + '">Text</a></div>' : '')
-      + '<table class="facts">' + facts + '</table>'
-      + '<label class="field">Stage' + stageSelect(l) + '</label>'
-      + '<h3 class="label" style="margin-top:8px">Notes</h3><div id="notes">' + notes + '</div>'
-      + '<form id="note-form"><label class="field">Add a note<textarea name="body" placeholder="Called, left a voicemail…"></textarea></label><button type="submit" class="gold">Save note</button></form>';
-    if (!$('dialog').open) $('dialog').showModal();
-    $('note-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const body = e.target.body.value.trim(); if (!body) return;
-      const note = { body, at: Date.now() };
-      l.notes.push(note); persist(l, { note }); open(id); render();
+  function route() {
+    var at = parse();
+    if (current !== null && current !== 'lead') { BACK = '#/' + current; BACK_LABEL = SCREENS[current]; }
+    current = at.screen;
+    [].forEach.call(document.querySelectorAll('#nav a'), function (a) {
+      if (a.dataset.screen === at.screen) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    draw();
+    window.scrollTo(0, 0);
+  }
+  function refresh() { var y = window.scrollY; draw(); window.scrollTo(0, y); }
+
+  // ---------- Toast with undo ----------
+  var toastEl = document.getElementById('toast'), toastTimer;
+  function toast(msg, undo) {
+    toastEl.innerHTML = '<span>' + esc(msg) + '</span>' + (undo ? '<button type="button" id="undo">Undo</button>' : '');
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 5000);
+    if (undo) document.getElementById('undo').onclick = function () { undo(); toastEl.hidden = true; refresh(); };
   }
 
-  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; VIEW = b.dataset.view; history.replaceState(null, '', '#' + VIEW); render(); });
-  $('view').addEventListener('click', (e) => {
-    if (e.target.closest('a, select')) return;
-    const mv = e.target.closest('[data-move]');
-    if (mv) { move(byId(Number(mv.closest('[data-id]').dataset.id)), mv.dataset.move); render(); return; }
-    const f = e.target.closest('[data-filter]');
-    if (f) { FILTER = f.dataset.filter; rows(); return; }
-    const row = e.target.closest('[data-id]');
-    if (row) open(Number(row.dataset.id));
+  function snapshot(l) { return { status: l.status, next: l.next, log: l.log.slice() }; }
+  function restore(l, s, kind) { l.status = s.status; l.next = s.next; l.log = s.log; DONE[kind]--; }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-sample],[data-log],[data-svc],[data-stagef],[data-col],[data-note],[data-clear]');
+    if (!t) return;
+    if (t.hasAttribute('data-sample')) { e.preventDefault(); toast('Sample lead. On the real tracker this calls or texts from your phone.'); return; }
+    if (t.hasAttribute('data-clear')) { F.q = ''; F.svc = 'all'; F.stage = 'all'; refresh(); return; }
+    if (t.dataset.log) {
+      var l = byId(+t.dataset.id), kind = t.dataset.log, s = snapshot(l);
+      DONE[kind]++;
+      if (kind === 'visit') { l.log.push({ how: 'Visit', at: Date.now(), what: 'Site visit done' }); l.next = { kind: 'text', due: NOW + 2 * DAY, what: 'Send the quote' }; }
+      else {
+        l.log.push({ how: kind === 'call' ? 'Call' : 'Text', at: Date.now(), what: kind === 'call' ? 'Called' : 'Texted' });
+        if (l.status === 'new') l.status = 'contacted';
+        l.next = { kind: kind, due: NOW + 3 * DAY, what: l.status === 'quote_sent' ? 'Follow up on quote' : 'Follow up' };
+      }
+      refresh();
+      toast((kind === 'visit' ? 'Visit logged for ' : kind === 'call' ? 'Call logged for ' : 'Text logged for ') + l.name + '.', function () { restore(l, s, kind); });
+      return;
+    }
+    if (t.dataset.svc) { F.svc = t.dataset.svc; refresh(); return; }
+    if (t.dataset.stagef) { F.stage = t.dataset.stagef; refresh(); return; }
+    if (t.dataset.col) { F.col = t.dataset.col; refresh(); return; }
+    if (t.dataset.note) {
+      var box = document.getElementById('note'), txt = box.value.trim();
+      if (!txt) { box.focus(); return; }
+      byId(+t.dataset.note).notes.push({ body: txt, at: Date.now() });
+      refresh(); toast('Note saved.');
+    }
   });
-  $('view').addEventListener('input', (e) => { if (e.target.id === 'search') { QUERY = e.target.value; rows(); } });
-  document.addEventListener('change', (e) => {
-    const sel = e.target.closest('[data-stage]'); if (!sel) return;
-    move(byId(Number(sel.dataset.stage)), sel.value); render();
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset.stage) {
+      var l = byId(+t.dataset.stage), was = l.status;
+      l.status = t.value;
+      refresh();
+      toast(l.name + ' moved to ' + stage(l).label.toLowerCase() + '.', function () { l.status = was; });
+    } else if (t.id === 'sort') { F.sort = t.value; refresh(); }
+    else if (t.id === 'town') { F.town = t.value; refresh(); }
   });
-  $('dialog').addEventListener('click', (e) => { if (e.target.closest('[data-close]') || e.target === $('dialog')) $('dialog').close(); });
-  $('reset').addEventListener('click', () => {
-    try { localStorage.removeItem(STORE); localStorage.removeItem(WEB); } catch (e) {}
-    LEADS = load(); render();
-  });
-  render();
+  document.addEventListener('input', function (e) { if (e.target.id === 'q') { F.q = e.target.value; renderLeads(true); } });
+
+  window.addEventListener('hashchange', route);
+  route();
 })();
 </script>
 </body>
