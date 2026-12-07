@@ -61,7 +61,8 @@
     name: { missing: 'Add your name so we know who to ask for.' },
     phone: { missing: 'Add a phone number so we can call you.', bad: 'That number looks short. Use all 10 digits.' },
     email: { missing: 'Add your email so we can reply.', bad: 'Check the email: it needs an @ and a domain, like name@gmail.com.' },
-    address: { missing: 'Add the property address so we can plan the visit.' }
+    address: { missing: 'Add the property address so we can plan the visit.' },
+    project_type: { missing: 'Pick the kind of project, or Something Else.' }
   };
   function problem(inp) {
     const v = inp.value.trim(), m = MESSAGES[inp.name] || { missing: 'Fill this in to continue.' };
@@ -85,7 +86,7 @@
   }
   function validate(form) {
     let first = null;
-    form.querySelectorAll('input.input').forEach((inp) => {
+    form.querySelectorAll('input.input, select.input, textarea.input').forEach((inp) => {
       if (inp.closest('[hidden]')) return;
       if (inp.type === 'tel') formatPhone(inp);   // pressing Enter skips blur, so tidy the number here too
       const msg = problem(inp); showProblem(inp, msg);
@@ -259,93 +260,22 @@
     }
   }
 
-  // Consultation form: one easy question at a time, ending with who to call.
-  // Answers carry across steps; Enter moves forward; a single-choice tap moves on by itself.
+  // Estimate request: one regular form. It goes to the Morgan Web Co pipeline, which emails Jeff and logs
+  // the lead in his CRM. The keys match the CRM's contractor fields (project_type, address) and message.
   const cForm = document.getElementById('consult-form');
   if (cForm) {
-    const steps = [...cForm.querySelectorAll('.cstep')], total = steps.length;
-    const label = document.getElementById('cform-label');
-    const back = document.getElementById('cform-back'), next = document.getElementById('cform-next');
-    const projects = document.getElementById('consult-projects'), projErr = document.getElementById('projects-error');
-    let step = 1;
-    // Answers are saved as people go, so a reload or a later visit picks up at the same question
-    const CKEY = 'gl-consult-v1';
-    const fields = ['address', 'name', 'phone', 'email'];
-    const pressedIn = (id) => [...document.querySelectorAll(`#${id} [aria-pressed="true"]`)].map((b) => b.textContent.trim());
-    const save = () => {
-      const data = { step, projects: pressedIn('consult-projects'), timeline: pressedIn('consult-timeline'), time: pressedIn('consult-time') };
-      fields.forEach((f) => { data[f] = cForm[f].value; });
-      try { localStorage.setItem(CKEY, JSON.stringify(data)); } catch (e) {}
-    };
-    const go = (n) => {
-      step = n;
-      steps.forEach((el, i) => { el.hidden = i + 1 !== n; });
-      label.textContent = `Question ${n} of ${total}`;
-      back.hidden = n === 1;
-      next.textContent = n === total ? 'Send My Request' : 'Continue';
-      save();
-      const cur = steps[n - 1]; enter(cur);
-      const first = cur.querySelector('input.input');
-      (first || cur.querySelector('legend')).focus({ preventScroll: true });
-      // On a phone the next question can start above the screen; bring the form's top back into view
-      const top = cForm.getBoundingClientRect().top, head = document.querySelector('.site-header');
-      const off = head ? head.offsetHeight : 0;
-      if (top < off || top > window.innerHeight * 0.6) window.scrollBy({ top: top - off - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
-    };
-    // Multi-select chips (projects), single-select chips (timeline, time to call)
-    projects.addEventListener('click', (e) => {
-      const b = e.target.closest('.chip'); if (!b) return;
-      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
-      projErr.hidden = true;
-    });
-    const single = (box, onPick) => box.addEventListener('click', (e) => {
-      const b = e.target.closest('.chip'); if (!b) return;
-      const on = b.getAttribute('aria-pressed') !== 'true';
-      box.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b && on)));
-      if (onPick && on) onPick();
-    });
-    single(document.getElementById('consult-timeline'));
-    single(document.getElementById('consult-time'));
-    document.querySelectorAll('a[href$="#consult"][data-project]').forEach((a) => a.addEventListener('click', () => {
-      const chip = projects.querySelector(`[data-project="${a.dataset.project}"]`);
-      if (chip) chip.setAttribute('aria-pressed', 'true');
-    }));
-    back.addEventListener('click', () => go(step - 1));
-    cForm.addEventListener('input', save);
-    cForm.addEventListener('click', (e) => { if (e.target.closest('.chip')) setTimeout(save, 0); });
-    try {
-      const saved = JSON.parse(localStorage.getItem(CKEY) || 'null');
-      if (saved) {
-        [['consult-projects', saved.projects], ['consult-timeline', saved.timeline], ['consult-time', saved.time]].forEach(([id, list]) => {
-          document.querySelectorAll(`#${id} .chip`).forEach((c) => c.setAttribute('aria-pressed', String((list || []).includes(c.textContent.trim()))));
-        });
-        fields.forEach((f) => { if (saved[f]) cForm[f].value = saved[f]; });
-        if (saved.step > 1 && saved.step <= total) {   // reopen at the same question, without stealing focus or scrolling
-          step = saved.step;
-          steps.forEach((el, i) => { el.hidden = i + 1 !== step; });
-          label.textContent = `Question ${step} of ${total}`;
-          back.hidden = false;
-          next.textContent = step === total ? 'Send My Request' : 'Continue';
-        }
-      }
-    } catch (e) {}
-    const picked = (sel) => [...document.querySelectorAll(sel + ' [aria-pressed="true"]')].map((b) => b.textContent.trim()).join(', ');
+    const send = document.getElementById('cform-next');
     cForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (step === 1 && !projects.querySelector('[aria-pressed="true"]')) { projErr.hidden = false; return; }
-      if (!validate(cForm)) return;   // checks only the fields on the visible step
-      if (step < total) { go(step + 1); return; }
-      const t = document.querySelector('#consult-time [aria-pressed="true"]');
+      if (!validate(cForm)) return;
+      const v = (n) => cForm[n].value.trim();
       const sent = await sendLead(cForm, {
-        form_type: 'consultation',
-        subject: 'New walk-through request from the Golden Landscaping site',
-        name: cForm.name.value.trim(), phone: cForm.phone.value.trim(), email: cForm.email.value.trim(),
-        address: cForm.address.value.trim(), projects: picked('#consult-projects'),
-        timeline: picked('#consult-timeline'), best_time_to_call: picked('#consult-time')
-      }, next);
+        form_type: 'estimate',
+        subject: `New estimate request: ${v('project_type')}`,
+        name: v('name'), phone: v('phone'), email: v('email'),
+        address: v('address'), project_type: v('project_type'), message: v('message')
+      }, send);
       if (!sent) return;
-      try { localStorage.removeItem(CKEY); } catch (err) {}
-      document.getElementById('consult-when').textContent = t ? `in the ${t.textContent.toLowerCase()} ` : '';
       document.getElementById('consult-phone').textContent = cForm.phone.value;
       cForm.hidden = true;
       const done = document.getElementById('consult-done');
