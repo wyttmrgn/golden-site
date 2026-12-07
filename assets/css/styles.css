@@ -927,6 +927,9 @@ select.input { appearance: none; padding-right: 48px; cursor: pointer; backgroun
 .reviews-score { margin: 0; font-size: 15px; color: var(--text-dark-2); display: flex; align-items: center; justify-content: center; gap: 10px; }
 .stars { display: inline-flex; gap: 2px; fill: var(--gold); }
 .reviews-score b { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--text-dark); }
+.reviews-score a { color: var(--gold-text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (hover: hover) and (pointer: fine) { .reviews-score a:hover { color: var(--text-dark); } }
+.reviews-note { margin: 0; font-size: 15px; color: var(--text-dark-2); }
 .review-grid { columns: 3 300px; column-gap: 20px; }
 .review-grid .review { break-inside: avoid; margin-bottom: 20px; }
 .review-grid .review[hidden] { display: none; }
