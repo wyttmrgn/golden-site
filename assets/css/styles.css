@@ -929,7 +929,6 @@ select.input { appearance: none; padding-right: 48px; cursor: pointer; backgroun
 .reviews-score b { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--text-dark); }
 .reviews-score a { color: var(--gold-text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 @media (hover: hover) and (pointer: fine) { .reviews-score a:hover { color: var(--text-dark); } }
-.reviews-note { margin: 0; font-size: 15px; color: var(--text-dark-2); }
 .review-grid { columns: 3 300px; column-gap: 20px; }
 .review-grid .review { break-inside: avoid; margin-bottom: 20px; }
 .review-grid .review[hidden] { display: none; }
@@ -940,6 +939,7 @@ select.input { appearance: none; padding-right: 48px; cursor: pointer; backgroun
 .review { margin: 0; display: flex; flex-direction: column; gap: 20px; padding: 32px; background: var(--stone-card); border-radius: 2px; box-shadow: 0 0 0 1px rgb(15 13 9 / 0.06), 0 2px 4px rgb(15 13 9 / 0.04), 0 12px 28px -6px rgb(15 13 9 / 0.1); }
 .review blockquote { margin: 0; flex: 1; }
 .review blockquote p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.5; color: var(--text-dark); }
+.review blockquote p + p { margin-top: 12px; }
 .review figcaption { padding-top: 16px; border-top: 1px solid var(--rule-dark); display: flex; flex-direction: column; gap: 2px; }
 .review figcaption b { font-size: 15px; font-weight: 600; }
 .review figcaption span { font-size: 14px; color: var(--text-dark-2); }
