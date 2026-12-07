@@ -731,7 +731,6 @@ select.input { appearance: none; padding-right: 48px; cursor: pointer; backgroun
 
 /* ---------- Consult form: one question at a time ---------- */
 .cform { display: flex; flex-direction: column; gap: 18px; }
-.cform-title { font-size: 26px; }
 .cform-send { width: 100%; }
 .cform-head { display: flex; flex-direction: column; gap: 8px; }
 .cform-label { font-size: 13px; font-weight: 600; color: var(--text-dark-2); }
@@ -986,7 +985,5 @@ select.input { appearance: none; padding-right: 48px; cursor: pointer; backgroun
 /* ---------- 404 ---------- */
 .notfound { min-height: calc(100svh - var(--header-h)); display: flex; align-items: center; }
 .notfound .wrap { width: 100%; }
-.notfound-code { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
 .notfound .lede { max-width: 34rem; }
 .notfound-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.notfound .text-link { color: var(--text-light-2); }
