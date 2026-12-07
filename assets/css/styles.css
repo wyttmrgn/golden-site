@@ -969,3 +969,24 @@ select.input { appearance: none; padding-right: 48px; cursor: pointer; backgroun
   .hero .display { font-size: clamp(44px, 9vh, 64px); }
   .hero-inner { gap: 18px; }
 }
+
+/* ---------- Privacy policy ---------- */
+.legal { max-width: 720px; }
+.legal .h2 { margin: 0; }
+.legal-date { margin: 12px 0 32px; font-size: 15px; color: var(--text-dark-2); }
+.legal h2 { font-family: inherit; font-size: 22px; font-weight: 600; line-height: 1.3; margin: 40px 0 12px; }
+.legal h3 { font-size: 17px; font-weight: 600; margin: 24px 0 8px; }
+.legal p, .legal li { font-size: 17px; line-height: 1.6; color: var(--text-dark-2); }
+.legal p { margin: 0 0 16px; }
+.legal ul { margin: 0 0 16px; padding-left: 22px; display: grid; gap: 8px; }
+.legal b { color: var(--text-dark); font-weight: 600; }
+.legal a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 404 ---------- */
+.notfound { min-height: calc(100svh - var(--header-h)); display: flex; align-items: center; }
+.notfound .wrap { width: 100%; }
+.notfound-code { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.notfound .lede { max-width: 34rem; }
+.notfound-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.notfound .text-link { color: var(--text-light-2); }
