@@ -104,10 +104,10 @@
   // Leads go to the Morgan Web Co form pipeline (handleFormIntake in the morgan-web-co Worker).
   // The Turnstile token is sent whole: it runs past 500 characters and a cut token fails.
   const FORMS_URL = 'https://dashboard.morganwebco.com/api/forms';
-  // LIVE = false while this is a mockup: nothing is sent and Turnstile never loads. Each request is
-  // kept on this device instead, so it shows up in the CRM mockup (crm.html). To go live, set LIVE
-  // to true, add the site to the D1 sites table and the hostname to the Turnstile widget.
-  const LIVE = false;
+  // LIVE (since 7 Dec 2026): leads go to the dashboard (D1 site row "golden.morganwebco.com"; update it
+  // to goldenlandscapingva.com at launch). LIVE = false is demo mode: nothing is sent, Turnstile never
+  // loads, and each request is kept on this device for the CRM mockup (crm.html).
+  const LIVE = true;
   const DEMO_KEY = 'gl-demo-leads';
   if (LIVE && document.querySelector('.cf-turnstile')) {
     const ts = document.createElement('script');
