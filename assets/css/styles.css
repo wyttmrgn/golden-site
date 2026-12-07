@@ -991,3 +991,13 @@ select.input { appearance: none; padding-right: 48px; cursor: pointer; backgroun
 .notfound .wrap { width: 100%; }
 .notfound .lede { max-width: 34rem; }
 .notfound-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Our Work page ---------- */
+.work-page-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: clamp(24px, 3vw, 32px); }
+.work-page .filters { margin-bottom: 24px; }
+.work-more { margin-top: 24px; }
+.ba-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ba-card figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5; }
+.ba-card figcaption b { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--text-dark); }
+@media (max-width: 900px) { .ba-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+.work-cta .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
