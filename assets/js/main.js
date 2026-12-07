@@ -280,6 +280,12 @@
       cForm.hidden = true;
       const done = document.getElementById('consult-done');
       done.hidden = false; enter(done); done.focus({ preventScroll: true });
+      // The form was taller than the thank-you, so on a phone the page is left below it: bring it into view.
+      const top = done.getBoundingClientRect().top;
+      const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64;
+      if (top < headerH || top > window.innerHeight * 0.6) {
+        done.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
     });
   }
 
