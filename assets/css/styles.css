@@ -51,7 +51,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -245,7 +245,8 @@ button, input, select, textarea { font: inherit; }
 .section.on-stone + .section.on-stone { padding-top: 0; }   /* two light sections in a row read as one band */
 
 /* Services: two feature rows, then the rest as a compact list */
-.services-title { max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
+.services-title { max-width: 760px; margin-bottom: 16px; }
+.services-lede { max-width: 40rem; margin: 0 0 clamp(40px, 5vw, 64px); }
 .frows { display: flex; flex-direction: column; gap: clamp(48px, 6vw, 80px); }
 .frow { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
 .frow.flip { grid-template-columns: 5fr 7fr; }
