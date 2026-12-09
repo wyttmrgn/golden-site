@@ -1005,9 +1005,3 @@ select.input { appearance: none; padding-right: 48px; cursor: pointer; backgroun
 /* Hero title: the service area line sits under the main line, smaller */
 .display-sub { display: block; margin-top: 0.35em; font-size: 0.42em; line-height: 1.25; letter-spacing: 0; color: var(--gold); }
 @media (max-width: 600px) { .display-sub { font-size: 0.55em; } }
-
-/* Footer QR: opens /go (quote, review, call). Only useful on a computer, so phones skip it */
-.footer-qr { display: flex; align-items: center; gap: 12px; margin-top: 16px; text-decoration: none; color: var(--text-light-2); font-size: 14px; line-height: 1.4; max-width: 260px; }
-.footer-qr img { width: 88px; height: 88px; flex: none; border-radius: 4px; }
-@media (max-width: 900px) { .footer-qr { display: none; } }
-.review-cta { align-self: center; }
