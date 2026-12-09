@@ -12,3 +12,8 @@ assets/video/hero-mobile.mp4
 # Internal SEO notes (facts, reports, fix log)
 seo/
 print/
+
+# Not part of the public site
+worker.js
+# CRM mockup, retired at launch: Jeff uses dashboard.morganwebco.com
+crm.html

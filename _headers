@@ -1,3 +1,4 @@
-# Staging address: keep it out of search results so only goldenlandscapingva.com gets indexed.
+# The old staging host now redirects to goldenlandscapingva.com (worker.js). Kept as a safety net:
+# if it ever serves pages again, they stay out of search results.
 https://golden.morganwebco.com/*
   X-Robots-Tag: noindex
