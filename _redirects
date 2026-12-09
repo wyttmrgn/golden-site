@@ -1,4 +1,4 @@
 # Truck wrap QR code (print/qr-wrap-*.svg) encodes https://goldenlandscapingva.com/go.
 # Keep this rule forever: printed codes can't be changed. 302 so the target can move later.
-/go /#consult 302
-/go/ /#consult 302
+/go /estimate 302
+/go/ /estimate 302

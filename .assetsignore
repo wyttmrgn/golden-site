@@ -17,3 +17,4 @@ print/
 worker.js
 # CRM mockup, retired at launch: Jeff uses dashboard.morganwebco.com
 crm.html
+.dev.vars
