@@ -140,7 +140,7 @@ button, input, select, textarea { font: inherit; }
 .site-header .wrap { height: var(--header-h); display: flex; align-items: center; gap: 28px; }
 
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
-.brand img { width: 56px; height: auto; }
+.brand img { width: 76px; height: auto; }
 .brand-name { font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1; color: var(--gold); }
 
 .nav { display: flex; gap: 28px; margin-left: auto; }
@@ -184,7 +184,7 @@ button, input, select, textarea { font: inherit; }
   .icon-btn { display: inline-flex; }
   .icon-btn.menu-toggle { margin-right: -11px; }   /* the icon itself lines up with the page edge, like the logo */
   .brand { margin-right: auto; }
-  .brand img { width: 48px; }
+  .brand img { width: 62px; }
   .brand-name { font-size: 19px; }
   .site-header .wrap { gap: 4px; }
 }
@@ -419,7 +419,7 @@ button, input, select, textarea { font: inherit; }
 .site-footer { background: var(--ink); border-top: 1px solid var(--rule-light); padding: 80px 0 40px; }
 .footer-grid { display: grid; grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr)); gap: 40px; }
 .footer-logo { display: flex; align-items: center; gap: 12px; align-self: start; }
-.footer-logo img { width: 72px; height: auto; }
+.footer-logo img { width: 190px; height: auto; }
 .footer-col { display: flex; flex-direction: column; gap: 12px; }
 /* Social buttons under the footer logo, in each network's own colours so they read at a glance */
 .footer-brand { display: flex; flex-direction: column; gap: 20px; }
@@ -1001,3 +1001,13 @@ select.input { appearance: none; padding-right: 48px; cursor: pointer; backgroun
 .ba-card figcaption b { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--text-dark); }
 @media (max-width: 900px) { .ba-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 .work-cta .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+
+/* Hero title: the service area line sits under the main line, smaller */
+.display-sub { display: block; margin-top: 0.35em; font-size: 0.42em; line-height: 1.25; letter-spacing: 0; color: var(--gold); }
+@media (max-width: 600px) { .display-sub { font-size: 0.55em; } }
+
+/* Footer QR: opens /go (quote, review, call). Only useful on a computer, so phones skip it */
+.footer-qr { display: flex; align-items: center; gap: 12px; margin-top: 16px; text-decoration: none; color: var(--text-light-2); font-size: 14px; line-height: 1.4; max-width: 260px; }
+.footer-qr img { width: 88px; height: 88px; flex: none; border-radius: 4px; }
+@media (max-width: 900px) { .footer-qr { display: none; } }
+.review-cta { align-self: center; }
