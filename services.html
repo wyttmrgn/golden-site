@@ -122,7 +122,55 @@
           <li><b>Something Else?</b><span>Ask about anything you don't see here.</span></li>
         </ul>
       </div>
-      <div class="services-more"><a class="btn btn-gold" href="estimate">Get an Estimate</a></div>
+    </div>
+  </section>
+    <!-- CTA + CONSULTATION FORM -->
+  <section id="consult" class="cta" aria-labelledby="consult-title">
+    <img src="assets/img/walkway-path-sm.jpg" srcset="assets/img/walkway-path-sm.jpg 800w, assets/img/walkway-path.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+    <div class="wrap">
+      <div class="cta-grid">
+        <div class="cta-copy">
+          <h2 id="consult-title" class="h2">Get an Estimate for Your Property.</h2>
+          <p class="lede">Tell us what you have in mind and we will call you to talk it through and set a time to see the property.</p>
+          <!-- "Free consultation" and a starting price: add once Jeff confirms -->        </div>
+        <div class="consult-form">
+          <form class="light-form cform" id="consult-form" aria-label="Request an estimate">
+            <div class="grid-2">
+              <label class="field">Name<input class="input" type="text" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
+              <label class="field">Phone<input class="input" type="tel" name="phone" autocomplete="tel" enterkeyhint="next" required></label>
+            </div>
+            <label class="field"><span>Email <span class="opt">Optional</span></span><input class="input" type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next"></label>
+            <label class="field">Property Address<input class="input" type="text" name="address" autocomplete="street-address" autocapitalize="words" enterkeyhint="next" required></label>
+            <label class="field">What Do You Need?
+              <select class="input" name="project_type" required>
+                <option value="">Choose One</option>
+                <option>Paver Patio or Walkway</option>
+                <option>Retaining Wall</option>
+                <option>Concrete</option>
+                <option>Deck, Gazebo or Pergola</option>
+                <option>New Landscaping and Plantings</option>
+                <option>Grading or Excavating</option>
+                <option>Lawn Renovation or Sod</option>
+                <option>Tree Removal</option>
+                <option>Landscape or Permanent Lighting</option>
+                <option>Snow Removal</option>
+                <option>Something Else</option>
+              </select>
+            </label>
+            <label class="field"><span>Tell Us About the Project <span class="opt">Optional</span></span><textarea class="input" name="message" rows="4" maxlength="2000"></textarea></label>
+
+            <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAFLY6LehAdeewofI" data-appearance="interaction-only" data-theme="light"></div>
+            <button class="btn btn-gold cform-send" type="submit" id="cform-next">Send My Request</button>
+            <p class="cform-note">No obligation. Prefer to talk now? Call us at <a href="tel:+15715919283">(571) 591-9283</a>. <a href="privacy">Privacy Policy</a></p>
+          </form>
+          <div class="done-state" id="consult-done" hidden role="status" tabindex="-1">
+            <h3 class="h3">Request Sent</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--text-dark-2);">Thanks. We will call <b id="consult-phone"></b> to talk it through and pick a time to see the property.</p>
+            <a class="text-link" style="color: var(--gold-text);" href="work">While You Wait, Look through Our Work</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
