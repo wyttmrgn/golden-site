@@ -35,15 +35,18 @@
 
   // ---------- Before and after: pick a job, the slider swaps to it ----------
   const JOBS = [
-    { after: 'front-bed-after', before: 'front-bed-before',
-      afterAlt: 'After: sculpted front bed with a crisp edge and new shrubs', beforeAlt: 'Before: front porch bed with thin, uneven mulch',
-      note: 'Thin, patchy mulch and a bed line that wandered. Now a sweeping bed line with a clean edge, fresh plantings stepped down toward the walk, and new mulch.' },
-    { after: 'entry-after', before: 'entry-before',
-      afterAlt: 'After: rebuilt front steps and refreshed foundation beds', beforeAlt: 'Before: cracked concrete steps and overgrown beds',
-      note: 'Cracked concrete steps and overgrown beds at the front door. Now rebuilt steps and refreshed foundation beds.' },
-    { after: 'stone-bed-after', before: 'stone-bed-before',
-      afterAlt: 'After: white stone bed with fresh plantings and block edging', beforeAlt: 'Before: bare, patchy side bed',
-      note: 'A bare, patchy side bed. Now white stone, fresh plantings and a block edge.' }
+    { after: 'deck-patio', before: 'patio-iron-bay-before',
+      afterAlt: 'After: Belgard Iron Bay paver patio with a dark Midnight border and block planters around the deck posts', beforeAlt: 'Before: bare dirt and worn grass under the deck',
+      note: 'A bare patch of dirt under the deck, now a finished patio. Belgard Iron Bay pavers framed by a 6x9 Midnight paver border, with block planters built around the deck posts.' },
+    { after: 'wall-iron-bay', before: 'slope-before',
+      afterAlt: 'After: Belgard Iron Bay block retaining wall with XL caps holding back a graded, seeded slope', beforeAlt: 'Before: a bare, leaf-covered slope running down beside the deck',
+      note: 'A bare slope that kept washing down beside the deck. Now a retaining wall of Belgard 10DS blocks in Iron Bay, topped with XL Iron Bay caps, with the ground above it graded and seeded.' },
+    { after: 'porch-corner-after', before: 'porch-corner-before',
+      afterAlt: 'After: paver-edged planting bed wrapping the corner of a porch, full of shrubs and ornamental grasses', beforeAlt: 'Before: bare sand and weeds between the porch and new concrete walks',
+      note: 'Bare sand and weeds between a new porch and fresh concrete. Now a paver-edged bed wrapping the corner, planted with shrubs and ornamental grasses and finished in mulch.' },
+    { after: 'backyard-beds-after', before: 'backyard-beds-before',
+      afterAlt: 'After: curved mulch beds with shrubs, ornamental grasses and a young tree along the back of the house', beforeAlt: 'Before: plain lawn running right up to the back of the house',
+      note: 'Plain lawn right up to the back of the house. Now curved planting beds with shrubs, ornamental grasses, a young tree and fresh black mulch.' }
   ];
   const frame = document.getElementById('ba-frame');
   const jobBtns = [...document.querySelectorAll('[data-job]')];
@@ -107,7 +110,13 @@
     ['sod', 'New Sod Install', 'Dahlgren', 38.318, -77.080],
     ['wall-deck', 'Slope Stabilization', 'Stafford', 38.401, -77.440],
     ['front-bed-after', 'Front Yard Renovation', 'King George', 38.276, -77.170],
-    ['entry-after', 'Front Entry, New Steps and Beds', 'Colonial Beach', 38.262, -76.955]
+    ['entry-after', 'Front Entry, New Steps and Beds', 'Colonial Beach', 38.262, -76.955],
+    ['wall-iron-bay', 'Iron Bay Retaining Wall', 'King George', 38.226, -77.190],
+    ['backyard-beds-after', 'Backyard Planting Beds', 'Stafford', 38.452, -77.420],
+    ['lawn-reno-fence', 'Lawn Renovation and Regrade', 'Fredericksburg', 38.276, -77.520],
+    ['stone-bed-roses', 'Stone Bed with Paver Edging', 'Dahlgren', 38.345, -77.065],
+    ['pergola-patio', 'Pergola on a Paver Patio', 'King George', 38.300, -77.240],
+    ['porch-corner-after', 'Porch Corner Bed', 'Colonial Beach', 38.240, -76.990]
   ];
   const mapEl = document.getElementById('area-map');
   let map = null;
@@ -123,7 +132,7 @@
 
   if (mapEl) {
     const start = () => loadMap().catch(() => {
-      mapEl.querySelector('.area-fallback').textContent = 'The map could not load. Jeff works across King George, Fredericksburg and the surrounding counties.';
+      mapEl.querySelector('.area-fallback').textContent = 'The map could not load. We work across King George and all surrounding counties.';
     });
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '600px 0px' });

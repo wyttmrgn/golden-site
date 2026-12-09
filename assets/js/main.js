@@ -154,7 +154,7 @@
       if (!res.ok || !out.ok) throw new Error('rejected');
       return true;
     } catch (err) {
-      setStatus(form, `Sorry, that didn't go through. Please try again, or call Jeff at <a href="${TEL}">${PHONE}</a>.`);
+      setStatus(form, `Sorry, that didn't go through. Please try again, or call us at <a href="${TEL}">${PHONE}</a>.`);
       return false;
     } finally {
       clearTimeout(slow);

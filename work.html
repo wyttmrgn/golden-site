@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
@@ -28,7 +29,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Golden Landscaping home">
-      <img src="assets/img/logo-mark.png" alt="" width="228" height="140">
+      <img src="assets/img/logo-mark.png" alt="" width="300" height="133">
       <span class="brand-name">Golden Landscaping</span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -60,21 +61,23 @@
     <div class="wrap">
       <div class="work-page-head">
         <h1 id="work-page-title" class="h2">Our Work</h1>
-        <p class="lede">Photos from Golden's own jobs. Tap any photo to see it full size.</p>
+        <p class="lede">Photos from our own jobs. Tap any photo to see it full size.</p>
       </div>
       <div class="filters" role="group" aria-label="Show photos of">
         <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
         <button class="filter" type="button" data-filter="hard" aria-pressed="false">Patios, Paths and Fire Pits</button>
         <button class="filter" type="button" data-filter="walls" aria-pressed="false">Retaining Walls</button>
         <button class="filter" type="button" data-filter="light" aria-pressed="false">Lighting</button>
-        <button class="filter" type="button" data-filter="yard" aria-pressed="false">Beds and Sod</button>
+        <button class="filter" type="button" data-filter="yard" aria-pressed="false">Landscapes and Lawns</button>
       </div>
       <!-- Every finished-job photo on the site. slope-before.jpg is left out: it has no matching after photo -->
       <div class="gallery" id="gallery">
         <figure class="shot" data-cat="hard"><img src="assets/img/walkway-curve-sm.jpg" data-full="assets/img/walkway-curve.jpg" alt="Curved grey paver walkway with a charcoal border and natural stone step" loading="lazy"><figcaption>Curved Paver Walkway</figcaption></figure>
+        <figure class="shot" data-cat="hard"><img src="assets/img/pergola-patio-sm.jpg" data-full="assets/img/pergola-patio.jpg" alt="Cedar pergola on a large paver patio beside a deck stair" loading="lazy"><figcaption>Pergola on a Paver Patio</figcaption></figure>
         <figure class="shot" data-cat="walls"><img src="assets/img/wall-terrace-sm.jpg" data-full="assets/img/wall-terrace.jpg" alt="Segmental retaining wall terracing a sloped backyard" loading="lazy"><figcaption>Terraced Backyard Wall</figcaption></figure>
         <figure class="shot" data-cat="light"><img src="assets/img/lit-home-sm.jpg" data-full="assets/img/lit-home.jpg" alt="Two-story home lit at night with warm roofline lighting" loading="lazy" style="object-position: 40% 50%;"><figcaption>Permanent Roofline Lighting</figcaption></figure>
         <figure class="shot" data-cat="hard"><img src="assets/img/deck-patio-sm.jpg" data-full="assets/img/deck-patio.jpg" alt="Paver patio under a deck with block post planters, lit at dusk" loading="lazy"><figcaption>Under-Deck Paver Patio</figcaption></figure>
+        <figure class="shot" data-cat="walls"><img src="assets/img/wall-iron-bay-sm.jpg" data-full="assets/img/wall-iron-bay.jpg" alt="Grey block retaining wall with large caps holding back a graded slope beside a deck" loading="lazy"><figcaption>Iron Bay Retaining Wall</figcaption></figure>
         <figure class="shot" data-cat="hard"><img src="assets/img/fire-pit-sm.jpg" data-full="assets/img/fire-pit.jpg" alt="Stone fire pit on a gravel court edged in pavers" loading="lazy" style="object-position: 50% 62%;"><figcaption>Fire Pit Court</figcaption></figure>
         <figure class="shot" data-cat="walls"><img src="assets/img/wall-fence-sm.jpg" data-full="assets/img/wall-fence.jpg" alt="Long retaining wall along a fence line" loading="lazy"><figcaption>Property-Line Wall</figcaption></figure>
         <figure class="shot" data-cat="yard"><img src="assets/img/stone-bed-after-sm.jpg" data-full="assets/img/stone-bed-after.jpg" alt="White stone bed with fresh plantings and block edging" loading="lazy"><figcaption>Stone Bed and Plantings</figcaption></figure>
@@ -83,6 +86,17 @@
         <figure class="shot" data-cat="walls"><img src="assets/img/wall-deck-sm.jpg" data-full="assets/img/wall-deck.jpg" alt="Curved retaining wall below a raised deck" loading="lazy"><figcaption>Slope Stabilization</figcaption></figure>
         <figure class="shot" data-cat="hard"><img src="assets/img/walkway-path-sm.jpg" data-full="assets/img/walkway-path.jpg" alt="Long paver walkway leading into a wooded backyard" loading="lazy"><figcaption>Backyard Walkway</figcaption></figure>
         <figure class="shot" data-cat="yard"><img src="assets/img/sod-sm.jpg" data-full="assets/img/sod.jpg" alt="Freshly laid sod lawn in front of a new home" loading="lazy"><figcaption>New Sod Install</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/lawn-seeding-sm.jpg" data-full="assets/img/lawn-seeding.jpg" alt="Crew member spreading seed over straw on a regraded backyard" loading="lazy"><figcaption>Seeding a Regraded Lawn</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/lawn-reno-fence-sm.jpg" data-full="assets/img/lawn-reno-fence.jpg" alt="Renovated, regraded backyard lawn inside a new wood rail fence" loading="lazy"><figcaption>Lawn Renovation and Regrade</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/lawn-hydroseed-sm.jpg" data-full="assets/img/lawn-hydroseed.jpg" alt="Freshly hydroseeded backyard along a wood rail fence" loading="lazy"><figcaption>Hydroseeded Lawn</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/porch-corner-after-sm.jpg" data-full="assets/img/porch-corner-after.jpg" alt="Paver-edged bed wrapping a porch corner with shrubs and grasses" loading="lazy"><figcaption>Porch Corner Bed</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/stone-front-bed-sm.jpg" data-full="assets/img/stone-front-bed.jpg" alt="Mulch bed with flowering plants along a stone veneer wall" loading="lazy"><figcaption>Front Bed Planting</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/backyard-beds-after-sm.jpg" data-full="assets/img/backyard-beds-after.jpg" alt="Curved mulch beds with shrubs, grasses and a young tree behind a house" loading="lazy"><figcaption>Backyard Planting Beds</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/stone-bed-roses-sm.jpg" data-full="assets/img/stone-bed-roses.jpg" alt="White stone bed with roses and evergreens edged in grey pavers" loading="lazy"><figcaption>Stone Bed with Paver Edging</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/mulch-bed-colonial-sm.jpg" data-full="assets/img/mulch-bed-colonial.jpg" alt="Curving mulch bed with steel edging along a brick colonial" loading="lazy"><figcaption>Curved Bed with Steel Edging</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/bed-curve-granite-sm.jpg" data-full="assets/img/bed-curve-granite.jpg" alt="Winding granite-edged bed along a front porch" loading="lazy"><figcaption>Winding Granite-Edged Bed</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/mulch-bed-granite-sm.jpg" data-full="assets/img/mulch-bed-granite.jpg" alt="Foundation bed with black mulch and granite block edging" loading="lazy"><figcaption>Granite-Edged Foundation Bed</figcaption></figure>
+        <figure class="shot" data-cat="yard"><img src="assets/img/mulch-bed-ranch-sm.jpg" data-full="assets/img/mulch-bed-ranch.jpg" alt="Fresh black mulch beds along a curving walk at a brick ranch home" loading="lazy"><figcaption>Front Walk Bed Refresh</figcaption></figure>
       </div>
     </div>
   </section>
@@ -96,36 +110,69 @@
       <div class="ba-grid">
         <figure class="compare ba-card">
           <div class="compare-frame" data-compare>
-            <img src="assets/img/front-bed-after.jpg" srcset="assets/img/front-bed-after-sm.jpg 600w, assets/img/front-bed-after.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="After: sculpted front bed with a crisp edge and new shrubs" loading="lazy">
-            <img class="before" src="assets/img/front-bed-before.jpg" srcset="assets/img/front-bed-before-sm.jpg 600w, assets/img/front-bed-before.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="Before: front porch bed with thin, uneven mulch" loading="lazy">
+            <img src="assets/img/deck-patio.jpg" srcset="assets/img/deck-patio-sm.jpg 600w, assets/img/deck-patio.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="After: Belgard Iron Bay paver patio with a dark Midnight border and block planters around the deck posts" loading="lazy">
+            <img class="before" src="assets/img/patio-iron-bay-before.jpg" srcset="assets/img/patio-iron-bay-before-sm.jpg 600w, assets/img/patio-iron-bay-before.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="Before: bare dirt and worn grass under the deck" loading="lazy">
             <span class="tag tag-before">Before</span><span class="tag tag-after">After</span>
             <div class="compare-line"></div>
-            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Front Yard">
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Paver Patio">
             <div class="compare-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
           </div>
-          <figcaption><b>Front Yard</b>Thin, patchy mulch and a bed line that wandered. Now a sweeping bed line with a clean edge, fresh plantings stepped down toward the walk, and new mulch.</figcaption>
+          <figcaption><b>Paver Patio</b>A bare patch of dirt under the deck, now a finished patio. Belgard Iron Bay pavers framed by a 6x9 Midnight paver border, with block planters built around the deck posts.</figcaption>
         </figure>
         <figure class="compare ba-card">
           <div class="compare-frame" data-compare>
-            <img src="assets/img/entry-after.jpg" srcset="assets/img/entry-after-sm.jpg 600w, assets/img/entry-after.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="After: rebuilt front steps and refreshed foundation beds" loading="lazy">
-            <img class="before" src="assets/img/entry-before.jpg" srcset="assets/img/entry-before-sm.jpg 600w, assets/img/entry-before.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="Before: cracked concrete steps and overgrown beds" loading="lazy">
+            <img src="assets/img/wall-iron-bay.jpg" srcset="assets/img/wall-iron-bay-sm.jpg 600w, assets/img/wall-iron-bay.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="After: Belgard Iron Bay block retaining wall with XL caps holding back a graded, seeded slope" loading="lazy">
+            <img class="before" src="assets/img/slope-before.jpg" srcset="assets/img/slope-before-sm.jpg 600w, assets/img/slope-before.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="Before: a bare, leaf-covered slope running down beside the deck" loading="lazy">
             <span class="tag tag-before">Before</span><span class="tag tag-after">After</span>
             <div class="compare-line"></div>
-            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Front Entry">
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Retaining Wall">
             <div class="compare-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
           </div>
-          <figcaption><b>Front Entry</b>Cracked concrete steps and overgrown beds at the front door. Now rebuilt steps and refreshed foundation beds.</figcaption>
+          <figcaption><b>Retaining Wall</b>A bare slope that kept washing down beside the deck. Now a retaining wall of Belgard 10DS blocks in Iron Bay, topped with XL Iron Bay caps, with the ground above it graded and seeded.</figcaption>
         </figure>
         <figure class="compare ba-card">
           <div class="compare-frame" data-compare>
-            <img src="assets/img/stone-bed-after.jpg" srcset="assets/img/stone-bed-after-sm.jpg 600w, assets/img/stone-bed-after.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="After: white stone bed with fresh plantings and block edging" loading="lazy">
-            <img class="before" src="assets/img/stone-bed-before.jpg" srcset="assets/img/stone-bed-before-sm.jpg 600w, assets/img/stone-bed-before.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="Before: bare, patchy side bed" loading="lazy">
+            <img src="assets/img/porch-corner-after.jpg" srcset="assets/img/porch-corner-after-sm.jpg 600w, assets/img/porch-corner-after.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="After: paver-edged planting bed wrapping the corner of a porch, full of shrubs and ornamental grasses" loading="lazy">
+            <img class="before" src="assets/img/porch-corner-before.jpg" srcset="assets/img/porch-corner-before-sm.jpg 600w, assets/img/porch-corner-before.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="Before: bare sand and weeds between the porch and new concrete walks" loading="lazy">
+            <span class="tag tag-before">Before</span><span class="tag tag-after">After</span>
+            <div class="compare-line"></div>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Porch Bed">
+            <div class="compare-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+          </div>
+          <figcaption><b>Porch Bed</b>Bare sand and weeds between a new porch and fresh concrete. Now a paver-edged bed wrapping the corner, planted with shrubs and ornamental grasses and finished in mulch.</figcaption>
+        </figure>
+        <figure class="compare ba-card">
+          <div class="compare-frame" data-compare>
+            <img src="assets/img/backyard-beds-after.jpg" srcset="assets/img/backyard-beds-after-sm.jpg 600w, assets/img/backyard-beds-after.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="After: curved mulch beds with shrubs, ornamental grasses and a young tree along the back of the house" loading="lazy">
+            <img class="before" src="assets/img/backyard-beds-before.jpg" srcset="assets/img/backyard-beds-before-sm.jpg 600w, assets/img/backyard-beds-before.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="Before: plain lawn running right up to the back of the house" loading="lazy">
+            <span class="tag tag-before">Before</span><span class="tag tag-after">After</span>
+            <div class="compare-line"></div>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Backyard Beds">
+            <div class="compare-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+          </div>
+          <figcaption><b>Backyard Beds</b>Plain lawn right up to the back of the house. Now curved planting beds with shrubs, ornamental grasses, a young tree and fresh black mulch.</figcaption>
+        </figure>
+        <figure class="compare ba-card">
+          <div class="compare-frame" data-compare>
+            <img src="assets/img/bed-curve-granite.jpg" srcset="assets/img/bed-curve-granite-sm.jpg 600w, assets/img/bed-curve-granite.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="After: winding granite-edged bed with new shrubs and fresh mulch along a front porch" loading="lazy">
+            <img class="before" src="assets/img/porch-front-before.jpg" srcset="assets/img/porch-front-before-sm.jpg 600w, assets/img/porch-front-before.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="Before: weedy bed with loose rock edging along a front porch" loading="lazy">
+            <span class="tag tag-before">Before</span><span class="tag tag-after">After</span>
+            <div class="compare-line"></div>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Front Porch Bed">
+            <div class="compare-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+          </div>
+          <figcaption><b>Front Porch Bed</b>A weedy bed with loose rocks for an edge. Now a winding granite block border, new shrubs and fresh mulch along the whole porch.</figcaption>
+        </figure>
+        <figure class="compare ba-card">
+          <div class="compare-frame" data-compare>
+            <img src="assets/img/side-bed-after.jpg" srcset="assets/img/side-bed-after-sm.jpg 600w, assets/img/side-bed-after.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="After: curved bed with a block border, evergreen shrubs and fresh mulch under a window" loading="lazy">
+            <img class="before" src="assets/img/side-bed-before.jpg" srcset="assets/img/side-bed-before-sm.jpg 600w, assets/img/side-bed-before.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt="Before: thin mulch and weeds in a flat bed under a window" loading="lazy">
             <span class="tag tag-before">Before</span><span class="tag tag-after">After</span>
             <div class="compare-line"></div>
             <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Side Bed">
             <div class="compare-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
           </div>
-          <figcaption><b>Side Bed</b>A bare, patchy side bed. Now white stone, fresh plantings and a block edge.</figcaption>
+          <figcaption><b>Side Bed</b>Thin mulch and weeds with no real edge. Now a curved block border, evergreen shrubs and fresh black mulch.</figcaption>
         </figure>
       </div>
     </div>
@@ -134,7 +181,7 @@
   <section class="section work-cta" aria-labelledby="work-cta-title">
     <div class="wrap">
       <h2 id="work-cta-title" class="h2">Get an Estimate for Your Property</h2>
-      <p class="lede">Tell us what you have in mind and Jeff will call you to talk it through.</p>
+      <p class="lede">Tell us what you have in mind and we will call you to talk it through.</p>
       <a class="btn btn-gold" href="./#consult">Get an Estimate</a>
     </div>
   </section>
@@ -143,10 +190,10 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div class="footer-brand"><div class="footer-logo"><img src="assets/img/logo-mark.png" alt="" width="228" height="140" loading="lazy"><span class="brand-name">Golden Landscaping</span></div><div class="socials"><a class="social social-fb" href="https://www.facebook.com/profile.php?id=61570409302997" target="_blank" rel="noopener" aria-label="Golden Landscaping on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M15.12 12.5l.4-2.6h-2.5V8.2c0-.71.35-1.4 1.46-1.4h1.13V4.6s-1.03-.18-2.01-.18c-2.05 0-3.39 1.24-3.39 3.49v1.99H7.93v2.6h2.28V19h2.81v-6.5h2.1z"/></svg></a><a class="social social-ig" href="https://www.instagram.com/goldenlandscaping24/" target="_blank" rel="noopener" aria-label="Golden Landscaping on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4.5" y="4.5" width="15" height="15" rx="4.2"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.4" cy="7.6" r="0.6" fill="#fff" stroke="none"/></svg></a></div></div>
-      <div class="footer-col"><h2>Services</h2><a href="services#patios">Patios and Walkways</a><a href="services#walls">Retaining Walls</a><a href="services#drains">French Drains</a><a href="services#fences">Fences</a><a href="services#lighting">Lighting</a><a href="services">Everything We Do</a></div>
+      <div class="footer-brand"><div class="footer-logo"><img src="assets/img/logo-full.png" alt="Golden Landscaping LLC, Elevate Your Landscape With Our Golden Care" width="400" height="289" loading="lazy"></div><div class="socials"><a class="social social-fb" href="https://www.facebook.com/profile.php?id=61570409302997" target="_blank" rel="noopener" aria-label="Golden Landscaping on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M15.12 12.5l.4-2.6h-2.5V8.2c0-.71.35-1.4 1.46-1.4h1.13V4.6s-1.03-.18-2.01-.18c-2.05 0-3.39 1.24-3.39 3.49v1.99H7.93v2.6h2.28V19h2.81v-6.5h2.1z"/></svg></a><a class="social social-ig" href="https://www.instagram.com/goldenlandscaping24/" target="_blank" rel="noopener" aria-label="Golden Landscaping on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4.5" y="4.5" width="15" height="15" rx="4.2"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.4" cy="7.6" r="0.6" fill="#fff" stroke="none"/></svg></a></div></div>
+      <div class="footer-col"><h2>Services</h2><a href="services#patios">Paver Patios</a><a href="services#walls">Retaining Walls</a><a href="services#landscapes">Landscapes</a><a href="services#lighting">Permanent Lighting</a><a href="services#snow">Snow Removal</a><a href="services">Everything We Do</a></div>
       <div class="footer-col"><h2>Company</h2><a href="work" aria-current="page">Our Work</a><a href="./#before-after">Before and After</a><a href="./#consult">Get an Estimate</a><a href="./#about">About</a></div>
-      <div class="footer-col"><h2>Contact</h2><a class="phone" href="tel:+15715919283">(571) 591-9283</a><a href="mailto:goldenlandscaping24@gmail.com">goldenlandscaping24@gmail.com</a><span>King George, VA 22485</span><span>Serving King George, Fredericksburg and the surrounding counties</span></div>
+      <div class="footer-col"><h2>Contact</h2><a class="phone" href="tel:+15715919283">(571) 591-9283</a><a href="mailto:goldenlandscaping24@gmail.com">goldenlandscaping24@gmail.com</a><span>King George, VA 22485</span><span>Serving King George and all surrounding counties</span></div>
     </div>
     <div class="footer-base"><span>© <span data-year>2026</span> Golden Landscaping LLC, King George, VA</span><a class="footer-legal" href="privacy">Privacy Policy</a><!-- "Licensed and insured" removed until Jeff confirms --></div>
   </div>
