@@ -35,6 +35,9 @@
 
   // ---------- Before and after: pick a job, the slider swaps to it ----------
   const JOBS = [
+    { after: 'staircase-patio-after', before: 'staircase-patio-before',
+      afterAlt: 'After: custom wood staircase landing on a Belgard Durafusion paver patio in Shaded Grey with a dark Midnight border', beforeAlt: 'Before: plain lawn and leaves along the back of the house',
+      note: 'Plain lawn behind the house, now a full outdoor space. A custom wood staircase comes down onto a paver patio of Belgard Durafusion in Shaded Grey, framed by a 6x9 Belgard Midnight border.' },
     { after: 'deck-patio', before: 'patio-iron-bay-before',
       afterAlt: 'After: Belgard Iron Bay paver patio with a dark Midnight border and block planters around the deck posts', beforeAlt: 'Before: bare dirt and worn grass under the deck',
       note: 'A bare patch of dirt under the deck, now a finished patio. Belgard Iron Bay pavers framed by a 6x9 Midnight paver border, with block planters built around the deck posts.' },
@@ -116,6 +119,7 @@
     ['lawn-reno-fence', 'Lawn Renovation and Regrade', 'Fredericksburg', 38.276, -77.520],
     ['stone-bed-roses', 'Stone Bed with Paver Edging', 'Dahlgren', 38.345, -77.065],
     ['pergola-patio', 'Pergola on a Paver Patio', 'King George', 38.300, -77.240],
+    ['staircase-patio-after', 'Staircase and Paver Patio', 'Fredericksburg', 38.345, -77.475],
     ['porch-corner-after', 'Porch Corner Bed', 'Colonial Beach', 38.240, -76.990]
   ];
   const mapEl = document.getElementById('area-map');
