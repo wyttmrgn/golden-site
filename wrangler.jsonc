@@ -1,6 +1,6 @@
 {
   // Golden Landscaping: static files served by a Worker at goldenlandscapingva.com (live since 9 Dec 2026).
-  // worker.js redirects www and the old staging host golden.morganwebco.com to the main domain.
+  // worker.js redirects http and www to the main domain.
   "name": "golden-site",
   "main": "worker.js",
   "compatibility_date": "2026-11-29",
@@ -13,7 +13,6 @@
   },
   "routes": [
     { "pattern": "goldenlandscapingva.com", "custom_domain": true },
-    { "pattern": "www.goldenlandscapingva.com", "custom_domain": true },
-    { "pattern": "golden.morganwebco.com", "custom_domain": true }
+    { "pattern": "www.goldenlandscapingva.com", "custom_domain": true }
   ]
 }

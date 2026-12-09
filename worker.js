@@ -1,9 +1,9 @@
 // Golden Landscaping: one address for the whole site.
-// Plain http, www.goldenlandscapingva.com and the old staging host golden.morganwebco.com redirect (301) to
-// https://goldenlandscapingva.com with the same path, so old links and Google keep working.
-// Everything else is served from the static files (with _redirects and _headers applied).
+// Plain http and www.goldenlandscapingva.com redirect (301) to https://goldenlandscapingva.com
+// with the same path. (The old staging host golden.morganwebco.com was deleted 9 Dec 2026.)
+// Everything else is served from the static files (with _redirects applied).
 const HOME = 'goldenlandscapingva.com';
-const REDIRECT_HOSTS = new Set(['www.goldenlandscapingva.com', 'golden.morganwebco.com']);
+const REDIRECT_HOSTS = new Set(['www.goldenlandscapingva.com']);
 
 export default {
   async fetch(request, env) {
